@@ -1,0 +1,17 @@
+==========================================================================================
+RUN SUMMARY  (20261121-155103)
+==========================================================================================
+Endpoint             | Model                               | Benchmark      | rc  | dur(s)   | status
+------------------------------------------------------------------------------------------
+litellm.thing.wg0    | gfx1151:Inkling-2-Mini-IQ4_NL       | smoke          | 0   | 0.0      | OK
+litellm.thing.wg0    | gfx1151:Inkling-2-Mini-IQ4_NL       | llama-benchy   | 1   | 2.3      | FAIL (rc!=0)
+litellm.thing.wg0    | gfx1151:Inkling-2-Mini-IQ4_NL       | tool-eval-bench | 0   | 2492.2   | OK
+litellm.thing.wg0    | gfx1151:Inkling-2-Mini-IQ4_NL       | llmprobe       | 0   | 1439.1   | OK
+litellm.thing.wg0    | gfx1151:Inkling-2-Mini-IQ4_NL       | aider          | 130 | 2180.6   | FAIL (rc!=0)
+litellm.thing.wg0    | gfx1151:Inkling-2-Mini-Q8_0         | smoke          | 0   | 0.0      | OK
+litellm.thing.wg0    | gfx1151:Inkling-2-Mini-Q8_0         | llama-benchy   | 130 | 0.9      | FAIL (interrupted)
+litellm.thing.wg0    | gfx1151:Inkling-2-Mini-Q8_0         | tool-eval-bench | -   | -        | SKIP (not run)
+litellm.thing.wg0    | gfx1151:Inkling-2-Mini-Q8_0         | llmprobe       | -   | -        | SKIP (not run)
+litellm.thing.wg0    | gfx1151:Inkling-2-Mini-Q8_0         | aider          | -   | -        | SKIP (not run)
+------------------------------------------------------------------------------------------
+Total: 10   OK: 4   FAIL: 3   SKIP: 3
