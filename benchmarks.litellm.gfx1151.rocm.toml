@@ -10,8 +10,8 @@ output_dir = "./benchmarks"
 name       = "litellm.thing.wg0"
 url        = "http://litellm.thing.wg0.maxhbr.local/v1"
 api_key    = "EMPTY"
-benchmarks = ["llama-benchy"]
-# remaining options: "agent-bench", "aider", "terminal-bench", "tool-eval-bench", "llmprobe"
+benchmarks = ["llama-benchy", "aider", "tool-eval-bench", "llmprobe"]
+# remaining options: "agent-bench", "terminal-bench"
 
   [[endpoints.models]]
   name = "gfx1151:Qwen3.8-27B-MTP-ngram-Q4_K_XL"
@@ -31,6 +31,10 @@ benchmarks = ["llama-benchy"]
   name = "gfx1151:ROCm0:gemma-4-31B-it-UD-Q5_K_XL"
   [[endpoints.models]]
   name = "gfx1151:ROCm0:Hy3-Q2_K_L"
+  [[endpoints.models]]
+  name = "gfx1151:ROCm0:Inkling-2-Mini-IQ4_NL"
+  [[endpoints.models]]
+  name = "gfx1151:ROCm0:Inkling-2-Mini-Q8_0"
   [[endpoints.models]]
   name = "gfx1151:ROCm0:InternScience-Agents-A1-Q4_K_M"
   [[endpoints.models]]

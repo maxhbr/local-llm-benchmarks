@@ -10,8 +10,8 @@ output_dir = "./benchmarks"
 name       = "litellm.thing.wg0"
 url        = "http://litellm.thing.wg0.maxhbr.local/v1"
 api_key    = "EMPTY"
-benchmarks = ["llama-benchy"]
-# remaining options: "agent-bench", "aider", "terminal-bench", "tool-eval-bench", "llmprobe"
+benchmarks = ["llama-benchy", "aider", "tool-eval-bench", "llmprobe"]
+# remaining options: "agent-bench", "terminal-bench"
 
   [[endpoints.models]]
   name = "rtx5090:gemma-4-26B-A4B-it-qat-q4_0"
@@ -21,6 +21,10 @@ benchmarks = ["llama-benchy"]
   name = "rtx5090:gemma-4-31B-it-qat-q4_0"
   [[endpoints.models]]
   name = "rtx5090:gemma-4-31B-it-UD-Q4_K_XL"
+  [[endpoints.models]]
+  name = "rtx5090:Inkling-2-Mini-IQ4_NL"
+  [[endpoints.models]]
+  name = "rtx5090:Inkling-2-Mini-Q8_0"
   [[endpoints.models]]
   name = "rtx5090:InternScience-Agents-A1-Q4_K_M"
   [[endpoints.models]]
