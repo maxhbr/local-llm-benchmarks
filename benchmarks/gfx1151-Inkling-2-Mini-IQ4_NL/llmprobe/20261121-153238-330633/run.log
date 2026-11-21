@@ -39,3 +39,47 @@ model: gfx1151:Inkling-2-Mini-IQ4_NL   depth: default   reasoning model — +102
   ✓ chat/completions: JSON mode  14.9s
   ✓ chat/completions: structured outputs (json_schema strict)  4.3s
   ✓ chat/completions: marker strings inside constrained JSON are data  30.7s
+  ✓ chat/completions: constrained output enforces schemas behind $ref  16.8s
+  ✓ chat/completions: an object argument declared as a oneOf union arrives as an object  3.8s
+  ✗ chat/completions: logprobs  6.0s
+      → the same greedy request produced 57 logprob entries without streaming and 51 with it ("<|message_model|>␟The␟ user␟ asks␟ to␟ say␟ hi␟.␟ Simple␟ greet␟ing␟.␟ Need␟ answer␟ friendly␟.␟ No␟ need␟ for␟ extra␟.␟" vs "<|message_model|>␟<|content_thinking|>␟The␟ user␟ asks␟ to␟ say␟ hi␟.␟ Simple␟ greet␟ing␟.␟ Need␟ answer␟ friendly␟.␟ No")
+  ✓ chat/completions: seed determinism  9.0s
+  ✓ chat/completions: top_p is honored  9.6s
+  ✓ chat/completions: reasoning is kept out of content  5.0s
+  ✓ chat/completions: a cap spent on reasoning is reported as a cap
+  ✓ chat/completions: the answer is an answer, not a scratchpad
+  ✓ chat/completions: assistant-history reasoning round-trip  10.7s
+  ✗ responses: basic completion  4.0s
+      → output.1: Invalid input; tools: Expected array, received null; tool_choice: Invalid input; truncation: Expected 'auto' | 'disabled', received null; parallel_tool_calls: Expected boolean, received null (+13 more)
+  ✗ responses: streaming + SSE framing  5.3s
+      → <root>: Invalid input
+      → <root>: Invalid input
+      → <root>: Invalid input
+      → <root>: Invalid input
+      → <root>: Invalid input
+      → <root>: Invalid input
+      → <root>: Invalid input
+      → <root>: Invalid input
+      → <root>: Invalid input
+      → <root>: Invalid input
+      → <root>: Invalid input
+      → <root>: Invalid input
+  ✓ responses: streaming matches non-streaming  4.3s
+  ✓ responses: usage tokens  3.6s
+  ✓ responses: usage reported while streaming  3.5s
+  ✗ responses: length finish reason
+      → expected length/max_tokens, got "completed"
+  ✗ responses: max_tokens is honored
+      → asked for 8 tokens, got 16 — consistent with a speculative draft block overrunning the cap
+  ✓ responses: unicode round-trips intact  6.3s
+  ✗ responses: error codes and shapes  4.3s
+      → got HTTP 500 — a malformed body must not succeed
+  ✓ responses: tool call serialization  5.0s
+  ✓ responses: streamed tool arguments reassemble  5.0s
+  ✓ responses: tool results are accepted back  5.4s
+  ✓ responses: parallel tool calls  9.5s
+  ✓ responses: tool_choice "none" suppresses tools  4.4s
+  ✓ responses: parallel_tool_calls: false is honored  6.5s
+  ✓ responses: typed tool arguments survive the wire  5.4s
+  ✓ responses: JSON mode  14.1s
+  ✓ responses: structured outputs (json_schema strict)  7.3s
