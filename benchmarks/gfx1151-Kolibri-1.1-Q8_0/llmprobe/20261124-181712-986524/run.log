@@ -186,3 +186,77 @@ agentic (multi-step tool tasks in a simulated workspace)...
   ✓ finds which file exports a function 3 steps
 
 fidelity (cloze battery + greedy self-consistency)...
+json report → /home/mhuber/MINE/REPOS/local-llm-benchmarks/benchmarks/gfx1151-Kolibri-1.1-Q8_0/llmprobe/20261124-181712-986524/result.json
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ llmprobe · http://litellm.thing.wg0.maxhbr.local/v1 · gfx1151:Kolibri-1.1-Q8_0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SURFACE COVERAGE
+  CORE      9/9      100%  ██████████
+  EXTENDED  14/15   93.3%  █████████░
+            ✗ vision
+  FRONTIER  6/9     66.7%  ███████░░░
+            ✗ MCP tools   ✗ rate limiting   ✗ previous_response_id chaining
+            ? prompt caching — not probed in this run
+  credit    chat prefill: a trailing assistant message is continued, and echoed back — detected, not scored
+  credit    chat_template_kwargs: enable_thinking: false is honored — detected, not scored
+  credit    sampling extensions: top_k honored; min_p, repetition_penalty accepted (acceptance only) — detected, not scored
+
+ENGINE CONFORMANCE                                                   86.3%
+  MUST assertions, implemented surfaces only
+  models        4/4         100%
+  chat          67/68      98.5%
+  responses     42/60        70%
+  messages      54/61      88.5%
+  count-tokens  0/1           0%
+  completions   3/3         100%
+  ⚠ 7 inconclusive — engine never exercised
+      chat/completions: parallel tool calls — model emitted 1 tool call(s); cannot verify parallel serialization
+      responses: parallel tool calls — model emitted 1 tool call(s); cannot verify parallel serialization
+      responses: a cap spent on reasoning is reported as a cap — the model finished inside the cap
+      messages: parallel tool calls — model emitted 1 tool call(s); cannot verify parallel serialization
+      messages: stop_sequence is reported and echoed — the model never emitted the stop sequence (finish_reason "end_turn"), so the cut was never reachable
+      messages: thinking blocks and budget — thinking was enabled but the model produced no thinking block
+      embeddings: basic vector — HTTP 501 — likely needs a dedicated embedding model (tested with "gfx1151:Kolibri-1.1-Q8_0")
+  ⚠ 2 SHOULD warnings
+      a request without max_tokens is rejected — accepted a request with no max_tokens (HTTP 200) — the spec requires it
+      the first call reports cache_creation_input_tokens > 0 — cache_creation_input_tokens was null on a cold >1024-token breakpoint
+
+MODEL CAPABILITY                                           100%   strong ✓
+  Tool selection         6/6      100%  ██████████
+  Tool restraint         6/6      100%  ██████████
+  Tool arg fidelity      6/6      100%  ██████████
+  Multi-turn state       3/3      100%  ██████████
+  Instruction following  3/3      100%  ██████████
+  JSON discipline        6/6      100%  ██████████
+  Basic reasoning        3/3      100%  ██████████
+  Basic knowledge        3/3      100%  ██████████
+
+AGENTIC                                                          6/8 tasks
+  multi-step tool use in a simulated workspace — a harder bar than the floor check, never blended into it
+  ✓ reads the config instead of answering from priors      3 steps
+  ✓ finds where the port really lives and edits only that  4 steps
+  ✓ follows the pointer in build.cfg instead of guessing   4 steps
+  ✗ fixes a failing test in the source, not the test       12 steps · 15/15 valid calls
+      → the work itself was done — the model never stopped calling tools
+      ! shell-file-ops (step 5): ran "ls -la" instead of the file tools
+      ! repeated-call (step 8): run_command called 3× in a row
+  ✗ adds a function, then renames across files on request  15 steps · 17/17 valid calls
+      → changed CHANGELOG.md, which was off limits
+      ! edit-unread (step 12): changed CHANGELOG.md without reading it
+      ✗ protected-file (step 12): changed CHANGELOG.md, which was off limits
+  ✓ lets the failing test point at the file to change      7 steps · 10/10 valid calls
+  ✓ checks, finds nothing to do, and stops                 4 steps · 5/5 valid calls
+  ✓ finds which file exports a function                    3 steps · 4/4 valid calls
+
+ENGINE FIDELITY                                                     91.67%
+  same-model comparisons only — holds the model constant, so the number is the engine
+  Correctness             100%  ██████████  36/36 items answered correctly
+  Confidence              100%  ██████████  mean top-1 prob 1.000 · margin 1.000 · 12 harder items
+  Determinism           66.67%  ███████░░░  2/3 greedy prompts reproduced byte-for-byte
+  Logprob consistency     100%  ██████████  36/36 items: emitted token = argmax, valid distribution
+  ⚠ greedy runs diverged at char 2 (det-count, run 2 of 3) — non-determinism at temperature 0
+  (reasoning model — Confidence reads the post-thinking distribution, so the score is a floor)
+
+  97,138 tokens (81,827 in · 15,311 out) · 8m 36s
