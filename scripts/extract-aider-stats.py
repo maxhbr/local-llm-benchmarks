@@ -68,12 +68,22 @@ def classify_test(obj: dict) -> tuple[bool, bool]:
 def parse_results_outcomes(content: str) -> list[tuple[bool, bool]]:
     """Parse every ``results:`` JSON block (in file order) into a list of
     ``(passed, infra_recoverable)`` tuples — one entry per test case, in the
-    order the run executed them."""
+    order the run executed them.
+
+    A genuine ``results:`` line is immediately followed by its JSON object (the
+    first non-whitespace character after the colon is ``{``). A bare
+    ``results:`` that is followed by anything else is prose — e.g. a coding
+    exercise's expected output echoed in the model's response — and must be
+    skipped, otherwise ``raw_decode`` would grab a *later* block's JSON and
+    desynchronise the per-test pairing."""
     decoder = json.JSONDecoder()
     outcomes: list[tuple[bool, bool]] = []
     for m in RESULTS_RE.finditer(content):
         brace = content.find('{', m.end())
         if brace < 0:
+            continue
+        if content[m.end():brace].strip():
+            # prose between the marker and the '{' → not a real results block
             continue
         try:
             obj, _end = decoder.raw_decode(content, brace)
@@ -89,10 +99,10 @@ def parse_results_outcomes(content: str) -> list[tuple[bool, bool]]:
 def build_theoretical_snapshots(
     yaml_blocks: list[list[str]],
     outcomes: list[tuple[bool, bool]],
-) -> dict[int, tuple[int, int]]:
+) -> dict[int, tuple[int, int, int]]:
     """Walk the run in order, pairing each YAML cumulative snapshot with the
     per-test outcome that produced it, and return ``{test_cases:
-    (pass_num_2, theoretical_pass_num_2)}``.
+    (pass_num_2, theoretical_pass_num_2, infra_recoverable_num)}``.
 
     The run.log interleaves one ``results:`` block then one ``- dirname:`` YAML
     summary per test, so the *k*-th YAML block reflects the cumulative totals
@@ -100,7 +110,7 @@ def build_theoretical_snapshots(
     and snapshot the running counts at that block's ``test_cases`` value. The
     map keeps the last snapshot per ``test_cases`` (matching
     ``deduplicate_blocks``, which keeps the last block per count)."""
-    snapshots: dict[int, tuple[int, int]] = {}
+    snapshots: dict[int, tuple[int, int, int]] = {}
     pass_num = 0
     infra_num = 0
     for k, block in enumerate(yaml_blocks):
@@ -112,7 +122,7 @@ def build_theoretical_snapshots(
                 infra_num += 1
         tc = get_test_cases_count(block)
         if tc is not None:
-            snapshots[tc] = (pass_num, pass_num + infra_num)
+            snapshots[tc] = (pass_num, pass_num + infra_num, infra_num)
     return snapshots
 
 
@@ -209,11 +219,12 @@ def deduplicate_blocks(blocks: list[list[str]]) -> list[list[str]]:
 
 def inject_theoretical(
     blocks: list[list[str]],
-    snapshots: dict[int, tuple[int, int]],
+    snapshots: dict[int, tuple[int, int, int]],
 ) -> list[list[str]]:
-    """Add ``theoretical_pass_num_2`` and ``theoretical_pass_rate_2`` lines to
-    each block that has a snapshot. Inserted right after ``pass_num_2:`` to keep
-    the related pass-rate fields together. Blocks without a snapshot (e.g. a
+    """Add ``theoretical_pass_num_2``, ``theoretical_pass_rate_2``,
+    ``completed_test_cases`` and ``effective_pass_rate_2`` lines to each block
+    that has a snapshot. Inserted right after ``pass_num_2:`` to keep the
+    related pass-rate fields together. Blocks without a snapshot (e.g. a
     run.log with no ``results:`` blocks) are left unchanged; the front end then
     falls back to a flat band at ``pass_rate_2``."""
     out: list[list[str]] = []
@@ -223,8 +234,13 @@ def inject_theoretical(
         if snap is None:
             out.append(block)
             continue
-        _pass_num, theo_num = snap
+        _pass_num, theo_num, infra_num = snap
         theo_rate = f'{100 * theo_num / tc:.1f}' if tc else '0.0'
+        # effective: passes relative to the *completed* tasks only — drop the
+        # infra-recoverable failures (errors, timeouts, ctx exhaustion…) from
+        # the denominator so technical failures don't dilute the rate.
+        completed = tc - infra_num
+        eff_rate = f'{100 * _pass_num / completed:.1f}' if completed > 0 else '0.0'
         insert_idx = len(block)
         for i, line in enumerate(block):
             if line.lstrip().startswith('pass_num_2:'):
@@ -234,6 +250,8 @@ def inject_theoretical(
         new_block[insert_idx:insert_idx] = [
             f'  theoretical_pass_num_2: {theo_num}',
             f'  theoretical_pass_rate_2: {theo_rate}',
+            f'  completed_test_cases: {completed}',
+            f'  effective_pass_rate_2: {eff_rate}',
         ]
         out.append(new_block)
     return out

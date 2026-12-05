@@ -252,6 +252,7 @@
         <button class="tab" data-tab="seconds">Seconds per test case</button>
         <button class="tab" data-tab="scatterpass">Seconds vs pass rate</button>
         <button class="tab" data-tab="aidermatrix">Per-test matrix</button>
+        <button class="tab" data-tab="aidererr">Error analysis</button>
       </div>
       <div class="tab-section" data-group="llama-benchy">
         <span class="tab-group">llama-benchy</span>
@@ -370,7 +371,7 @@
           <input id="ptableMinTasks" type="number" min="0" step="1" value="20"
                  style="width: 5em;">
         </label>
-        <span>Bars show final values (last test_case row of each *.computed.yaml).</span>
+        <span>Bars show final values (last test_case row of each *.computed.yaml). White whisker to the right of a bar = theoretical pass_rate_2 (if all infra errors had succeeded). Orange tick = effective pass_rate_2 (passes ÷ completed runs, technical failures excluded from the denominator).</span>
         <span id="ptableStatus" style="color: var(--muted);"></span>
       </div>
       <div class="chart-wrap" style="height: 80vh;"><canvas id="chartPtable"></canvas></div>
@@ -475,6 +476,50 @@
         <span id="aptStatus" style="color: var(--muted);"></span>
       </div>
       <div class="scrollwrap"><table class="grid" id="aptTbl"></table></div>
+    </section>
+
+    <section class="panel" id="panel-aidererr">
+      <p class="llmp-note">Aider test cases can fail without the model ever getting a fair shot — the
+        harness hit an API/decoder error, the model produced a malformed response, tests timed out, or
+        the context window was exhausted. This tab counts those execution-error signals per model from
+        the same run the per-test matrix shows. “Affected tests” counts test cases with at least one
+        signal; a test that still passed counts as unaffected in the impact column. Signals are
+        per-try counts (a test gets 2 tries), so they can exceed the number of affected tests.
+        Uses only the most complete run per model folder — re-run “benchmarks.update.sh” after new runs.</p>
+      <div class="kpis" id="aeKpis"></div>
+      <div class="controls">
+        <label>
+          Min tasks
+          <input id="aeMinTasks" type="number" min="0" step="1" value="0"
+                 style="width: 5em;" title="hide models that ran fewer than this many tests">
+        </label>
+        <label>
+          View
+          <select id="aeView">
+            <option value="bymodel" selected>per model</option>
+            <option value="bysignal">per error type</option>
+            <option value="bytest">per test case</option>
+          </select>
+        </label>
+        <label>
+          Lang
+          <select id="aeLang"><option value="">all</option></select>
+        </label>
+        <label>
+          <input id="aeOnlyFails" type="checkbox" checked> only tests that did not pass
+        </label>
+        <label>
+          <input id="aeCells" type="checkbox"> matrix (test × model)
+        </label>
+        <label>
+          Filter
+          <input id="aeFilter" type="search" placeholder="model / test…" autocomplete="off"
+                 style="width: 14em;">
+        </label>
+        <span id="aeStatus" style="color: var(--muted);"></span>
+      </div>
+      <div class="scrollwrap"><table class="grid" id="aeTbl"
+        aria-label="Aider execution-error analysis"></table></div>
     </section>
 
     <section class="panel" id="panel-llama">
@@ -980,7 +1025,7 @@
       if (id.startsWith("ab-") && window.AgentBench) {
         window.AgentBench.onTabActivated(id);
       }
-      if (id === "aidermatrix" && window.AiderPerTest) {
+      if ((id === "aidermatrix" || id === "aidererr") && window.AiderPerTest) {
         window.AiderPerTest.onTabActivated(id);
       }
       if (id.startsWith("teb-") && window.ToolEvalBench) {
@@ -2602,9 +2647,12 @@
 
     // Horizontal one-sided whisker on the pass_rate_2 bar: from pass_rate_2
     // (the bar's right end) out to theoretical_pass_rate_2, showing how high the
-    // value could be if no infrastructure error had occurred. Reads
-    // dataset.theoretical[i]. Adds no new dataset and no vertical height — the
-    // whisker is drawn over the existing bar, in the empty space to its right.
+    // value could be if no infrastructure error had occurred. A second,
+    // colored cap-only marker sits at effective_pass_rate_2 (passes relative
+    // to completed runs only — technical failures excluded from the
+    // denominator). Reads dataset.theoretical / dataset.effective. Adds no new
+    // dataset and no vertical height — the whisker is drawn over the existing
+    // bar, in the empty space to its right.
     const ptableTheoreticalPlugin = {
       id: "ptableTheoretical",
       afterDatasetsDraw(chart) {
@@ -2618,19 +2666,42 @@
           ctx.lineWidth = 1;
           meta.data.forEach((bar, i) => {
             const theo = ds.theoretical[i];
+            const eff = ds.effective ? ds.effective[i] : null;
             const val = ds.data[i];
-            if (theo == null || val == null || theo <= val) return;
+            if (val == null) return;
             const y = bar.y;
-            const x1 = xScale.getPixelForValue(val);   // end of the pass_rate_2 bar
-            const x2 = xScale.getPixelForValue(theo);  // theoretical value
             const h = Number.isFinite(bar.height) ? bar.height : 0;
             const cap = Math.min(4, h / 2 - 0.5);       // cap stays within the bar
-            ctx.beginPath();
-            ctx.moveTo(x1, y); ctx.lineTo(x2, y);        // whisker stem
-            if (cap > 0) {
-              ctx.moveTo(x2, y - cap); ctx.lineTo(x2, y + cap); // cap at theoretical end
+            const x1 = xScale.getPixelForValue(val);     // end of the pass_rate_2 bar
+            if (theo != null && theo > val) {
+              const x2 = xScale.getPixelForValue(theo);  // theoretical value
+              ctx.beginPath();
+              ctx.moveTo(x1, y); ctx.lineTo(x2, y);        // whisker stem
+              if (cap > 0) {
+                ctx.moveTo(x2, y - cap); ctx.lineTo(x2, y + cap); // cap at theoretical end
+              }
+              ctx.stroke();
             }
-            ctx.stroke();
+            // effective pass rate: vertical tick in a distinct, strong color —
+            // twice the whisker's cap height (but never taller than the bar)
+            // plus a bright outline so it pops against the dark background
+            if (eff != null && eff > val) {
+              const x3 = xScale.getPixelForValue(eff);
+              const cap2 = Math.min(2 * cap + 1, h / 2 - 0.5);
+              if (cap2 > 0) {
+                ctx.strokeStyle = "rgba(255,179,71,0.95)";
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(x3, y - cap2); ctx.lineTo(x3, y + cap2);
+                ctx.stroke();
+                // glow halo: short translucent segments extending past the core tick
+                ctx.strokeStyle = "rgba(255,179,71,0.30)";
+                ctx.lineWidth = 6;
+                ctx.beginPath();
+                ctx.moveTo(x3, y - cap2); ctx.lineTo(x3, y + cap2);
+                ctx.stroke();
+              }
+            }
           });
           ctx.restore();
         });
@@ -2653,6 +2724,8 @@
           pass_rate_2: typeof last.pass_rate_2 === "number" ? last.pass_rate_2 : 0,
           theoretical_pass_rate_2: typeof last.theoretical_pass_rate_2 === "number"
             ? last.theoretical_pass_rate_2 : null,
+          effective_pass_rate_2: typeof last.effective_pass_rate_2 === "number"
+            ? last.effective_pass_rate_2 : null,
         };
       });
       const items = allItems.filter(i => i.tasks >= minTasks);
@@ -2674,6 +2747,7 @@
       const data1 = items.map(i => i.pass_rate_1);
       const data2 = items.map(i => i.pass_rate_2);
       const theoretical = items.map(i => i.theoretical_pass_rate_2);
+      const effective = items.map(i => i.effective_pass_rate_2);
 
       if (chartPtable) chartPtable.destroy();
       chartPtable = new Chart(document.getElementById("chartPtable"), {
@@ -2690,6 +2764,7 @@
             { label: "pass_rate_2",
               data: data2,
               theoretical,
+              effective,
               backgroundColor: items.map(i => dimC("rgba(94,196,143,0.7)", i.dim)),
               borderColor: items.map(i => dimC("rgba(94,196,143,1)", i.dim)),
               borderWidth: 1 },
@@ -2711,9 +2786,15 @@
                   const v = `${ctx.dataset.label}: ${ctx.parsed.x.toFixed(1)}%`;
                   if (ctx.dataset.label === "pass_rate_2") {
                     const t = items[ctx.dataIndex]?.theoretical_pass_rate_2;
+                    const e = items[ctx.dataIndex]?.effective_pass_rate_2;
+                    const extra = [];
                     if (typeof t === "number" && t > ctx.parsed.x) {
-                      return `${v}  (theoretical: ${t.toFixed(1)}%)`;
+                      extra.push(`theoretical: ${t.toFixed(1)}%`);
                     }
+                    if (typeof e === "number" && e > ctx.parsed.x) {
+                      extra.push(`effective (completed runs): ${e.toFixed(1)}%`);
+                    }
+                    return extra.length ? `${v}  (${extra.join(", ")})` : v;
                   }
                   return v;
                 },
@@ -3342,9 +3423,14 @@
     // ====================================================================
     // AIDER PER-TEST MATRIX
     // Self-contained module. Lazily loads aider-pertest.json on first visit
-    // to the "Per-test matrix" tab and renders a pass/fail grid of
-    // test-case (rows) × model (columns), keyed on <lang>/<exercise> identity
-    // (aider runs tests in random order, so order is never meaningful).
+    // to the "Per-test matrix" or "Error analysis" tab. Renders:
+    //   * a pass/fail grid of test-case (rows) × model (columns), keyed on
+    //     <lang>/<exercise> identity (aider runs tests in random order, so
+    //     order is never meaningful);
+    //   * the error-analysis tab: how often each model's run hit execution
+    //     errors (API error outputs, exhausted context windows, malformed
+    //     responses, syntax errors, test timeouts), per model, per error
+    //     type, and per test case — with a test × model count matrix.
     // ====================================================================
     window.AiderPerTest = (function () {
       const MANIFEST_URL = "aider-pertest.json";
@@ -3381,19 +3467,21 @@
       }
 
       function populateLangs() {
-        const sel = document.getElementById("aptLang");
         const langs = [...new Set(ROWS.map(r => r.lang).filter(Boolean))].sort();
-        const prev = sel.value;
-        while (sel.options.length > 1) sel.remove(1);
-        langs.forEach(l => {
-          const o = document.createElement("option");
-          o.value = l; o.textContent = l;
-          sel.appendChild(o);
-        });
-        if (prev && langs.includes(prev)) sel.value = prev;
+        for (const id of ["aptLang", "aeLang"]) {
+          const sel = document.getElementById(id);
+          const prev = sel.value;
+          while (sel.options.length > 1) sel.remove(1);
+          langs.forEach(l => {
+            const o = document.createElement("option");
+            o.value = l; o.textContent = l;
+            sel.appendChild(o);
+          });
+          if (prev && langs.includes(prev)) sel.value = prev;
+        }
       }
 
-      function render() {
+      function renderMatrix() {
         const tbl = document.getElementById("aptTbl");
         const metric = document.getElementById("aptMetric").value; // p2 | p1
         const lang = document.getElementById("aptLang").value;
@@ -3497,6 +3585,391 @@
           + hlSuffix(cols.filter(c => !colDim(c)).length);
       }
 
+      // ====================================================================
+      // ERROR ANALYSIS TAB ("aidererr")
+      // ====================================================================
+      // The five execution-error signals aider reports per test case. Keys
+      // match the manifest cell's ``errs`` map (which the errd string also
+      // uses). Labels + tooltips explain what each signal means.
+      const SIGNAL_DEFS = [
+        { key: "error_output",  label: "error outputs",
+          tip: "API/LLM backend errors (retries exhausted, decoder failures, server 5xx …). Usually an endpoint problem, not a model-logic one." },
+        { key: "ctx_exhausted",  label: "ctx exhausted",
+          tip: "The context window was exhausted — the run lost track of token limits (often a missing/0 context size in the serving config) or the task simply outgrew the window." },
+        { key: "malformed",     label: "malformed resp",
+          tip: "The model produced a response aider could not parse as an edit — invalid search/replace blocks or unparseable output. A formatting/protocol weakness of the model." },
+        { key: "syntax_error",  label: "syntax errors",
+          tip: "The applied edit produced code with syntax errors. The model wrote broken code that still counted as a valid edit." },
+        { key: "timeout",       label: "test timeouts",
+          tip: "The exercise test suite timed out (hang, infinite loop, or a too-slow server)." },
+      ];
+      // Columns visible under the current global GPU + quant + text filter,
+      // narrowed by this tab's own controls (min tasks + free-text filter).
+      function aeColumns() {
+        const minTasks = parseInt(document.getElementById("aeMinTasks").value, 10) || 0;
+        const q = document.getElementById("aeFilter").value.trim().toLowerCase();
+        return viewColumns()
+          .filter(c => (c.num_tests_run || 0) >= minTasks)
+          .filter(c => !q || (c.folder + " " + c.bench + " " + c.model).toLowerCase().includes(q))
+          .slice().sort((a, b) => (a.folder + a.bench).localeCompare(b.folder + b.bench));
+      }
+      // A test counts as "only fails" when no visible column passed it.
+      function aeRowPassed(r, cols, metric) {
+        for (const c of cols) {
+          const cell = r.results[c.column_id];
+          if (cell && cell.status === "ran" && cell[metric] === true) return true;
+        }
+        return false;
+      }
+      function aeRows(cols, metric) {
+        const lang = document.getElementById("aeLang").value;
+        const onlyFails = document.getElementById("aeOnlyFails").checked;
+        const q = document.getElementById("aeFilter").value.trim().toLowerCase();
+        return ROWS.filter(r =>
+          (!lang || r.lang === lang) &&
+          (!q || (r.row_id + " " + r.exercise).toLowerCase().includes(q)) &&
+          (!onlyFails || !aeRowPassed(r, cols, metric)));
+      }
+      function aeCountBadge(n, badFrom) {
+        if (!n) return `<span class="badge zero">0</span>`;
+        return `<span class="badge ${n >= badFrom ? "bad" : "warn"}">${n}</span>`;
+      }
+      function aePctBadge(pct) {
+        if (pct == null) return "—";
+        let cls = "zero";
+        if (pct >= 0.25)     cls = "bad";
+        else if (pct >= 0.05) cls = "warn";
+        else if (pct > 0)    cls = "good";
+        return `<span class="badge ${cls}">${Math.round(pct * 100)}%</span>`;
+      }
+
+      // Sparse fact base: one entry per (test, model) cell with any signal.
+      function aeCells(cols, rows) {
+        const out = [];
+        for (const r of rows) {
+          for (const c of cols) {
+            const cell = r.results[c.column_id];
+            if (!cell) continue;
+            const errs = cell.errs || {};
+            if (Object.keys(errs).length || cell.status === "error") {
+              out.push({ r, c, cell, errs });
+            }
+          }
+        }
+        return out;
+      }
+
+      function renderAiderErrors() {
+        const tbl = document.getElementById("aeTbl");
+        const view = document.getElementById("aeView").value;
+        const wantCells = document.getElementById("aeCells").checked;
+        const metric = document.getElementById("aptMetric").value; // p2 | p1
+        const cols = aeColumns();
+        const rows = aeRows(cols, metric);
+        const cells = aeCells(cols, rows);
+
+        // pass rate over each model's full run (all 225 rows) so the quality
+        // column stays stable under this tab's row filters — same approach as
+        // the per-test matrix tab. Computed but shown via tooltips only.
+        const colRate = {};
+        for (const c of cols) {
+          let ran = 0, pass = 0;
+          for (const r of ROWS) {
+            const cell = r.results[c.column_id];
+            if (cell && cell.status === "ran") { ran++; if (cell[metric] === true) pass++; }
+          }
+          colRate[c.column_id] = ran ? pass / ran : 0;
+        }
+
+        document.getElementById("aeKpis").innerHTML =
+          mkAeKpis(cells, cols);
+
+        let html;
+        if (view === "bymodel")      html = aeModelTable(cols, rows, cells, metric, colRate);
+        else if (view === "bysignal") html = aeSignalTable(cols, cells);
+        else                          html = aeTestTable(cols, rows, cells, metric);
+        if (wantCells) html += aeCellMatrix(cols, rows);
+        tbl.innerHTML = html;
+
+        // per-table column sorting (state on the table element)
+        tbl.querySelectorAll("thead th[data-col]").forEach(th => {
+          th.addEventListener("click", () => {
+            const col = th.dataset.col;
+            const t = th.closest("table");
+            if (t.dataset.sortCol === col) t.dataset.sortDir = t.dataset.sortDir === "asc" ? "desc" : "asc";
+            else { t.dataset.sortCol = col; t.dataset.sortDir = "desc"; }
+            renderAiderErrors();
+          });
+        });
+
+        document.getElementById("aeStatus").textContent =
+          `${cols.length} models · ${rows.length} tests · ${cells.length} cells with error signals`
+          + hlSuffix(cols.filter(c => !colDim(c)).length);
+      }
+
+      function mkAeKpis(cells, cols) {
+        const total = {};
+        let blockErr = 0, passAfter = 0;
+        for (const x of cells) {
+          if (x.cell.status === "error") { blockErr++; continue; }
+          if (x.cell.p2 === true) passAfter++;
+          for (const [k, v] of Object.entries(x.errs)) total[k] = (total[k] || 0) + v;
+        }
+        const modelsHit = new Set(cells.map(x => x.c.column_id));
+        let worst = { rid: "—", model: "—", n: 0 };
+        for (const x of cells) {
+          const n = Object.values(x.errs).reduce((a, b) => a + b, 0);
+          if (n > worst.n) worst = { rid: x.r.row_id, model: shortModel(x.c), n };
+        }
+        const kpis = [
+          ["affected cells", cells.length],
+          ["models with errors", modelsHit.size + " / " + cols.length],
+          ["api error outputs", total.error_output || 0],
+          ["ctx exhausted", total.ctx_exhausted || 0],
+          ["malformed responses", total.malformed || 0],
+          ["syntax errors", total.syntax_error || 0],
+          ["test timeouts", total.timeout || 0],
+          ["no-result blocks", blockErr],
+          ["passed anyway", passAfter + (cells.length ? " (" + Math.round(passAfter / cells.length * 100) + "%)" : "")],
+        ];
+        if (worst.n > 0) kpis.push(["worst cell", esc(worst.rid + " @ " + worst.model) + ` <span class="pill">${worst.n}</span>`]);
+        return kpis.map(([k, v]) =>
+          `<div class="kpi"><div class="label">${k}</div><div class="value">${v}</div></div>`
+        ).join("");
+      }
+
+      // ---- per-model table: one row per model column ----
+      function aeModelTable(cols, rows, cells, metric, colRate) {
+        // aggregate per column
+        const stat = new Map();
+        for (const c of cols) stat.set(c.column_id, {
+          c, signals: {}, affected: 0, affectedFail: 0, ran: 0, passed: 0,
+          blocks: 0, topTests: [],
+        });
+        for (const r of rows) {
+          for (const c of cols) {
+            const s = stat.get(c.column_id);
+            const cell = r.results[c.column_id];
+            if (!cell) continue;
+            if (cell.status === "ran") {
+              s.ran++;
+              if (cell[metric] === true) s.passed++;
+            } else {
+              s.blocks++;
+            }
+            const keys = Object.keys(cell.errs || {});
+            if (cell.status === "error" || keys.length) {
+              s.affected++;
+              if (cell.status === "error" || cell[metric] !== true) s.affectedFail++;
+              const total = keys.reduce((n, k) => n + cell.errs[k], 0);
+              for (const k of keys) s.signals[k] = (s.signals[k] || 0) + cell.errs[k];
+              if (cell.status === "error") s.signals.no_result = (s.signals.no_result || 0) + 1;
+              s.topTests.push({ rid: r.row_id, total });
+            }
+          }
+        }
+        const t = document.getElementById("aeTbl");
+        const sortCol = t.dataset.sortCol || "affectedFail";
+        const sortDir = t.dataset.sortDir === "asc" ? 1 : -1;
+        const keyOf = (s) => {
+          if (sortCol === "model") return (s.c.folder + s.c.bench).toLowerCase();
+          if (sortCol === "passRate") return s.ran ? s.passed / s.ran : -1;
+          if (sortCol === "ran") return s.ran;
+          if (sortCol === "affected") return s.affected;
+          if (sortCol === "affectedFail") return s.affectedFail;
+          if (sortCol === "blocks") return s.blocks;
+          if (sortCol === "no_result") return s.signals.no_result || 0;
+          if (sortCol === "topTests") return s.topTests.reduce((n, x) => n + x.total, 0);
+          return s.signals[sortCol] || 0; // signal columns
+        };
+        const arr = [...stat.values()].filter(s => s.affected > 0 || s.blocks > 0 || s.ran > 0);
+        arr.sort((a, b) => {
+          const ka = keyOf(a), kb = keyOf(b);
+          if (typeof ka === "string") return -sortDir * ka.localeCompare(kb);
+          return sortDir * (ka - kb);
+        });
+        const head = "<thead><tr>" +
+          `<th data-col="model" class="rowkey">model</th>` +
+          `<th data-col="passRate" title="share of the tests this model ran that passed (any try) — quality context for the error counts">pass rate</th>` +
+          `<th data-col="ran" class="num" title="tests executed in the selected rows">ran</th>` +
+          SIGNAL_DEFS.map(d =>
+            `<th data-col="${d.key}" class="num" title="${esc(d.tip)}">${d.label}</th>`).join("") +
+          `<th data-col="no_result" class="num" title="test blocks with no outcome at all (exception during the test case)">no result</th>` +
+          `<th data-col="affectedFail" class="num" title="tests with ≥1 error signal that still failed — the model likely never got a fair shot at these">affected failed</th>` +
+          `<th data-col="affected" class="num" title="tests with ≥1 error signal, passed or not">affected all</th>` +
+          `<th data-col="topTests" title="tests with ≥1 error signal, ordered by signal count — where the errors concentrate">top affected tests</th>` +
+          "</tr></thead>";
+        const body = "<tbody>" + arr.map(s => {
+          const suiteTip = esc(s.c.folder + " / " + s.c.bench + " · edit " + (s.c.edit_format || "?")
+            + " · run " + s.c.run_dir + " · " + s.c.num_tests_run + " tests total"
+            + " · suite pass rate " + Math.round((colRate[s.c.column_id] || 0) * 100) + "%");
+          if (!s.affected && !s.blocks) {
+            // clean model — single row summary (only when it ran something)
+            return `<tr class="${colDim(s.c) ? "dim" : ""}">` +
+              `<td class="rowkey" title="${suiteTip}">${esc(shortModel(s.c))}` +
+              (s.c.bench === "aider-diff" ? ` <span class="pill">diff</span>` : "") + `</td>` +
+              `<td>${aePctBadge(s.ran ? s.passed / s.ran : null)}</td>` +
+              `<td class="num">${s.ran}</td>` +
+              SIGNAL_DEFS.map(d => `<td class="num">${aeCountBadge(0, 1)}</td>`).join("") +
+              `<td class="num">${aeCountBadge(0, 1)}</td>` +
+              `<td class="num">${aeCountBadge(0, 1)}</td>` +
+              `<td class="num">${aeCountBadge(0, 1)}</td>` +
+              `<td>clean run</td></tr>`;
+          }
+          const top = s.topTests.slice().sort((a, b) => b.total - a.total).slice(0, 4)
+            .map(x => `${esc(x.rid)} (${x.total})`).join(", ");
+          return `<tr class="${colDim(s.c) ? "dim" : ""}">` +
+            `<td class="rowkey" title="${suiteTip}">${esc(shortModel(s.c))}` +
+            (s.c.bench === "aider-diff" ? ` <span class="pill">diff</span>` : "") + `</td>` +
+            `<td>${aePctBadge(s.ran ? s.passed / s.ran : null)}</td>` +
+            `<td class="num">${s.ran}</td>` +
+            SIGNAL_DEFS.map(d => `<td class="num" title="${esc(d.tip)}">${aeCountBadge(s.signals[d.key] || 0, 20)}</td>`).join("") +
+            `<td class="num">${aeCountBadge(s.blocks, 1)}</td>` +
+            `<td class="num">${aeCountBadge(s.affectedFail, 1)}</td>` +
+            `<td class="num">${aeCountBadge(s.affected, 1)}</td>` +
+            `<td>${esc(top)}</td>` +
+            `</tr>`;
+        }).join("") + "</tbody>";
+        return head + body;
+      }
+
+      // ---- per-signal table: one row per error type ----
+      function aeSignalTable(cols, cells) {
+        const per = new Map(); // signal -> {total, models: Map, tests: Map}
+        for (const x of cells) {
+          if (x.cell.status === "error") {
+            bump(per, "no_result", "no-result blocks", x, 1);
+            continue;
+          }
+          for (const [k, v] of Object.entries(x.errs)) {
+            bump(per, k, SIGNAL_DEFS.find(d => d.key === k)?.label || k, x, v);
+          }
+        }
+        function bump(map, key, label, x, v) {
+          if (!map.has(key)) map.set(key, { key, label, total: 0, models: new Map(), tests: new Map() });
+          const e = map.get(key);
+          e.total += v;
+          e.models.set(x.c.column_id, (e.models.get(x.c.column_id) || 0) + v);
+          e.tests.set(x.r.row_id, (e.tests.get(x.r.row_id) || 0) + v);
+        }
+        const t = document.getElementById("aeTbl");
+        const sortCol = t.dataset.sortCol || "total";
+        const sortDir = t.dataset.sortDir === "asc" ? 1 : -1;
+        const arr = [...per.values()].sort((a, b) =>
+          typeof a[sortCol] === "string" ? -sortDir * a[sortCol].localeCompare(b[sortCol])
+            : sortDir * ((a[sortCol] || 0) - (b[sortCol] || 0)));
+        const head = "<thead><tr>" +
+          `<th data-col="label">error signal</th>` +
+          `<th data-col="total" class="num" title="sum over all selected cells (per-try counts)">total</th>` +
+          `<th class="num" title="distinct models hit">models</th>` +
+          `<th class="num" title="distinct test cases hit">tests</th>` +
+          `<th title="models most affected (signal count, best 5)">top models</th>` +
+          `<th title="test cases most affected (signal count, best 5)">top tests</th>` +
+          "</tr></thead>";
+        const body = "<tbody>" + arr.map(e => {
+          const def = SIGNAL_DEFS.find(d => d.key === e.key);
+          const topModels = [...e.models.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5)
+            .map(([cid, n]) => {
+              const c = cols.find(cc => cc.column_id === cid);
+              return `${esc(c ? shortModel(c) : cid)}: ${n}`;
+            }).join(", ");
+          const topTests = [...e.tests.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5)
+            .map(([rid, n]) => `${esc(rid)}: ${n}`).join(", ");
+          return `<tr>` +
+            `<td class="rowkey" title="${esc(def ? def.tip : e.label)}">${esc(e.label)}</td>` +
+            `<td class="num">${aeCountBadge(e.total, 1)}</td>` +
+            `<td class="num">${e.models.size}</td>` +
+            `<td class="num">${e.tests.size}</td>` +
+            `<td>${esc(topModels)}</td>` +
+            `<td>${esc(topTests)}</td>` +
+            `</tr>`;
+        }).join("") + "</tbody>";
+        return head + body;
+      }
+
+      // ---- per-test table: one row per test case ----
+      function aeTestTable(cols, rows, cells, metric) {
+        const per = new Map(); // row_id -> facts
+        for (const r of rows) {
+          const facts = { r, total: 0, models: 0, sig: {}, sigModels: {}, worstN: 0, worstCol: null };
+          for (const c of cols) {
+            const cell = r.results[c.column_id];
+            if (!cell) continue;
+            const keys = Object.keys(cell.errs || {});
+            if (cell.status === "error" || keys.length) {
+              facts.models++;
+              for (const [k, v] of Object.entries(cell.errs || {})) {
+                facts.sig[k] = (facts.sig[k] || 0) + v;
+                facts.total += v;
+                (facts.sigModels[k] = facts.sigModels[k] || []).push(shortModel(c));
+              }
+              if (cell.status === "error") facts.total += 1;
+              const n = keys.reduce((m, k) => m + cell.errs[k], 0);
+              if (n > facts.worstN) { facts.worstN = n; facts.worstCol = c; }
+            }
+          }
+          if (facts.total > 0 || facts.models > 0) per.set(r.row_id, facts);
+        }
+        const t = document.getElementById("aeTbl");
+        const sortCol = t.dataset.sortCol || "total";
+        const sortDir = t.dataset.sortDir === "asc" ? 1 : -1;
+        let arr = [...per.values()];
+        arr.sort((a, b) => sortCol === "test"
+          ? -sortDir * a.r.row_id.localeCompare(b.r.row_id)
+          : sortDir * ((a[sortCol] || 0) - (b[sortCol] || 0)));
+        const head = "<thead><tr>" +
+          `<th data-col="test" class="rowkey">test case</th>` +
+          SIGNAL_DEFS.map(d =>
+            `<th data-col="sig_${d.key}" class="num" title="${esc(d.tip)}">${d.label}</th>`).join("") +
+          `<th data-col="total" class="num" title="sum of all signals across models">total</th>` +
+          `<th data-col="models" class="num" title="models with ≥1 signal on this test">models</th>` +
+          `<th title="model with the highest signal count on this test">worst model</th>` +
+          "</tr></thead>";
+        const body = "<tbody>" + arr.map(e => {
+          const w = e.worstCol
+            ? `<td class="${colDim(e.worstCol) ? "dim" : ""}" title="${esc(e.worstN + " signal(s) · " + e.worstCol.folder + " / " + e.worstCol.bench + " · run " + e.worstCol.run_dir)}">${esc(shortModel(e.worstCol))}</td>`
+            : `<td>—</td>`;
+          return `<tr>` +
+            `<td class="rowkey" title="${esc(e.r.lang + "/" + e.r.exercise)}">${esc(e.r.row_id)}</td>` +
+            SIGNAL_DEFS.map(d => {
+              const n = e.sig[d.key] || 0;
+              const models = e.sigModels[d.key] || [];
+              return `<td class="num" title="${esc(models.join(", "))}">${aeCountBadge(n, 1)}</td>`;
+            }).join("") +
+            `<td class="num">${aeCountBadge(e.total, 1)}</td>` +
+            `<td class="num">${e.models}</td>` +
+            w +
+            `</tr>`;
+        }).join("") + "</tbody>";
+        return head + body;
+      }
+
+      // ---- optional appended matrix: test × model signal counts ----
+      function aeCellMatrix(cols, rows) {
+        const head = `<thead><tr><th class="rowkey">test case</th>` +
+          cols.map(c => `<th class="${colDim(c) ? "dim" : ""}" title="${esc(c.folder + " / " + c.bench + " · run " + c.run_dir)}">${esc(shortModel(c))}</th>`).join("") +
+          `</tr></thead>`;
+        const body = "<tbody>" + rows.map(r => {
+          const tds = cols.map(c => {
+            const cls = colDim(c) ? ' class="dim"' : "";
+            const cell = r.results[c.column_id];
+            if (!cell) return `<td${cls}></td>`;
+            if (cell.status === "error") {
+              return `<td${cls}><span class="badge zero" title="test block produced no outcome">E</span></td>`;
+            }
+            const keys = Object.keys(cell.errs || {});
+            if (!keys.length) return `<td${cls}></td>`;
+            const total = keys.reduce((n, k) => n + cell.errs[k], 0);
+            const names = keys.map(k => SIGNAL_DEFS.find(d => d.key === k)?.label || k).join(", ");
+            const tip = esc(`${cell.errd} · ${cell.p2 ? "still passed" : "failed"} (${names})`);
+            return `<td${cls}><span class="badge ${total >= 5 ? "bad" : "warn"}" title="${tip}">${total}</span></td>`;
+          }).join("");
+          return `<tr><td class="rowkey">${esc(r.row_id)}</td>${tds}</tr>`;
+        }).join("") + "</tbody>";
+        const cap = `<p class="llmp-note" style="margin-top: 24px;">test case × model — cell = total error-signal count on that test; E = no outcome at all. Hover a cell for the breakdown and outcome.</p>`;
+        return cap + `<table class="grid">${head}${body}</table>`;
+      }
+
       function esc(s) {
         return String(s == null ? "" : s)
           .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
@@ -3506,6 +3979,14 @@
       function wireListeners() {
         ["aptMetric", "aptMinTasks", "aptMinPass", "aptLang", "aptHideFull", "aptHideEmpty", "aptFilter"]
           .forEach(id => document.getElementById(id).addEventListener("input", render));
+        ["aeMinTasks", "aeView", "aeLang", "aeOnlyFails", "aeCells", "aeFilter"]
+          .forEach(id => document.getElementById(id).addEventListener("input", renderAiderErrors));
+      }
+
+      // render both views (matrix + error analysis); cheap enough to always do both.
+      function render() {
+        renderMatrix();
+        renderAiderErrors();
       }
 
       async function load() {

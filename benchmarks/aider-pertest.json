@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-21T16:35:15",
-  "column_count": 46,
+  "generated_at": "2026-12-05T12:35:46",
+  "column_count": 50,
   "row_count": 225,
   "columns": [
     {
@@ -85,6 +85,15 @@
       "num_tests_run": 225
     },
     {
+      "column_id": "gfx1151-Inkling-2-Mini-IQ4_NL|aider",
+      "folder": "gfx1151-Inkling-2-Mini-IQ4_NL",
+      "bench": "aider",
+      "edit_format": "whole",
+      "model": "openai/gfx1151:Inkling-2-Mini-IQ4_NL",
+      "run_dir": "20261121-165637",
+      "num_tests_run": 2
+    },
+    {
       "column_id": "gfx1151-InternScience-Agents-A1-Q8_0|aider",
       "folder": "gfx1151-InternScience-Agents-A1-Q8_0",
       "bench": "aider",
@@ -157,6 +166,15 @@
       "num_tests_run": 19
     },
     {
+      "column_id": "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider",
+      "folder": "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0",
+      "bench": "aider",
+      "edit_format": "whole",
+      "model": "openai/gfx1151:ROCm0:Qwen4-35B-A3B-Q8_0",
+      "run_dir": "20261205-014304",
+      "num_tests_run": 55
+    },
+    {
       "column_id": "mimo-v2.6-flash-rl-iq2s-rocm-dry|aider",
       "folder": "mimo-v2.6-flash-rl-iq2s-rocm-dry",
       "bench": "aider",
@@ -182,6 +200,24 @@
       "model": "openai/gfx1151:MiMo-V2.6-Flash-RL-IQ2_S-dry",
       "run_dir": "20260925-214159",
       "num_tests_run": 33
+    },
+    {
+      "column_id": "rtx5090-Inkling-2-Mini-IQ4_NL|aider",
+      "folder": "rtx5090-Inkling-2-Mini-IQ4_NL",
+      "bench": "aider",
+      "edit_format": "whole",
+      "model": "openai/rtx5090:Inkling-2-Mini-IQ4_NL",
+      "run_dir": "20261121-210104",
+      "num_tests_run": 54
+    },
+    {
+      "column_id": "rtx5090-Inkling-2-Mini-Q8_0|aider",
+      "folder": "rtx5090-Inkling-2-Mini-Q8_0",
+      "bench": "aider",
+      "edit_format": "whole",
+      "model": "openai/rtx5090:Inkling-2-Mini-Q8_0",
+      "run_dir": "20261121-194708",
+      "num_tests_run": 20
     },
     {
       "column_id": "rtx5090-InternScience-Agents-A1-Q4_K_M|aider",
@@ -472,6 +508,18 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
+        },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
           "p2": false,
@@ -514,7 +562,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.8-27B-UD-Q5_K_XL|aider": {
           "p1": false,
@@ -540,7 +592,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -555,7 +611,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "Ornith-1.0-35B-Q5_K_M|aider": {
           "p1": true,
@@ -569,7 +629,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, malformed:1"
+          "errd": "error_output:1, malformed:1",
+          "errs": {
+            "error_output": 1,
+            "malformed": 1
+          }
         },
         "Qwen3.6-35B-A3B-BF16-multigpu|aider-diff": {
           "p1": false,
@@ -594,6 +658,18 @@
           "p2": true,
           "n": 2,
           "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         },
         "rtx5090-Nanbeige4.3-33B-Q6_K_S|aider": {
           "p1": false,
@@ -655,7 +731,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:5"
+          "errd": "error_output:5",
+          "errs": {
+            "error_output": 5
+          }
         },
         "rtx5090-qwen3.8-27b-exl3-3.5bpw-wm|aider": {
           "p1": false,
@@ -663,7 +742,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -708,13 +791,41 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
+        },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
@@ -770,7 +881,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1"
+          "errd": "error_output:1",
+          "errs": {
+            "error_output": 1
+          }
         },
         "rtx5090-qwen3.8-27b-exl3-3.5bpw-wm|aider": {
           "p1": false,
@@ -778,7 +892,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -793,7 +911,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "Ornith-1.0-35B-Q5_K_M|aider": {
           "p1": false,
@@ -807,7 +929,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, malformed:1"
+          "errd": "error_output:1, malformed:1",
+          "errs": {
+            "error_output": 1,
+            "malformed": 1
+          }
         },
         "gfx1151-Ornith-1.0-35B-Q8_0|aider": {
           "p1": false,
@@ -857,7 +983,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1"
+          "errd": "error_output:1",
+          "errs": {
+            "error_output": 1
+          }
         },
         "rtx5090-Qwen3.6-35B-A3B-UD-Q5_K_XL|aider": {
           "p1": false,
@@ -871,7 +1000,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         },
         "rtx5090-Qwen3.8-27B-UD-Q4_K_XL|aider": {
           "p1": false,
@@ -891,7 +1024,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -924,12 +1061,22 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, malformed:1"
+          "errd": "error_output:1, malformed:1",
+          "errs": {
+            "error_output": 1,
+            "malformed": 1
+          }
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
           "status": "ran"
         },
         "mimo-v2.6-flash-rl-iq2s-vulkan|aider": {
@@ -986,7 +1133,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -1073,7 +1224,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1"
+          "errd": "error_output:1",
+          "errs": {
+            "error_output": 1
+          }
         },
         "rtx5090-Qwen3.6-35B-A3B-UD-Q2_K_XL|aider": {
           "p1": false,
@@ -1117,7 +1271,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -1240,7 +1398,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -1297,7 +1459,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, malformed:1"
+          "errd": "error_output:1, malformed:1",
+          "errs": {
+            "error_output": 1,
+            "malformed": 1
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
@@ -1359,7 +1525,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -1404,13 +1574,35 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
+        },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
@@ -1436,7 +1628,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2"
+          "errd": "error_output:2",
+          "errs": {
+            "error_output": 2
+          }
         },
         "rtx5090-Qwen3.6-35B-A3B-UD-Q5_K_XL|aider": {
           "p1": false,
@@ -1456,7 +1651,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1"
+          "errd": "error_output:1",
+          "errs": {
+            "error_output": 1
+          }
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
           "p1": false,
@@ -1464,7 +1662,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1"
+          "errd": "error_output:1",
+          "errs": {
+            "error_output": 1
+          }
         },
         "rtx5090-qwen3.8-27b-exl3-3.5bpw-wm|aider": {
           "p1": false,
@@ -1472,7 +1673,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -1505,7 +1710,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, malformed:1"
+          "errd": "error_output:1, malformed:1",
+          "errs": {
+            "error_output": 1,
+            "malformed": 1
+          }
         },
         "gfx1151-Ornith-1.0-35B-Q8_0|aider": {
           "p1": true,
@@ -1573,7 +1782,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.8-27B-UD-Q5_K_XL|aider": {
           "p1": true,
@@ -1593,7 +1806,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -1632,7 +1849,28 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1"
+          "errd": "error_output:1",
+          "errs": {
+            "error_output": 1
+          }
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
@@ -1694,7 +1932,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -1739,7 +1981,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "mimo-v2.6-flash-rl-iq2s-vulkan-dry|aider": {
           "p1": false,
@@ -1771,7 +2017,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1"
+          "errd": "error_output:1",
+          "errs": {
+            "error_output": 1
+          }
         },
         "rtx5090-Qwen3.6-35B-A3B-UD-Q5_K_XL|aider": {
           "p1": false,
@@ -1809,7 +2058,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -1848,13 +2101,23 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
@@ -1928,7 +2191,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -1962,6 +2229,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -2021,7 +2294,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -2065,6 +2342,18 @@
           "p2": true,
           "n": 1,
           "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, malformed:2",
+          "errs": {
+            "error_output": 2,
+            "malformed": 2
+          }
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": true,
@@ -2132,7 +2421,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         },
         "rtx5090-vllm-dockerized-Qwen3.8-27B-NVFP4-CUDA|aider": {
           "p1": true,
@@ -2225,7 +2518,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-qwen3.8-27b-exl3-3.5bpw-wm|aider": {
           "p1": false,
@@ -2233,7 +2530,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -2260,7 +2561,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, malformed:1"
+          "errd": "error_output:1, malformed:1",
+          "errs": {
+            "error_output": 1,
+            "malformed": 1
+          }
         },
         "gfx1151-Ornith-1.0-35B-Q8_0|aider": {
           "p1": false,
@@ -2273,6 +2578,18 @@
           "p2": false,
           "n": 2,
           "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, malformed:1",
+          "errs": {
+            "error_output": 1,
+            "malformed": 1
+          }
         },
         "mimo-v2.6-flash-rl-iq2s-vulkan-dry|aider": {
           "p1": false,
@@ -2310,7 +2627,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1"
+          "errd": "error_output:1",
+          "errs": {
+            "error_output": 1
+          }
         },
         "rtx5090-Qwen3.6-35B-A3B-UD-Q5_K_XL|aider": {
           "p1": false,
@@ -2324,7 +2644,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, malformed:1"
+          "errd": "error_output:1, malformed:1",
+          "errs": {
+            "error_output": 1,
+            "malformed": 1
+          }
         },
         "rtx5090-freetoken-qwen3.6-35b-a3b-nvfp4|aider": {
           "p1": false,
@@ -2344,7 +2668,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -2371,7 +2699,11 @@
           "n": 1,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, malformed:1"
+          "errd": "error_output:1, malformed:1",
+          "errs": {
+            "error_output": 1,
+            "malformed": 1
+          }
         },
         "Qwen3.6-35B-GGUF.BF16.splitted.2-3|aider": {
           "p1": true,
@@ -2457,7 +2789,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         },
         "rtx5090-vllm-dockerized-Qwen3.8-27B-NVFP4-CUDA|aider": {
           "p1": true,
@@ -2574,7 +2910,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -2625,7 +2965,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:4"
+          "errd": "error_output:4",
+          "errs": {
+            "error_output": 4
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
@@ -2669,7 +3012,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         },
         "rtx5090-gemma-4-31B-it-UD-Q4_K_XL|aider": {
           "p1": false,
@@ -2689,7 +3036,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -2727,6 +3078,18 @@
           "p2": true,
           "n": 1,
           "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, malformed:2",
+          "errs": {
+            "error_output": 2,
+            "malformed": 2
+          }
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
@@ -2788,7 +3151,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -2839,7 +3206,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2"
+          "errd": "error_output:2",
+          "errs": {
+            "error_output": 2
+          }
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
           "p1": true,
@@ -2913,7 +3283,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -2928,7 +3302,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "Ornith-1.0-35B-Q5_K_M|aider": {
           "p1": false,
@@ -2954,6 +3332,18 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
+        },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
@@ -2978,7 +3368,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, malformed:1"
+          "errd": "error_output:1, malformed:1",
+          "errs": {
+            "error_output": 1,
+            "malformed": 1
+          }
         },
         "rtx5090-Qwen3.6-35B-A3B-UD-Q2_K_XL|aider": {
           "p1": false,
@@ -2998,7 +3392,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1"
+          "errd": "error_output:1",
+          "errs": {
+            "error_output": 1
+          }
         },
         "rtx5090-Qwen3.8-27B-UD-Q5_K_XL|aider": {
           "p1": false,
@@ -3024,7 +3421,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -3062,6 +3463,18 @@
           "p2": false,
           "n": 2,
           "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "mimo-v2.6-flash-rl-iq2s-vulkan-dry|aider": {
           "p1": false,
@@ -3123,7 +3536,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -3222,7 +3639,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -3255,7 +3676,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "timeouts:1"
+          "errd": "timeout:1",
+          "errs": {
+            "timeout": 1
+          }
         },
         "gfx1151-Ornith-1.0-35B-Q8_0|aider": {
           "p1": true,
@@ -3329,7 +3753,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         }
       }
     },
@@ -3380,7 +3808,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
@@ -3430,7 +3862,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -3541,7 +3977,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -3568,7 +4008,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "timeouts:1"
+          "errd": "timeout:1",
+          "errs": {
+            "timeout": 1
+          }
         },
         "gfx1151-Ornith-1.0-35B-Q8_0|aider": {
           "p1": true,
@@ -3612,7 +4055,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.8-27B-UD-Q5_K_XL|aider": {
           "p1": false,
@@ -3638,7 +4085,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -3743,7 +4194,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -3860,7 +4315,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -3899,13 +4358,29 @@
           "n": 1,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "mimo-v2.6-flash-rl-iq2s-vulkan-dry|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": true,
@@ -3961,7 +4436,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -4054,7 +4533,11 @@
           "n": 1,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-vllm-dockerized-Qwen3.8-27B-NVFP4-CUDA|aider": {
           "p1": false,
@@ -4103,6 +4586,12 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
@@ -4159,7 +4648,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -4252,7 +4745,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -4375,7 +4872,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -4468,7 +4969,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -4516,6 +5021,12 @@
         "gfx1151-ROCm0-Ornith-1.0-35B-Q8_0|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -4585,7 +5096,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -4630,7 +5145,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
@@ -4638,7 +5157,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "timeouts:2"
+          "errd": "timeout:2",
+          "errs": {
+            "timeout": 2
+          }
         },
         "rtx5090-Qwen3.6-27B-UD-Q4_K_XL|aider": {
           "p1": false,
@@ -4652,7 +5174,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "timeouts:2"
+          "errd": "timeout:2",
+          "errs": {
+            "timeout": 2
+          }
         },
         "rtx5090-Qwen3.6-35B-A3B-UD-Q2_K_XL|aider": {
           "p1": false,
@@ -4660,7 +5185,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "timeouts:1"
+          "errd": "timeout:1",
+          "errs": {
+            "timeout": 1
+          }
         },
         "rtx5090-Qwen3.6-35B-A3B-UD-Q5_K_XL|aider": {
           "p1": false,
@@ -4674,7 +5202,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         },
         "rtx5090-Qwen3.8-27B-UD-Q5_K_XL|aider": {
           "p1": false,
@@ -4694,7 +5226,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -4733,9 +5269,24 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2"
+          "errd": "error_output:2",
+          "errs": {
+            "error_output": 2
+          }
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -4789,7 +5340,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:16"
+          "errd": "error_output:16",
+          "errs": {
+            "error_output": 16
+          }
         },
         "rtx5090-qwen3.8-27b-exl3-3.5bpw-wm|aider": {
           "p1": false,
@@ -4797,7 +5351,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -4842,7 +5400,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.6-27B-UD-Q4_K_XL|aider": {
           "p1": false,
@@ -4892,7 +5454,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -4991,7 +5557,11 @@
           "n": 1,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         }
       }
     },
@@ -5024,7 +5594,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2"
+          "errd": "error_output:2",
+          "errs": {
+            "error_output": 2
+          }
         },
         "gfx1151-Ornith-1.0-35B-Q8_0|aider": {
           "p1": false,
@@ -5037,6 +5610,24 @@
           "p2": true,
           "n": 2,
           "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
@@ -5104,7 +5695,11 @@
           "n": 1,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         }
       }
     },
@@ -5144,6 +5739,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -5209,7 +5810,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -5260,7 +5865,23 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:12, ctx_exhausted:1"
+          "errd": "error_output:12, ctx_exhausted:1",
+          "errs": {
+            "error_output": 12,
+            "ctx_exhausted": 1
+          }
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
@@ -5328,7 +5949,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -5343,7 +5968,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1"
+          "errd": "error_output:1",
+          "errs": {
+            "error_output": 1
+          }
         },
         "Ornith-1.0-35B-Q5_K_M|aider": {
           "p1": false,
@@ -5369,7 +5997,16 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1"
+          "errd": "error_output:1",
+          "errs": {
+            "error_output": 1
+          }
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         },
         "rtx5090-Nanbeige4.3-33B-Q4_K_M|aider": {
           "p1": false,
@@ -5383,7 +6020,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1"
+          "errd": "error_output:1",
+          "errs": {
+            "error_output": 1
+          }
         },
         "rtx5090-Qwen3.6-27B-UD-Q4_K_XL|aider": {
           "p1": true,
@@ -5397,7 +6037,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1"
+          "errd": "error_output:1",
+          "errs": {
+            "error_output": 1
+          }
         },
         "rtx5090-Qwen3.6-27B-UD-Q5_K_XL|aider-diff": {
           "p1": false,
@@ -5405,7 +6048,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1"
+          "errd": "error_output:1",
+          "errs": {
+            "error_output": 1
+          }
         },
         "rtx5090-Qwen3.6-35B-A3B-UD-Q2_K_XL|aider": {
           "p1": false,
@@ -5431,7 +6077,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1"
+          "errd": "error_output:1",
+          "errs": {
+            "error_output": 1
+          }
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
           "p1": false,
@@ -5445,7 +6094,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -5496,6 +6149,18 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
           "p2": false,
@@ -5550,7 +6215,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -5655,7 +6324,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -5760,7 +6433,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1"
+          "errd": "error_output:1",
+          "errs": {
+            "error_output": 1
+          }
         },
         "rtx5090-qwen3.8-27b-exl3-3.5bpw-wm|aider": {
           "p1": false,
@@ -5768,7 +6444,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         },
         "rtx5090-vllm-dockerized-Qwen3.8-27B-NVFP4-CUDA|aider": {
           "p1": false,
@@ -5795,7 +6475,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "gfx1151-Hy3-Q2_K_L-split.1-4|aider": {
           "p1": false,
@@ -5863,7 +6547,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -5938,7 +6626,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -5976,6 +6668,18 @@
           "p2": true,
           "n": 1,
           "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
@@ -6031,7 +6735,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -6106,7 +6814,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1"
+          "errd": "error_output:1",
+          "errs": {
+            "error_output": 1
+          }
         },
         "rtx5090-Qwen3.6-35B-A3B-UD-Q2_K_XL|aider": {
           "p1": false,
@@ -6132,7 +6843,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         },
         "rtx5090-freetoken-qwen3.6-35b-a3b-nvfp4|aider": {
           "p1": false,
@@ -6152,7 +6867,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -6251,7 +6970,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -6293,6 +7016,18 @@
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": false,
           "n": 2,
           "status": "ran"
         },
@@ -6368,7 +7103,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -6407,13 +7146,29 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
+        },
         "rtx5090-Nex-N2.5-mini-Q4_K_L|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
@@ -6463,7 +7218,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -6506,6 +7265,12 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
@@ -6562,7 +7327,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -6673,7 +7442,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -6712,7 +7485,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2"
+          "errd": "error_output:2",
+          "errs": {
+            "error_output": 2
+          }
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
           "p1": true,
@@ -6774,7 +7550,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -6861,7 +7641,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         }
       }
     },
@@ -6904,6 +7688,12 @@
           "p1": false,
           "p2": true,
           "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
@@ -6978,7 +7768,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -7071,7 +7865,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
           "p1": true,
@@ -7085,7 +7883,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -7184,7 +7986,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -7218,6 +8024,18 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -7283,7 +8101,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -7394,7 +8216,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -7437,6 +8263,12 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
@@ -7487,7 +8319,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2"
+          "errd": "error_output:2",
+          "errs": {
+            "error_output": 2
+          }
         },
         "rtx5090-Qwen3.8-27B-MTP-Q4_0|aider": {
           "p1": false,
@@ -7513,7 +8348,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -7618,7 +8457,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "timeouts:1"
+          "errd": "timeout:1",
+          "errs": {
+            "timeout": 1
+          }
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
           "p1": false,
@@ -7626,7 +8468,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "timeouts:1"
+          "errd": "timeout:1",
+          "errs": {
+            "timeout": 1
+          }
         },
         "rtx5090-qwen3.8-27b-exl3-3.5bpw-wm|aider": {
           "p1": false,
@@ -7634,7 +8479,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -7739,7 +8588,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -7844,7 +8697,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -7937,7 +8794,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -7970,7 +8831,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:15"
+          "errd": "error_output:15",
+          "errs": {
+            "error_output": 15
+          }
         },
         "gfx1151-Ornith-1.0-35B-Q8_0|aider": {
           "p1": false,
@@ -7985,6 +8849,12 @@
           "status": "ran"
         },
         "mimo-v2.6-flash-rl-iq2s-vulkan-dry|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -8044,7 +8914,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -8059,7 +8933,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "Ornith-1.0-35B-Q4_K_M|aider": {
           "p1": false,
@@ -8133,7 +9011,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-gemma-4-31B-it-UD-Q4_K_XL|aider": {
           "p1": false,
@@ -8153,7 +9035,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -8193,6 +9079,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -8276,7 +9168,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -8387,7 +9283,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -8486,7 +9386,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -8520,6 +9424,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -8567,7 +9477,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -8605,6 +9519,18 @@
           "p2": false,
           "n": 2,
           "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
@@ -8654,7 +9580,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -8696,6 +9626,12 @@
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
           "n": 2,
           "status": "ran"
         },
@@ -8765,7 +9701,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -8780,7 +9720,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "Ornith-1.0-35B-Q5_K_M|aider": {
           "p1": false,
@@ -8818,7 +9762,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.6-27B-UD-Q4_K_XL|aider": {
           "p1": false,
@@ -8874,7 +9822,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -8985,7 +9937,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -9019,6 +9975,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -9066,7 +10028,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
           "p1": false,
@@ -9080,7 +10046,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -9185,7 +10155,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -9302,7 +10276,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -9352,6 +10330,18 @@
           "p2": true,
           "n": 2,
           "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": true,
@@ -9431,7 +10421,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -9482,7 +10476,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
@@ -9526,7 +10524,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         },
         "rtx5090-Qwen3.8-27B-UD-Q5_K_XL|aider": {
           "p1": false,
@@ -9552,7 +10554,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -9591,6 +10597,24 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
+        },
         "rtx5090-Nanbeige4.3-33B-Q6_K_S|aider": {
           "p1": false,
           "p2": false,
@@ -9603,7 +10627,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
@@ -9671,7 +10699,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -9770,7 +10802,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.8-27B-UD-Q5_K_XL|aider": {
           "p1": false,
@@ -9790,7 +10826,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -9841,7 +10881,17 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
@@ -9915,7 +10965,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -10014,7 +11068,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1"
+          "errd": "error_output:1",
+          "errs": {
+            "error_output": 1
+          }
         },
         "rtx5090-qwen3.8-27b-exl3-3.5bpw-wm|aider": {
           "p1": false,
@@ -10022,7 +11079,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -10056,6 +11117,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -10121,7 +11188,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -10154,12 +11225,21 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1"
+          "errd": "error_output:1",
+          "errs": {
+            "error_output": 1
+          }
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
@@ -10198,7 +11278,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -10238,6 +11322,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.8-Flash-Next-UD-Q4_K_XL|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -10309,7 +11399,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -10336,7 +11430,11 @@
           "n": 1,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, malformed:1"
+          "errd": "error_output:1, malformed:1",
+          "errs": {
+            "error_output": 1,
+            "malformed": 1
+          }
         },
         "gfx1151-Hy3-Q2_K_L-split.1-4|aider": {
           "p1": false,
@@ -10428,7 +11526,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -10503,7 +11605,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -10554,7 +11660,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
@@ -10586,7 +11696,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1"
+          "errd": "error_output:1",
+          "errs": {
+            "error_output": 1
+          }
         },
         "rtx5090-Qwen3.6-35B-A3B-UD-Q5_K_XL|aider": {
           "p1": false,
@@ -10600,7 +11713,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.8-27B-UD-Q5_K_XL|aider": {
           "p1": false,
@@ -10626,7 +11743,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -10641,7 +11762,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "Ornith-1.0-35B-Q5_K_M|aider": {
           "p1": false,
@@ -10649,7 +11774,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "gfx1151-Hy3-Q2_K_L-split.1-4|aider": {
           "p1": false,
@@ -10664,6 +11793,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -10729,7 +11864,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -10774,6 +11913,24 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
+        },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": true,
           "p2": true,
@@ -10846,7 +12003,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -10884,6 +12045,18 @@
           "p2": false,
           "n": 2,
           "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
@@ -10951,7 +12124,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -11056,7 +12233,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -11101,6 +12282,12 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "mimo-v2.6-flash-rl-iq2s-vulkan|aider": {
           "p1": false,
           "p2": false,
@@ -11108,6 +12295,12 @@
           "status": "ran"
         },
         "mimo-v2.6-flash-rl-iq2s-vulkan-dry|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -11137,7 +12330,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:4"
+          "errd": "error_output:4",
+          "errs": {
+            "error_output": 4
+          }
         },
         "rtx5090-Qwen3.6-35B-A3B-UD-Q5_K_XL|aider": {
           "p1": false,
@@ -11175,7 +12371,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -11213,6 +12413,18 @@
           "p2": true,
           "n": 2,
           "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "mimo-v2.6-flash-rl-iq2s-vulkan|aider": {
           "p1": false,
@@ -11286,7 +12498,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -11326,6 +12542,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -11385,7 +12607,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -11419,6 +12645,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -11508,7 +12740,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -11529,7 +12765,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "gfx1151-Hy3-Q2_K_L-split.1-4|aider": {
           "p1": false,
@@ -11548,6 +12788,18 @@
           "p2": true,
           "n": 1,
           "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": true,
@@ -11609,7 +12861,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -11660,7 +12916,11 @@
           "n": 1,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": true,
@@ -11740,7 +13000,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -11779,6 +13043,18 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
           "p2": false,
@@ -11797,7 +13073,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:11"
+          "errd": "error_output:11",
+          "errs": {
+            "error_output": 11
+          }
         },
         "rtx5090-Qwen3.6-35B-A3B-UD-IQ1_M|aider": {
           "p1": false,
@@ -11847,7 +13126,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -11964,7 +13247,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -11998,6 +13285,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -12075,7 +13368,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -12115,6 +13412,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -12174,7 +13477,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -12225,7 +13532,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
@@ -12293,7 +13604,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -12344,7 +13659,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": true,
@@ -12406,7 +13725,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -12517,7 +13840,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -12568,13 +13895,29 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
+        },
         "rtx5090-Nex-N2.5-mini-Q4_K_L|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
@@ -12624,7 +13967,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -12711,7 +14058,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.8-27B-UD-Q5_K_XL|aider": {
           "p1": true,
@@ -12737,7 +14088,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -12776,19 +14131,41 @@
           "n": 1,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "mimo-v2.6-flash-rl-iq2s-vulkan|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "mimo-v2.6-flash-rl-iq2s-vulkan-dry|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
           "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
@@ -12862,7 +14239,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -12902,6 +14283,12 @@
           "status": "ran"
         },
         "mimo-v2.6-flash-rl-iq2s-vulkan|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -12979,7 +14366,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -13024,7 +14415,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "timeouts:1"
+          "errd": "timeout:1",
+          "errs": {
+            "timeout": 1
+          }
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
@@ -13068,7 +14462,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         },
         "rtx5090-Qwen3.8-27B-UD-Q5_K_XL|aider": {
           "p1": true,
@@ -13100,7 +14498,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -13139,9 +14541,21 @@
           "n": 1,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "mimo-v2.6-flash-rl-iq2s-vulkan-dry|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -13217,7 +14631,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -13304,7 +14722,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -13341,6 +14763,12 @@
           "p1": false,
           "p2": true,
           "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "mimo-v2.6-flash-rl-iq2s-vulkan|aider": {
@@ -13415,7 +14843,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -13490,7 +14922,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1"
+          "errd": "error_output:1",
+          "errs": {
+            "error_output": 1
+          }
         },
         "rtx5090-Qwen3.6-35B-A3B-UD-Q5_K_XL|aider": {
           "p1": true,
@@ -13528,7 +14963,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -13579,7 +15018,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
@@ -13635,7 +15078,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -13680,7 +15127,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "timeouts:1"
+          "errd": "timeout:1",
+          "errs": {
+            "timeout": 1
+          }
         },
         "mimo-v2.6-flash-rl-iq2s-vulkan-dry|aider": {
           "p1": false,
@@ -13694,7 +15144,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "timeouts:1"
+          "errd": "timeout:1",
+          "errs": {
+            "timeout": 1
+          }
         },
         "rtx5090-Qwen3.6-27B-UD-Q4_K_XL|aider": {
           "p1": false,
@@ -13702,7 +15155,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "timeouts:1"
+          "errd": "timeout:1",
+          "errs": {
+            "timeout": 1
+          }
         },
         "rtx5090-Qwen3.6-27B-UD-Q4_K_XL|aider-diff": {
           "p1": false,
@@ -13710,7 +15166,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "timeouts:1"
+          "errd": "timeout:1",
+          "errs": {
+            "timeout": 1
+          }
         },
         "rtx5090-Qwen3.6-27B-UD-Q5_K_XL|aider-diff": {
           "p1": false,
@@ -13718,7 +15177,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "timeouts:1"
+          "errd": "timeout:1",
+          "errs": {
+            "timeout": 1
+          }
         },
         "rtx5090-Qwen3.6-35B-A3B-UD-Q5_K_XL|aider": {
           "p1": false,
@@ -13726,7 +15188,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "timeouts:1"
+          "errd": "timeout:1",
+          "errs": {
+            "timeout": 1
+          }
         },
         "rtx5090-Qwen3.8-27B-MTP-Q4_0|aider": {
           "p1": false,
@@ -13752,7 +15217,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -13809,7 +15278,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.6-27B-UD-Q4_K_XL|aider": {
           "p1": false,
@@ -13829,7 +15302,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1"
+          "errd": "error_output:1",
+          "errs": {
+            "error_output": 1
+          }
         },
         "rtx5090-Qwen3.6-35B-A3B-UD-Q3_K_XL|aider": {
           "p1": false,
@@ -13861,7 +15337,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -13904,6 +15384,12 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
@@ -13972,7 +15458,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -14083,7 +15573,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -14176,7 +15670,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -14293,7 +15791,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -14392,7 +15894,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -14432,6 +15938,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -14503,7 +16015,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -14590,7 +16106,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2"
+          "errd": "error_output:2",
+          "errs": {
+            "error_output": 2
+          }
         },
         "rtx5090-Qwen3.8-27B-MTP-Q4_0|aider": {
           "p1": true,
@@ -14610,7 +16129,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "timeouts:1"
+          "errd": "timeout:1",
+          "errs": {
+            "timeout": 1
+          }
         },
         "rtx5090-qwen3.8-27b-exl3-3.5bpw-wm|aider": {
           "p1": false,
@@ -14618,7 +16140,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -14656,6 +16182,18 @@
           "p2": true,
           "n": 1,
           "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": true,
@@ -14705,7 +16243,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -14739,6 +16281,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -14792,7 +16340,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -14897,7 +16449,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -14996,7 +16552,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -15041,7 +16601,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": true,
@@ -15103,7 +16667,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -15196,7 +16764,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -15241,7 +16813,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2"
+          "errd": "error_output:2",
+          "errs": {
+            "error_output": 2
+          }
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
           "p1": false,
@@ -15252,6 +16827,12 @@
         "mimo-v2.6-flash-rl-iq2s-vulkan-dry|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -15327,7 +16908,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -15438,7 +17023,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -15484,6 +17073,12 @@
           "status": "ran"
         },
         "mimo-v2.6-flash-rl-iq2s-vulkan|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -15555,7 +17150,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -15576,7 +17175,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "gfx1151-Hy3-Q2_K_L-split.1-4|aider": {
           "p1": false,
@@ -15591,6 +17194,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -15632,7 +17241,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         },
         "rtx5090-Qwen3.8-27B-UD-Q5_K_XL|aider": {
           "p1": false,
@@ -15658,7 +17271,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -15775,7 +17392,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -15892,7 +17513,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -15949,6 +17574,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
@@ -15961,7 +17592,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
@@ -16017,7 +17652,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -16061,6 +17700,18 @@
           "p2": true,
           "n": 1,
           "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": true,
@@ -16122,7 +17773,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -16167,7 +17822,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
@@ -16223,7 +17882,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -16269,6 +17932,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -16334,7 +18003,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -16439,7 +18112,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -16482,6 +18159,12 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
@@ -16550,7 +18233,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -16661,7 +18348,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -16796,7 +18487,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -16859,7 +18554,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1"
+          "errd": "error_output:1",
+          "errs": {
+            "error_output": 1
+          }
         },
         "rtx5090-Qwen3.6-35B-A3B-UD-Q2_K_XL|aider": {
           "p1": false,
@@ -16903,7 +18601,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -16984,7 +18686,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.8-27B-UD-Q5_K_XL|aider": {
           "p1": true,
@@ -17010,7 +18716,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -17050,6 +18760,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -17109,7 +18825,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -17157,6 +18877,12 @@
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": false,
           "n": 2,
           "status": "ran"
         },
@@ -17232,7 +18958,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -17266,6 +18996,18 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -17337,7 +19079,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -17388,7 +19134,23 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         },
         "rtx5090-Nanbeige4.3-33B-Q6_K_S|aider": {
           "p1": false,
@@ -17396,7 +19158,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
@@ -17440,7 +19206,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -17563,7 +19333,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -17656,7 +19430,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         }
       }
     },
@@ -17693,6 +19471,12 @@
           "p1": false,
           "p2": false,
           "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
@@ -17755,7 +19539,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -17794,7 +19582,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, malformed:1"
+          "errd": "error_output:1, malformed:1",
+          "errs": {
+            "error_output": 1,
+            "malformed": 1
+          }
         },
         "gfx1151-Ornith-1.0-35B-Q8_0|aider": {
           "p1": true,
@@ -17874,7 +19666,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -17911,6 +19707,12 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
@@ -17973,7 +19775,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -18010,6 +19816,12 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
@@ -18078,7 +19890,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         },
         "rtx5090-vllm-dockerized-Qwen3.8-27B-NVFP4-CUDA|aider": {
           "p1": false,
@@ -18123,7 +19939,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2"
+          "errd": "error_output:2",
+          "errs": {
+            "error_output": 2
+          }
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
           "p1": false,
@@ -18173,7 +19992,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.8-27B-UD-Q5_K_XL|aider": {
           "p1": true,
@@ -18199,7 +20022,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -18322,7 +20149,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -18421,7 +20252,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -18478,6 +20313,18 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
+        },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
@@ -18532,7 +20379,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -18649,7 +20500,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -18694,11 +20549,29 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "mimo-v2.6-flash-rl-iq2s-vulkan|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
           "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
@@ -18766,7 +20639,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -18811,6 +20688,12 @@
           "n": 1,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
@@ -18871,7 +20754,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -18898,7 +20785,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1"
+          "errd": "error_output:1",
+          "errs": {
+            "error_output": 1
+          }
         },
         "gfx1151-Hy3-Q2_K_L-split.1-4|aider": {
           "p1": false,
@@ -18918,6 +20808,12 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Nanbeige4.3-33B-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
@@ -18930,7 +20826,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
@@ -18938,7 +20838,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "timeouts:1"
+          "errd": "timeout:1",
+          "errs": {
+            "timeout": 1
+          }
         },
         "rtx5090-Qwen3.6-27B-UD-Q4_K_XL|aider": {
           "p1": false,
@@ -18952,7 +20855,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "timeouts:2"
+          "errd": "timeout:2",
+          "errs": {
+            "timeout": 2
+          }
         },
         "rtx5090-Qwen3.6-27B-UD-Q5_K_XL|aider-diff": {
           "p1": false,
@@ -18960,7 +20866,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "timeouts:1"
+          "errd": "timeout:1",
+          "errs": {
+            "timeout": 1
+          }
         },
         "rtx5090-Qwen3.6-27B-UD-Q5_K_XL-precise-coding-tasks|aider": {
           "p1": false,
@@ -18968,7 +20877,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "timeouts:1"
+          "errd": "timeout:1",
+          "errs": {
+            "timeout": 1
+          }
         },
         "rtx5090-Qwen3.6-35B-A3B-UD-IQ1_M|aider": {
           "p1": false,
@@ -19000,7 +20912,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "timeouts:1"
+          "errd": "timeout:1",
+          "errs": {
+            "timeout": 1
+          }
         },
         "rtx5090-qwen3.8-27b-exl3-3.5bpw-wm|aider": {
           "p1": false,
@@ -19008,7 +20923,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -19101,7 +21020,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -19135,6 +21058,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -19182,7 +21111,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2"
+          "errd": "error_output:2",
+          "errs": {
+            "error_output": 2
+          }
         },
         "rtx5090-qwen3.8-27b-exl3-3.5bpw-wm|aider": {
           "p1": false,
@@ -19190,7 +21122,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -19301,7 +21237,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -19328,7 +21268,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "gfx1151-Hy3-Q2_K_L-split.1-4|aider": {
           "p1": false,
@@ -19354,11 +21298,29 @@
           "n": 1,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "mimo-v2.6-flash-rl-iq2s-vulkan|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
           "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
@@ -19438,7 +21400,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -19476,6 +21442,18 @@
           "p2": true,
           "n": 2,
           "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": true,
@@ -19549,7 +21527,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -19589,6 +21571,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -19642,7 +21630,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-freetoken-qwen3.6-35b-a3b-nvfp4|aider": {
           "p1": false,
@@ -19662,7 +21654,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -19702,6 +21698,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -19755,7 +21757,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -19854,7 +21860,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -19899,7 +21909,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
@@ -19961,7 +21975,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -19994,7 +22012,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, malformed:1"
+          "errd": "error_output:1, malformed:1",
+          "errs": {
+            "error_output": 1,
+            "malformed": 1
+          }
         },
         "gfx1151-Ornith-1.0-35B-Q8_0|aider": {
           "p1": false,
@@ -20005,6 +22027,12 @@
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -20056,7 +22084,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.8-27B-ABL-Q5_K_M|aider": {
           "p1": false,
@@ -20094,7 +22126,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -20217,7 +22253,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         }
       }
     },
@@ -20274,6 +22314,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
@@ -20322,7 +22368,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.8-27B-UD-Q5_K_XL|aider": {
           "p1": false,
@@ -20342,7 +22392,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -20447,7 +22501,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -20534,7 +22592,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -20651,7 +22713,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -20666,7 +22732,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "Ornith-1.0-35B-Q5_K_M|aider": {
           "p1": false,
@@ -20734,7 +22804,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:8"
+          "errd": "error_output:8",
+          "errs": {
+            "error_output": 8
+          }
         },
         "rtx5090-Qwen3.6-35B-A3B-UD-Q5_K_XL-MTP|aider": {
           "p1": false,
@@ -20766,7 +22839,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -20877,7 +22954,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -20922,7 +23003,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Nex-N2.5-mini-Q4_K_L|aider": {
           "p1": false,
@@ -20996,7 +23081,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -21034,6 +23123,18 @@
           "p2": true,
           "n": 2,
           "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
@@ -21089,7 +23190,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -21200,7 +23305,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -21237,6 +23346,12 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
           "status": "ran"
         },
         "mimo-v2.6-flash-rl-iq2s-vulkan-dry|aider": {
@@ -21305,7 +23420,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -21331,6 +23450,18 @@
           "p2": false,
           "n": 2,
           "status": "ran"
+        },
+        "gfx1151-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         },
         "gfx1151-Ornith-1.0-35B-Q8_0|aider": {
           "p1": false,
@@ -21398,7 +23529,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -21442,6 +23577,24 @@
           "p2": true,
           "n": 1,
           "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": true,
@@ -21503,7 +23656,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         }
       }
     },
@@ -21542,7 +23699,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, malformed:1"
+          "errd": "error_output:1, malformed:1",
+          "errs": {
+            "error_output": 1,
+            "malformed": 1
+          }
         },
         "gfx1151-Ornith-1.0-35B-Q8_0|aider": {
           "p1": false,
@@ -21555,6 +23716,18 @@
           "p2": true,
           "n": 1,
           "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": true,
@@ -21610,7 +23783,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -21665,6 +23842,12 @@
           "p1": false,
           "p2": true,
           "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
@@ -21751,7 +23934,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -21789,6 +23976,18 @@
           "p2": true,
           "n": 2,
           "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
@@ -21844,7 +24043,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -21913,7 +24116,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1"
+          "errd": "error_output:1",
+          "errs": {
+            "error_output": 1
+          }
         },
         "rtx5090-Qwen3.6-35B-A3B-UD-Q2_K_XL|aider": {
           "p1": false,
@@ -21951,7 +24157,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -22026,7 +24236,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.8-27B-MTP-Q4_0|aider": {
           "p1": false,
@@ -22034,7 +24248,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         },
         "rtx5090-freetoken-qwen3.6-35b-a3b-nvfp4|aider": {
           "p1": true,
@@ -22048,7 +24266,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
           "p1": true,
@@ -22062,7 +24284,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -22096,6 +24322,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -22155,7 +24387,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -22242,7 +24478,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -22287,7 +24527,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
@@ -22331,7 +24575,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.8-27B-UD-Q5_K_XL|aider": {
           "p1": false,
@@ -22351,7 +24599,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -22396,6 +24648,18 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
+        },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
           "p2": false,
@@ -22414,7 +24678,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2"
+          "errd": "error_output:2",
+          "errs": {
+            "error_output": 2
+          }
         },
         "rtx5090-Qwen3.6-35B-A3B-UD-Q2_K_XL|aider": {
           "p1": false,
@@ -22434,7 +24701,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         },
         "rtx5090-freetoken-qwen3.6-35b-a3b-nvfp4|aider": {
           "p1": false,
@@ -22454,7 +24725,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -22499,7 +24774,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2"
+          "errd": "error_output:2",
+          "errs": {
+            "error_output": 2
+          }
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
           "p1": false,
@@ -22512,6 +24790,18 @@
           "p2": false,
           "n": 2,
           "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
@@ -22555,7 +24845,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
           "p1": false,
@@ -22569,7 +24863,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -22662,7 +24960,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "timeouts:1"
+          "errd": "timeout:1",
+          "errs": {
+            "timeout": 1
+          }
         },
         "rtx5090-Qwen3.6-35B-A3B-UD-Q5_K_XL-MTP|aider": {
           "p1": false,
@@ -22670,7 +24971,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.8-27B-MTP-Q4_0|aider": {
           "p1": false,
@@ -22678,7 +24983,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-gemma-4-31B-it-UD-Q4_K_XL|aider": {
           "p1": false,
@@ -22698,7 +25007,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -22732,6 +25045,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -22815,7 +25134,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -22855,6 +25178,18 @@
           "status": "ran"
         },
         "gfx1151-ROCm0-Ornith-1.0-35B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -22914,7 +25249,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -23013,7 +25352,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -23051,6 +25394,18 @@
           "p2": true,
           "n": 1,
           "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": true,
@@ -23112,7 +25467,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -23167,6 +25526,12 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
@@ -23253,7 +25618,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -23364,7 +25733,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -23457,7 +25830,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -23500,6 +25877,12 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
@@ -23568,7 +25951,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -23594,6 +25981,18 @@
           "p2": false,
           "n": 2,
           "status": "ran"
+        },
+        "gfx1151-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         },
         "gfx1151-Ornith-1.0-35B-Q8_0|aider": {
           "p1": true,
@@ -23661,7 +26060,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -23703,6 +26106,12 @@
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -23772,7 +26181,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -23817,7 +26230,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
@@ -23849,7 +26266,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         },
         "rtx5090-Qwen3.8-27B-UD-Q4_K_XL|aider": {
           "p1": false,
@@ -23869,7 +26290,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -23980,7 +26405,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -24103,7 +26532,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -24118,7 +26551,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "Hy3-Q2_K_L-split.1-4|aider": {
           "p1": false,
@@ -24198,7 +26635,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:1, ctx_exhausted:1"
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.8-27B-UD-Q5_K_XL|aider": {
           "p1": false,
@@ -24218,7 +26659,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -24261,6 +26706,12 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
@@ -24317,7 +26768,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -24351,6 +26806,18 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -24398,7 +26865,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -24503,7 +26974,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -24543,6 +27018,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -24620,7 +27101,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -24749,7 +27234,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -24794,7 +27283,19 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "mimo-v2.6-flash-rl-iq2s-vulkan-dry|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -24848,7 +27349,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
           "p1": false,
@@ -24862,7 +27367,11 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_outputs:2, ctx_exhausted:2"
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     }
@@ -24887,6 +27396,8 @@
     "deepseek-v4-flash/aider/20260620-203538: no per-test blocks",
     "deepseek-v4-flash/aider/20260620-203855: no per-test blocks",
     "deepseek-v4-flash/aider/20260620-204500: no per-test blocks",
+    "gfx1151-Kolibri-1.1-Q8_0/aider/20261124-184839: no per-test blocks",
+    "gfx1151-Kolibri-1.1-Q8_0/aider/20261124-192549: no per-test blocks",
     "gfx1151-MiniMax-M2.7-UD-IQ4_NL/aider/20260606-095022: no per-test blocks",
     "gfx1151-MiniMax-M2.7-UD-IQ4_NL/aider-diff/20260612-142345: no per-test blocks",
     "gfx1151-MiniMax-M2.7-UD-IQ4_NL/aider-diff/20260612-142356: no per-test blocks",
@@ -24908,6 +27419,8 @@
     "gfx1151-gemma-4-26B-A4B-it-UD-Q6_K_XL/aider/20260705-234910: no per-test blocks",
     "gfx1151-gemma-4-26B-A4B-it-qat-q4_0/aider/20260705-091619: no per-test blocks",
     "mimo-v2.6-flash-rl-iq2s-vulkan/aider/20260926-095208: no per-test blocks",
+    "rtx5090-Inkling-2-Mini-Q8_0/aider/20261121-233104: no per-test blocks",
+    "rtx5090-Inkling-2-Mini-Q8_0/aider/20261124-205330: no per-test blocks",
     "rtx5090-InternScience-Agents-A1-Q4_K_M/aider/20260707-114530: no per-test blocks",
     "rtx5090-Nanbeige4.3-33B-Q4_K_M/aider/20261110-184246: no per-test blocks",
     "rtx5090-Qwen3.6-27B-NVFP4/aider/20260723-143045: no per-test blocks",

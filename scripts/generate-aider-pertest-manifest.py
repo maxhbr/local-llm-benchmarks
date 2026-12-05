@@ -48,6 +48,8 @@ Output (two files):
     ``err``/``errd`` are added when the run had execution problems
     (error outputs, malformed responses, syntax errors, test timeouts, or
     exhausted context windows) — these failed despite never getting a fair shot.
+    ``errs`` carries the same per-signal counts as a ``{"error_output": 2,
+    "ctx_exhausted": 1}`` map for the error-analysis views.
 
   * ``<root>/aider-pertest.csv`` — human-readable intermediate (p2 metric):
         row_id,lang,exercise,<column_id>,<column_id>,...
@@ -87,26 +89,33 @@ BENCH_TYPES = ('aider', 'aider-diff')
 # ``num_user_asks`` is deliberately excluded: it counts the model asking for
 # clarification, which is normal aider behaviour, not an execution error.
 ERR_SIGNALS = (
-    ('error_outputs', 'num_error_outputs'),
+    ('error_output', 'num_error_outputs'),
     ('malformed', 'num_malformed_responses'),
-    ('syntax_errors', 'syntax_errors'),
-    ('timeouts', 'test_timeouts'),
+    ('syntax_error', 'syntax_errors'),
+    ('timeout', 'test_timeouts'),
     ('ctx_exhausted', 'num_exhausted_context_windows'),
 )
 
 
-def exec_problem(obj: dict) -> list[str]:
-    """Return ``["error_outputs:15", "timeouts:1", ...]`` for any non-zero
-    execution-error signal in a results block (empty when the run was clean)."""
-    parts: list[str] = []
+def exec_signals(obj: dict) -> dict[str, int]:
+    """Return ``{"error_output": 15, "timeout": 1, ...}`` with an entry for
+    every non-zero execution-error signal in a results block (empty dict when
+    the run was clean). Never raises on malformed values."""
+    parts: dict[str, int] = {}
     for label, key in ERR_SIGNALS:
         try:
             v = int(obj.get(key, 0) or 0)
         except (TypeError, ValueError):
             v = 0
         if v > 0:
-            parts.append(f"{label}:{v}")
+            parts[label] = v
     return parts
+
+
+def exec_problem(obj: dict) -> list[str]:
+    """Return ``["error_output:15", "timeout:1", ...]`` for any non-zero
+    execution-error signal in a results block (empty when the run was clean)."""
+    return [f"{label}:{v}" for label, v in exec_signals(obj).items()]
 
 
 def strip_ansi(text: str) -> str:
@@ -201,6 +210,8 @@ def parse_run_log(path: str) -> tuple[dict[str, dict[str, Any]], str | None, str
             if problem:
                 cell['err'] = True
                 cell['errd'] = ', '.join(problem)
+                # per-signal counts for the error analysis tab
+                cell['errs'] = exec_signals(obj)
         rows[row_id] = cell
 
         if model is None:
