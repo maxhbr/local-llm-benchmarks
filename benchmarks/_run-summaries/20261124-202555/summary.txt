@@ -1,0 +1,12 @@
+==========================================================================================
+RUN SUMMARY  (20261124-202555)
+==========================================================================================
+Endpoint             | Model                               | Benchmark      | rc  | dur(s)   | status
+------------------------------------------------------------------------------------------
+litellm.thing.wg0    | rtx5090:Inkling-2-Mini-Q8_0         | smoke          | 0   | 8.0      | OK
+litellm.thing.wg0    | rtx5090:Inkling-2-Mini-Q8_0         | llama-benchy   | 1   | 2.7      | FAIL (rc!=0)
+litellm.thing.wg0    | rtx5090:Inkling-2-Mini-Q8_0         | tool-eval-bench | 0   | 819.1    | OK
+litellm.thing.wg0    | rtx5090:Inkling-2-Mini-Q8_0         | llmprobe       | 0   | 429.2    | OK
+litellm.thing.wg0    | rtx5090:Inkling-2-Mini-Q8_0         | aider          | 130 | 385.4    | FAIL (rc!=0)
+------------------------------------------------------------------------------------------
+Total: 5   OK: 3   FAIL: 2
