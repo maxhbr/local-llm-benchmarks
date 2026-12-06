@@ -1,0 +1,22 @@
+==========================================================================================
+RUN SUMMARY  (20261205-010101)
+==========================================================================================
+Endpoint             | Model                               | Benchmark      | rc  | dur(s)   | status
+------------------------------------------------------------------------------------------
+litellm.thing.wg0    | gfx1151:ROCm0:Qwen4-35B-A3B-Q8_0    | smoke          | 0   | 31.4     | OK
+litellm.thing.wg0    | gfx1151:ROCm0:Qwen4-35B-A3B-Q8_0    | llama-benchy   | 0   | 1051.0   | OK
+litellm.thing.wg0    | gfx1151:ROCm0:Qwen4-35B-A3B-Q8_0    | tool-eval-bench | 0   | 795.5    | OK
+litellm.thing.wg0    | gfx1151:ROCm0:Qwen4-35B-A3B-Q8_0    | llmprobe       | 0   | 645.0    | OK
+litellm.thing.wg0    | gfx1151:ROCm0:Qwen4-35B-A3B-Q8_0    | aider          | 0   | 132125.4 | OK
+litellm.thing.wg0    | gfx1151:ROCm0:Qwen4-35B-A3B-ggml-Q8 | smoke          | 0   | 20.2     | OK
+litellm.thing.wg0    | gfx1151:ROCm0:Qwen4-35B-A3B-ggml-Q8 | llama-benchy   | 0   | 1162.4   | OK
+litellm.thing.wg0    | gfx1151:ROCm0:Qwen4-35B-A3B-ggml-Q8 | tool-eval-bench | 0   | 862.6    | OK
+litellm.thing.wg0    | gfx1151:ROCm0:Qwen4-35B-A3B-ggml-Q8 | llmprobe       | 0   | 617.7    | OK
+litellm.thing.wg0    | gfx1151:ROCm0:Qwen4-35B-A3B-ggml-Q8 | aider          | 130 | 219.3    | FAIL (rc!=0)
+litellm.thing.wg0    | gfx1151:ROCm0:Qwen4-35B-A3B-UD-IQ4_ | smoke          | 130 | -        | FAIL (interrupted)
+litellm.thing.wg0    | gfx1151:ROCm0:Qwen4-35B-A3B-UD-IQ4_ | llama-benchy   | -   | -        | SKIP (not run)
+litellm.thing.wg0    | gfx1151:ROCm0:Qwen4-35B-A3B-UD-IQ4_ | tool-eval-bench | -   | -        | SKIP (not run)
+litellm.thing.wg0    | gfx1151:ROCm0:Qwen4-35B-A3B-UD-IQ4_ | llmprobe       | -   | -        | SKIP (not run)
+litellm.thing.wg0    | gfx1151:ROCm0:Qwen4-35B-A3B-UD-IQ4_ | aider          | -   | -        | SKIP (not run)
+------------------------------------------------------------------------------------------
+Total: 15   OK: 9   FAIL: 2   SKIP: 4
