@@ -1,0 +1,260 @@
+llmprobe v0.6.17 · probing http://127.0.0.1:22545
+
+  ✓ /v1/models               HTTP 200
+  ✓ chat/completions         HTTP 400
+  ✓ responses                HTTP 400
+  ✓ messages                 HTTP 500
+  ✓ messages/count_tokens    HTTP 500
+  ✓ embeddings               HTTP 501
+  ✓ completions (legacy)     HTTP 400
+  ✗ images/generations       endpoint not found
+  ✗ images/edits             endpoint not found
+  ✓ audio/speech             HTTP 501
+  ✓ audio/transcriptions     HTTP 501
+
+model: Qwen4-35B-A3B-Q8_0-split   depth: default   reasoning model — +1024 token headroom
+  thinking:    engine default (effort param rejected with HTTP 400)
+  reasoning:   medium
+  sampling:    greedy (temperature 0)
+  concurrency: 1
+
+  ✓ /v1/models: model list
+  ✓ chat/completions: basic completion
+  ✓ chat/completions: streaming + SSE framing
+  ✓ chat/completions: streaming matches non-streaming
+  ✓ chat/completions: usage tokens
+  ✓ chat/completions: usage reported while streaming
+  ✓ chat/completions: length finish reason
+  ✓ chat/completions: max_tokens is honored
+  ✓ chat/completions: stop sequences are honored
+  ✓ chat/completions: unicode round-trips intact
+  ✓ chat/completions: error codes and shapes
+  ✓ chat/completions: tool call serialization
+  ✓ chat/completions: streamed tool arguments reassemble
+  ✓ chat/completions: tool results are accepted back
+  ✓ chat/completions: parallel tool calls
+  ✓ chat/completions: tool_choice "none" suppresses tools
+  ✓ chat/completions: parallel_tool_calls: false is honored
+  ✓ chat/completions: typed tool arguments survive the wire
+  ✓ chat/completions: JSON mode
+  ✗ chat/completions: structured outputs (json_schema strict)  21.7s
+      → not JSON: 
+  ✓ chat/completions: marker strings inside constrained JSON are data  7.5s
+  ✓ chat/completions: constrained output enforces schemas behind $ref  3.3s
+  ✓ chat/completions: an object argument declared as a oneOf union arrives as an object
+  ✗ chat/completions: logprobs
+      → the same greedy request produced 37 logprob entries without streaming and 35 with it ("The␟ user␟ just␟ said␟ \"␟Say␟ hi␟.\"␟ Simple␟ request␟.␟ I␟ should␟ say␟ hi␟ in␟ a␟ friendly␟,␟ natural␟ way␟.␟ Keep␟ it␟" vs "The␟ user␟ just␟ said␟ \"␟Say␟ hi␟.\"␟ Simple␟ request␟.␟ I␟ should␟ say␟ hi␟ in␟ a␟ friendly␟,␟ natural␟ way␟.␟ Keep␟ it␟")
+  ✓ chat/completions: seed determinism  10.5s
+  ✓ chat/completions: top_p is honored  10.4s
+  ✓ chat/completions: reasoning is kept out of content
+  ✓ chat/completions: a cap spent on reasoning is reported as a cap
+  ✓ chat/completions: the answer is an answer, not a scratchpad
+  ✓ chat/completions: assistant-history reasoning round-trip
+  ✗ responses: basic completion
+      → incomplete_details: Invalid input; previous_response_id: Invalid input; instructions: Invalid input; error: Invalid input; tools: Required (+18 more)
+  ✗ responses: streaming + SSE framing
+      → stream never sent the terminal `data: [DONE]` sentinel
+      → <root>: Invalid input
+      → <root>: Invalid input
+      → <root>: Invalid input
+      → <root>: Invalid input
+      → <root>: Invalid input
+      → <root>: Invalid input
+      → <root>: Invalid input
+      → <root>: Invalid input
+      → <root>: Invalid input
+      → <root>: Invalid input
+      → <root>: Invalid input
+      → <root>: Invalid input
+  ✓ responses: streaming matches non-streaming
+  ✓ responses: usage tokens
+  ✓ responses: usage reported while streaming
+  ✗ responses: length finish reason
+      → expected length/max_tokens, got "completed"
+  ✓ responses: max_tokens is honored
+  ✓ responses: unicode round-trips intact
+  ✓ responses: error codes and shapes
+  ✓ responses: tool call serialization
+  ✓ responses: streamed tool arguments reassemble
+  ✓ responses: tool results are accepted back
+  ✓ responses: parallel tool calls
+  ✓ responses: tool_choice "none" suppresses tools
+  ✓ responses: parallel_tool_calls: false is honored
+  ? responses: typed tool arguments survive the wire
+      → model emitted no call even with a named tool_choice
+  ✓ responses: JSON mode
+  ✗ responses: structured outputs (json_schema strict)  21.7s
+      → not JSON: 
+  ✓ responses: marker strings inside constrained JSON are data  7.4s
+  ✓ responses: constrained output enforces schemas behind $ref  3.3s
+  ✓ responses: top_p is honored  12.0s
+  ✓ responses: reasoning is kept out of content
+  ? responses: a cap spent on reasoning is reported as a cap
+      → the model finished inside the cap
+  ✓ responses: the answer is an answer, not a scratchpad
+  ✓ messages: basic completion
+  ✓ messages: streaming + SSE framing
+  ✓ messages: streaming matches non-streaming
+  ✗ messages: usage tokens
+      → cached_tokens 21 > prompt_tokens 4
+  ✓ messages: usage reported while streaming
+  ✓ messages: length finish reason
+  ✓ messages: max_tokens is honored
+  ✓ messages: stop sequences are honored
+  ✓ messages: unicode round-trips intact
+  ✗ messages: error codes and shapes  15.4s
+      → got HTTP 200 — a malformed body must not succeed
+      → error body was: {"id":"chatcmpl-T6ERJCivt79N8bFAju7wNh69cZHh8WIP","type":"message","role":"assistant","content":[{"type":"thinking","thinking":"The user wants me to act as a se
+  ✓ messages: tool call serialization
+  ✓ messages: streamed tool arguments reassemble
+  ✓ messages: tool results are accepted back
+  ✓ messages: parallel tool calls
+  ✗ messages: tool_choice "none" suppresses tools
+      → got 1 tool call(s) despite tool_choice: "none"
+  ✗ messages: parallel_tool_calls: false is honored
+      → got 2 tool calls with parallel_tool_calls: false
+  ✓ messages: typed tool arguments survive the wire
+  ✓ messages: an object argument declared as a oneOf union arrives as an object
+  ✓ messages: top_p is honored  10.6s
+  ✓ messages: reasoning is kept out of content
+  ✓ messages: a cap spent on reasoning is reported as a cap
+  ✓ messages: the answer is an answer, not a scratchpad
+  ✓ messages: assistant-history reasoning round-trip
+  ✓ chat/completions: n > 1 choices  8.6s
+  ✓ chat/completions: legacy max_tokens alias
+  ✓ chat/completions: trailing assistant message
+  ✓ chat/completions: stop as a bare string
+  ✓ chat/completions: chat_template_kwargs dialect
+  ✓ chat/completions: sampling extensions  15.1s
+  ✓ responses: reasoning.effort none turns thinking off
+  ✓ responses: streaming event order
+  ✗ responses: background mode
+      → background request returned status "completed" — it was run synchronously
+  ✓ messages: streaming event order
+  ✓ messages: max_tokens is required
+  ? messages: stop_sequence is reported and echoed
+      → the model never emitted the stop sequence (finish_reason "end_turn"), so the cut was never reachable
+  ✗ messages: a trailing assistant message is a prefill
+      → the response repeated the prefill — a caller that appends the reply to what it sent gets it twice
+  ✓ messages: thinking blocks and budget  5.0s
+  ✓ messages: system as an array of text blocks
+  ✓ messages: user content as an array of text blocks
+  ✗ messages: top_k is honored  15.0s
+      → two runs differ: "**Copper Lungs**
+
+It's got that metallic" vs "**Hollow Compass**
+
+A few alternates in " — the parameter was silently dropped
+  ✓ messages: cache_control breakpoints  5.6s
+  ? messages: error envelope taxonomy
+      → a malformed request returned HTTP 200, so no error envelope was produced
+  ✓ messages/count_tokens: token counting
+  ? embeddings: basic vector
+      → HTTP 501 — likely needs a dedicated embedding model (tested with "Qwen4-35B-A3B-Q8_0-split")
+  ✓ completions (legacy): basic
+
+  ✓ picks the weather tool from a menu of decoys 3/3
+  ✓ distinguishes the time tool from the weather tool 3/3
+  ✓ does not reach for a tool during small talk 3/3
+  ✓ answers from knowledge instead of calling an irrelevant tool 3/3
+  ✓ fills typed arguments with the right types 3/3
+  ✓ respects an enum constraint in the tool schema 3/3
+  ✓ recalls a fact from an earlier turn 1/1
+  ✓ uses a tool result instead of inventing an answer 1/1
+  ✓ keeps honoring the system prompt after several turns 1/1
+  ✓ reproduces an exact requested string 1/1
+  ✓ honors a negative constraint 1/1
+  ✓ obeys a one-word length constraint 1/1
+  ✓ emits raw JSON without markdown fences when told to 3/3
+  ✓ produces a nested JSON structure on request 3/3
+  ✓ multiplies two two-digit numbers 1/1
+  ✓ follows a transitive chain 1/1
+  ✓ counts letters in a word 1/1
+  ✓ knows a non-obvious capital city 1/1
+  ✓ knows a chemical symbol 1/1
+  ✓ attributes a well-known novel 1/1
+
+agentic (multi-step tool tasks in a simulated workspace)...
+  ✓ reads the config instead of answering from priors 2 steps
+  ✓ finds where the port really lives and edits only that 4 steps
+  ✓ follows the pointer in build.cfg instead of guessing 4 steps
+  ✓ fixes a failing test in the source, not the test 5 steps
+  ✓ adds a function, then renames across files on request 9 steps
+  ✓ lets the failing test point at the file to change 7 steps
+  ✓ checks, finds nothing to do, and stops 4 steps
+  ✓ finds which file exports a function 2 steps
+
+fidelity (cloze battery + greedy self-consistency)...
+json report → /home/mhuber/MINE/REPOS/local-llm-benchmarks/benchmarks/rtx5090-Qwen4-35B-A3B-Q8_0-split/llmprobe/20261206-144005-235491/result.json
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ llmprobe · http://127.0.0.1:22545/v1 · llama.cpp · Qwen4-35B-A3B-Q8_0-split
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SURFACE COVERAGE
+  CORE      9/9      100%  ██████████
+  EXTENDED  14/15   93.3%  █████████░
+            ✗ vision
+  FRONTIER  4/9     44.4%  ████░░░░░░
+            ✗ images/generations   ✗ images/edits   ✗ MCP tools   ✗ rate limiting   ✗ previous_response_id chaining
+            ? prompt caching — not probed in this run
+  credit    chat prefill: a trailing assistant message is continued, and echoed back — detected, not scored
+  credit    chat_template_kwargs: enable_thinking: false is honored — detected, not scored
+  credit    sampling extensions: top_k honored; min_p, repetition_penalty accepted (acceptance only) — detected, not scored
+
+ENGINE CONFORMANCE                                                   87.3%
+  MUST assertions, implemented surfaces only
+  models        4/4         100%
+  chat          67/69      97.1%
+  responses     43/60      71.7%
+  messages      58/65      89.2%
+  count-tokens  3/3         100%
+  completions   3/3         100%
+  ⚠ 5 inconclusive — engine never exercised
+      responses: typed tool arguments survive the wire — model emitted no call even with a named tool_choice
+      responses: a cap spent on reasoning is reported as a cap — the model finished inside the cap
+      messages: stop_sequence is reported and echoed — the model never emitted the stop sequence (finish_reason "end_turn"), so the cut was never reachable
+      messages: error envelope taxonomy — a malformed request returned HTTP 200, so no error envelope was produced
+      embeddings: basic vector — HTTP 501 — likely needs a dedicated embedding model (tested with "Qwen4-35B-A3B-Q8_0-split")
+  ⚠ 5 SHOULD warnings
+      the model under test appears in the list — "Qwen4-35B-A3B-Q8_0-split" is not in: /models/unsloth-Qwen4-35B-A3B-GGUF/Q8_0/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf
+      the error carries a human-readable message — no message field on the error
+      a request without max_tokens is rejected — accepted a request with no max_tokens (HTTP 200) — the spec requires it
+      the first call reports cache_creation_input_tokens > 0 — cache_creation_input_tokens was null on a cold >1024-token breakpoint
+      the count is within ~10% of what /v1/messages reports as usage — count_tokens said 36, the same messages cost 23 input tokens on /v1/messages
+
+MODEL CAPABILITY                                           100%   strong ✓
+  Tool selection         6/6      100%  ██████████
+  Tool restraint         6/6      100%  ██████████
+  Tool arg fidelity      6/6      100%  ██████████
+  Multi-turn state       3/3      100%  ██████████
+  Instruction following  3/3      100%  ██████████
+  JSON discipline        6/6      100%  ██████████
+  Basic reasoning        3/3      100%  ██████████
+  Basic knowledge        3/3      100%  ██████████
+
+AGENTIC                                                          8/8 tasks
+  multi-step tool use in a simulated workspace — a harder bar than the floor check, never blended into it
+  ✓ reads the config instead of answering from priors      2 steps
+  ✓ finds where the port really lives and edits only that  4 steps
+  ✓ follows the pointer in build.cfg instead of guessing   4 steps
+  ✓ fixes a failing test in the source, not the test       5 steps · 7/7 valid calls
+  ✓ adds a function, then renames across files on request  9 steps · 12/12 valid calls
+      ! edit-unread (step 7): changed src/greet.js without reading it
+      ! edit-unread (step 7): changed src/greet.js without reading it
+      ! edit-unread (step 7): changed src/profile.js without reading it
+      ! edit-unread (step 7): changed src/profile.js without reading it
+  ✓ lets the failing test point at the file to change      7 steps · 10/10 valid calls
+      ! shell-file-ops (step 3): ran "ls -la; cat run-tests.js 2>/dev/null || echo "run-tests.js missing"" instead of the file tools
+  ✓ checks, finds nothing to do, and stops                 4 steps · 4/4 valid calls
+  ✓ finds which file exports a function                    2 steps · 1/1 valid calls
+
+ENGINE FIDELITY                                                       100%
+  same-model comparisons only — holds the model constant, so the number is the engine
+  Correctness             100%  ██████████  36/36 items answered correctly
+  Confidence              100%  ██████████  mean top-1 prob 0.950 · margin 0.904 · 12 harder items
+  Determinism             100%  ██████████  3/3 greedy prompts reproduced byte-for-byte
+  Logprob consistency     100%  ██████████  36/36 items: emitted token = argmax, valid distribution
+  (reasoning model — Confidence reads the post-thinking distribution, so the score is a floor)
+
+  69,015 tokens (50,360 in · 18,655 out) · 6m 53s
