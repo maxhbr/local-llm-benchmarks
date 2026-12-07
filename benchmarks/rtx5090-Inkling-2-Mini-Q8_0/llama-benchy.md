@@ -1,0 +1,1 @@
+/home/mhuber/MINE/REPOS/local-llm-benchmarks/benchmarks/rtx5090-Inkling-2-Mini-Q8_0/llama-benchy/20261207-113740/result.md

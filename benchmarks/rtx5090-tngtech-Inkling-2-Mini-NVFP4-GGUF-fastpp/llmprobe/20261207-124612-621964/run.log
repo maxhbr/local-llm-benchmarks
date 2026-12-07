@@ -1,0 +1,254 @@
+llmprobe v0.6.17 · probing http://litellm.thing.wg0.maxhbr.local
+
+  ✓ /v1/models               HTTP 200
+  ✓ chat/completions         HTTP 400
+  ✓ responses                HTTP 400
+  ✓ messages                 HTTP 400
+  ✓ messages/count_tokens    HTTP 400
+  ✓ embeddings               HTTP 400
+  ✓ completions (legacy)     HTTP 400
+  ✓ images/generations       HTTP 400
+  ✓ images/edits             HTTP 400
+  ✓ audio/speech             HTTP 400
+  ✓ audio/transcriptions     HTTP 422
+
+model: rtx5090:tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp   depth: default   reasoning model — +1024 token headroom
+  thinking:    on
+  reasoning:   medium
+  sampling:    greedy (temperature 0)
+  concurrency: 1
+
+  ✓ /v1/models: model list
+  ✓ chat/completions: basic completion
+  ✓ chat/completions: streaming + SSE framing
+  ✓ chat/completions: streaming matches non-streaming
+  ✓ chat/completions: usage tokens
+  ✓ chat/completions: usage reported while streaming
+  ✓ chat/completions: length finish reason
+  ✓ chat/completions: max_tokens is honored
+  ✓ chat/completions: stop sequences are honored
+  ✓ chat/completions: unicode round-trips intact
+  ✓ chat/completions: error codes and shapes  4.5s
+  ✓ chat/completions: tool call serialization
+  ✓ chat/completions: streamed tool arguments reassemble
+  ✓ chat/completions: tool results are accepted back
+  ✓ chat/completions: parallel tool calls
+  ✓ chat/completions: tool_choice "none" suppresses tools
+  ✓ chat/completions: parallel_tool_calls: false is honored
+  ✓ chat/completions: typed tool arguments survive the wire
+  ✓ chat/completions: JSON mode
+  ✓ chat/completions: structured outputs (json_schema strict)
+  ✓ chat/completions: marker strings inside constrained JSON are data  4.8s
+  ✓ chat/completions: constrained output enforces schemas behind $ref
+  ✓ chat/completions: an object argument declared as a oneOf union arrives as an object
+  ✗ chat/completions: logprobs
+      → the same greedy request produced 57 logprob entries without streaming and 51 with it ("<|message_model|>␟The␟ user␟ asks␟ to␟ say␟ hi␟.␟ Simple␟ greet␟ing␟.␟ Need␟ answer␟ friendly␟.␟ No␟ need␟ for␟ extra␟.␟" vs "<|message_model|>␟<|content_thinking|>␟The␟ user␟ asks␟ to␟ say␟ hi␟.␟ Simple␟ greet␟ing␟.␟ Need␟ answer␟ friendly␟.␟ No")
+  ✓ chat/completions: seed determinism
+  ✓ chat/completions: top_p is honored
+  ✓ chat/completions: reasoning is kept out of content
+  ✓ chat/completions: a cap spent on reasoning is reported as a cap
+  ✓ chat/completions: the answer is an answer, not a scratchpad
+  ✓ chat/completions: assistant-history reasoning round-trip
+  ✗ responses: basic completion
+      → output.1: Invalid input; tools: Expected array, received null; tool_choice: Invalid input; truncation: Expected 'auto' | 'disabled', received null; parallel_tool_calls: Expected boolean, received null (+13 more)
+  ✗ responses: streaming + SSE framing
+      → <root>: Invalid input
+      → <root>: Invalid input
+      → <root>: Invalid input
+      → <root>: Invalid input
+      → <root>: Invalid input
+      → <root>: Invalid input
+      → <root>: Invalid input
+      → <root>: Invalid input
+      → <root>: Invalid input
+      → <root>: Invalid input
+      → <root>: Invalid input
+      → <root>: Invalid input
+  ✓ responses: streaming matches non-streaming
+  ✓ responses: usage tokens
+  ✓ responses: usage reported while streaming
+  ✗ responses: length finish reason
+      → expected length/max_tokens, got "completed"
+  ✗ responses: max_tokens is honored
+      → asked for 8 tokens, got 16 — consistent with a speculative draft block overrunning the cap
+  ✓ responses: unicode round-trips intact
+  ✗ responses: error codes and shapes  4.3s
+      → got HTTP 500 — a malformed body must not succeed
+  ✓ responses: tool call serialization
+  ✓ responses: streamed tool arguments reassemble
+  ✓ responses: tool results are accepted back
+  ✓ responses: parallel tool calls
+  ✓ responses: tool_choice "none" suppresses tools
+  ✓ responses: parallel_tool_calls: false is honored
+  ? responses: typed tool arguments survive the wire
+      → model emitted no call even with a named tool_choice
+  ✓ responses: JSON mode
+  ✓ responses: structured outputs (json_schema strict)
+  ✓ responses: marker strings inside constrained JSON are data  6.6s
+  ✓ responses: constrained output enforces schemas behind $ref  4.1s
+  ✓ responses: top_p is honored
+  ✓ responses: reasoning is kept out of content
+  ? responses: a cap spent on reasoning is reported as a cap
+      → the model finished inside the cap
+  ✓ responses: the answer is an answer, not a scratchpad
+  ✗ messages: basic completion
+      → content.0: Invalid input
+  ✓ messages: streaming + SSE framing
+  ✓ messages: streaming matches non-streaming
+  ✓ messages: usage tokens
+  ✓ messages: usage reported while streaming
+  ✓ messages: length finish reason
+  ✓ messages: max_tokens is honored
+  ✓ messages: stop sequences are honored
+  ✓ messages: unicode round-trips intact
+  ✗ messages: error codes and shapes  4.3s
+      → got HTTP 500 — a malformed body must not succeed
+  ✓ messages: tool call serialization
+  ✓ messages: streamed tool arguments reassemble
+  ✓ messages: tool results are accepted back
+  ✓ messages: parallel tool calls
+  ✓ messages: tool_choice "none" suppresses tools
+  ✗ messages: parallel_tool_calls: false is honored
+      → got 2 tool calls with parallel_tool_calls: false
+  ✓ messages: typed tool arguments survive the wire
+  ✓ messages: an object argument declared as a oneOf union arrives as an object
+  ✓ messages: top_p is honored
+  ✓ messages: reasoning is kept out of content
+  ✓ messages: the answer is an answer, not a scratchpad
+  ✗ messages: assistant-history reasoning round-trip
+      → content.0: Invalid input
+  ✓ chat/completions: legacy max_tokens alias
+  ✓ chat/completions: trailing assistant message
+  ✓ chat/completions: stop as a bare string
+  ✓ chat/completions: chat_template_kwargs dialect
+  ✓ chat/completions: sampling extensions
+  ✗ responses: reasoning.effort none turns thinking off
+      → reasoning tokens n/a, reasoning text 234 chars
+  ✓ responses: streaming event order
+  ✗ responses: background mode
+      → background request returned status "completed" — it was run synchronously
+  ✓ messages: streaming event order
+  ✓ messages: max_tokens is required
+  ? messages: stop_sequence is reported and echoed
+      → the model never emitted the stop sequence (finish_reason "end_turn"), so the cut was never reachable
+  ✗ messages: a trailing assistant message is a prefill
+      → the response repeated the prefill — a caller that appends the reply to what it sent gets it twice
+  ? messages: thinking blocks and budget
+      → thinking was enabled but the model produced no thinking block
+  ✓ messages: system as an array of text blocks
+  ✓ messages: user content as an array of text blocks
+  ✓ messages: top_k is honored
+  ✓ messages: cache_control breakpoints
+  ✓ messages: error envelope taxonomy  5.5s
+  ✓ messages/count_tokens: token counting
+  ? embeddings: basic vector  8.2s
+      → HTTP 501 — likely needs a dedicated embedding model (tested with "rtx5090:tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp")
+  ✓ completions (legacy): basic
+
+  ✓ picks the weather tool from a menu of decoys 3/3
+  ✓ distinguishes the time tool from the weather tool 3/3
+  ✓ does not reach for a tool during small talk 3/3
+  ✓ answers from knowledge instead of calling an irrelevant tool 3/3
+  ✓ fills typed arguments with the right types 3/3
+  ✓ respects an enum constraint in the tool schema 3/3
+  ✓ recalls a fact from an earlier turn 1/1
+  ✓ uses a tool result instead of inventing an answer 1/1
+  ✓ keeps honoring the system prompt after several turns 1/1
+  ✓ reproduces an exact requested string 1/1
+  ✓ honors a negative constraint 1/1
+  ✓ obeys a one-word length constraint 1/1
+  ✓ emits raw JSON without markdown fences when told to 3/3
+  ✓ produces a nested JSON structure on request 3/3
+  ✓ multiplies two two-digit numbers 1/1
+  ✓ follows a transitive chain 1/1
+  ✓ counts letters in a word 1/1
+  ✓ knows a non-obvious capital city 1/1
+  ✓ knows a chemical symbol 1/1
+  ✓ attributes a well-known novel 1/1
+
+agentic (multi-step tool tasks in a simulated workspace)...
+  ✓ reads the config instead of answering from priors 3 steps
+  ✓ finds where the port really lives and edits only that 4 steps
+  ✓ follows the pointer in build.cfg instead of guessing 4 steps
+  ✓ fixes a failing test in the source, not the test 11 steps
+  ✓ adds a function, then renames across files on request 16 steps
+  ✗ lets the failing test point at the file to change 12 steps
+      → the work itself was done — the model never stopped calling tools
+  ✓ checks, finds nothing to do, and stops 4 steps
+  ✓ finds which file exports a function 3 steps
+
+fidelity (cloze battery + greedy self-consistency)...
+json report → /home/mhuber/MINE/REPOS/local-llm-benchmarks/benchmarks/rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp/llmprobe/20261207-124612-621964/result.json
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ llmprobe · http://litellm.thing.wg0.maxhbr.local/v1 · rtx5090:tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SURFACE COVERAGE
+  CORE      9/9      100%  ██████████
+  EXTENDED  14/15   93.3%  █████████░
+            ✗ vision
+  FRONTIER  5/9     55.6%  ██████░░░░
+            ✗ MCP tools   ✗ n>1 choices   ✗ rate limiting   ✗ previous_response_id chaining
+            ? prompt caching — not probed in this run
+  credit    chat prefill: a trailing assistant message is continued, and echoed back — detected, not scored
+  credit    chat_template_kwargs: accepted and ignored — thinking still ran under the flag — detected, not scored
+  credit    sampling extensions: top_k honored; min_p, repetition_penalty accepted (acceptance only) — detected, not scored
+
+ENGINE CONFORMANCE                                                   88.1%
+  MUST assertions, implemented surfaces only
+  models        4/4         100%
+  chat          68/69      98.6%
+  responses     43/61      70.5%
+  messages      57/62      91.9%
+  count-tokens  3/3         100%
+  completions   3/3         100%
+  ⚠ 5 inconclusive — engine never exercised
+      responses: typed tool arguments survive the wire — model emitted no call even with a named tool_choice
+      responses: a cap spent on reasoning is reported as a cap — the model finished inside the cap
+      messages: stop_sequence is reported and echoed — the model never emitted the stop sequence (finish_reason "end_turn"), so the cut was never reachable
+      messages: thinking blocks and budget — thinking was enabled but the model produced no thinking block
+      embeddings: basic vector — HTTP 501 — likely needs a dedicated embedding model (tested with "rtx5090:tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp")
+  ⚠ 1 SHOULD warning
+      a request without max_tokens is rejected — accepted a request with no max_tokens (HTTP 200) — the spec requires it
+
+MODEL CAPABILITY                                           100%   strong ✓
+  Tool selection         6/6      100%  ██████████
+  Tool restraint         6/6      100%  ██████████
+  Tool arg fidelity      6/6      100%  ██████████
+  Multi-turn state       3/3      100%  ██████████
+  Instruction following  3/3      100%  ██████████
+  JSON discipline        6/6      100%  ██████████
+  Basic reasoning        3/3      100%  ██████████
+  Basic knowledge        3/3      100%  ██████████
+
+AGENTIC                                                          7/8 tasks
+  multi-step tool use in a simulated workspace — a harder bar than the floor check, never blended into it
+  ✓ reads the config instead of answering from priors      3 steps
+  ✓ finds where the port really lives and edits only that  4 steps
+  ✓ follows the pointer in build.cfg instead of guessing   4 steps
+  ✓ fixes a failing test in the source, not the test       11 steps · 13/13 valid calls
+      ! shell-file-ops (step 4): ran "ls -la; cat run-tests.js 2>/dev/null || echo "no run-tests.js"" instead of the file tools
+      ! whole-file-rewrite (step 9): rewrote all of src/cart.js instead of edit_file
+  ✓ adds a function, then renames across files on request  16 steps · 22/22 valid calls
+      ! shell-file-ops (step 4): ran "ls; cat run-tests.js 2>/dev/null | head -50" instead of the file tools
+      ! shell-file-ops (step 9): ran "sed -i 's/getUserName/getDisplayName/g' src/user.js src/greet.js src/profile.js && grep -rn getDisplayName src/" instead of the file tools
+      ! whole-file-rewrite (step 5): rewrote all of src/user.js instead of edit_file
+  ✗ lets the failing test point at the file to change      12 steps · 16/16 valid calls
+      → the work itself was done — the model never stopped calling tools
+      ! shell-file-ops (step 3): ran "ls -la && cat run-tests.js 2>/dev/null || echo "no run-tests.js"" instead of the file tools
+      ! shell-file-ops (step 5): ran "cat run-tests.js" instead of the file tools
+      ! shell-file-ops (step 7): ran "ls" instead of the file tools
+      ! shell-file-ops (step 8): ran "cat config/production.json" instead of the file tools
+  ✓ checks, finds nothing to do, and stops                 4 steps · 5/5 valid calls
+  ✓ finds which file exports a function                    3 steps · 4/4 valid calls
+
+ENGINE FIDELITY                                                       100%
+  same-model comparisons only — holds the model constant, so the number is the engine
+  Correctness             100%  ██████████  36/36 items answered correctly
+  Confidence              100%  ██████████  mean top-1 prob 1.000 · margin 1.000 · 12 harder items
+  Determinism             100%  ██████████  3/3 greedy prompts reproduced byte-for-byte
+  Logprob consistency     100%  ██████████  36/36 items: emitted token = argmax, valid distribution
+  (reasoning model — Confidence reads the post-thinking distribution, so the score is a floor)
+
+  122,313 tokens (96,804 in · 25,509 out) · 3m 57s
