@@ -1,0 +1,17 @@
+==========================================================================================
+RUN SUMMARY  (20261207-113645)
+==========================================================================================
+Endpoint             | Model                               | Benchmark      | rc  | dur(s)   | status
+------------------------------------------------------------------------------------------
+litellm.thing.wg0    | rtx5090:tngtech-Inkling-2-Mini-NVFP | smoke          | 1   | 19.5     | FAIL (HTTP 500: Internal Server Error — {"error":{"message":"litellm.InternalServerError: InternalServerError: OpenAIException - model name=tngtech-Inkling-2-Mini-NVFP4-GGUF failed to load\n\nLiteLLM: model group 'rtx5090:tngtech-Inkling-2-Mini-NVFP4-GGUF' failed with the error above. No fallback was attempted.","type":"internal_server_er)
+litellm.thing.wg0    | rtx5090:tngtech-Inkling-2-Mini-NVFP | llama-benchy   | -   | -        | SKIP (skipped: smoke failed)
+litellm.thing.wg0    | rtx5090:tngtech-Inkling-2-Mini-NVFP | tool-eval-bench | -   | -        | SKIP (skipped: smoke failed)
+litellm.thing.wg0    | rtx5090:tngtech-Inkling-2-Mini-NVFP | llmprobe       | -   | -        | SKIP (skipped: smoke failed)
+litellm.thing.wg0    | rtx5090:tngtech-Inkling-2-Mini-NVFP | aider          | -   | -        | SKIP (skipped: smoke failed)
+litellm.thing.wg0    | rtx5090:Inkling-2-Mini-Q8_0         | smoke          | 0   | 0.0      | OK
+litellm.thing.wg0    | rtx5090:Inkling-2-Mini-Q8_0         | llama-benchy   | 130 | 2.9      | FAIL (interrupted)
+litellm.thing.wg0    | rtx5090:Inkling-2-Mini-Q8_0         | tool-eval-bench | -   | -        | SKIP (not run)
+litellm.thing.wg0    | rtx5090:Inkling-2-Mini-Q8_0         | llmprobe       | -   | -        | SKIP (not run)
+litellm.thing.wg0    | rtx5090:Inkling-2-Mini-Q8_0         | aider          | -   | -        | SKIP (not run)
+------------------------------------------------------------------------------------------
+Total: 10   OK: 1   FAIL: 2   SKIP: 7
