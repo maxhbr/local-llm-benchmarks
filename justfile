@@ -13,3 +13,11 @@ run toml *args:
 # Regenerate derived files under benchmarks/ and serve them over HTTP.
 serve *args:
     ./scripts/benchmarks.update.sh {{ args }}
+
+# Commit benchmarks/, sync with origin/main, and push.
+push *message="Update benchmarks":
+    git add benchmarks/
+    -git commit -m "{{ message }}"
+    git fetch origin
+    git merge origin/main
+    git push origin HEAD:main
