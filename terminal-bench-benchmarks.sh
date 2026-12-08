@@ -31,6 +31,8 @@ terminal-bench options:
   --dataset, -d <name>      Dataset identifier (default: terminal-bench@2.0)
   --task, -t <id>           Task name filter (glob pattern, sets --include-task-name)
   --n-concurrent, -n <n>    Number of concurrent trials (default: 1)
+  --reasoning-effort <lvl>  Agent thinking level, passed as the harbor agent kwarg
+                            reasoning_effort (pi: off|minimal|low|medium|high|xhigh|max)
 
 Examples:
   $(basename "$0") --endpoint http://localhost:8080/v1 --model my-model
@@ -49,6 +51,7 @@ AGENT="pi"
 DATASET="terminal-bench@2.0"
 TASK_FILTER=""
 N_CONCURRENT=1
+REASONING_EFFORT=""
 REBUILD=false
 SHELL_ONLY=false
 NEW=false
@@ -65,6 +68,7 @@ while [[ $# -gt 0 ]]; do
         --dataset|-d)         DATASET="$2"; shift 2 ;;
         --task|-t)            TASK_FILTER="$2"; shift 2 ;;
         --n-concurrent|-n)    N_CONCURRENT="$2"; shift 2 ;;
+        --reasoning-effort)   REASONING_EFFORT="$2"; shift 2 ;;
         --rebuild|--reinstall) REBUILD=true; shift ;;
         --shell-only)         SHELL_ONLY=true; shift ;;
         --new)                NEW=true; shift ;;
@@ -132,6 +136,9 @@ HARBOR_ARGS=(
 if [[ -n "$TASK_FILTER" ]]; then
     HARBOR_ARGS+=( --include-task-name "$TASK_FILTER" )
 fi
+if [[ -n "$REASONING_EFFORT" ]]; then
+    HARBOR_ARGS+=( --ak "reasoning_effort=$REASONING_EFFORT" )
+fi
 
 exec_env_vars=()
 if [[ -n "$ENDPOINT" ]]; then
@@ -162,7 +169,8 @@ write_meta \
     "agent=$AGENT" \
     "dataset=$DATASET" \
     "task_filter=$TASK_FILTER" \
-    "n_concurrent=$N_CONCURRENT"
+    "n_concurrent=$N_CONCURRENT" \
+    "reasoning_effort=${REASONING_EFFORT:-default}"
 
 echo ">>> Running harbor benchmark..."
 echo "    Dataset:        $DATASET"
@@ -170,6 +178,7 @@ echo "    Agent:          $AGENT"
 echo "    Model:          $MODEL"
 echo "    Task:           ${TASK_FILTER:-<all>}"
 echo "    Concurrent:     $N_CONCURRENT"
+echo "    Reasoning:      ${REASONING_EFFORT:-agent default}"
 echo "    Harbor:         $HARBOR_CMD"
 if [[ -n "$ENDPOINT" ]]; then echo "    Endpoint:       $ENDPOINT"; fi
 if [[ -n "$API_KEY"  ]]; then echo "    API Key:        <set>"; fi
