@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-05T12:35:46",
-  "column_count": 50,
+  "generated_at": "2026-12-08T09:27:11",
+  "column_count": 51,
   "row_count": 225,
   "columns": [
     {
@@ -172,7 +172,7 @@
       "edit_format": "whole",
       "model": "openai/gfx1151:ROCm0:Qwen4-35B-A3B-Q8_0",
       "run_dir": "20261205-014304",
-      "num_tests_run": 55
+      "num_tests_run": 225
     },
     {
       "column_id": "mimo-v2.6-flash-rl-iq2s-rocm-dry|aider",
@@ -216,8 +216,8 @@
       "bench": "aider",
       "edit_format": "whole",
       "model": "openai/rtx5090:Inkling-2-Mini-Q8_0",
-      "run_dir": "20261121-194708",
-      "num_tests_run": 20
+      "run_dir": "20261207-114235",
+      "num_tests_run": 55
     },
     {
       "column_id": "rtx5090-InternScience-Agents-A1-Q4_K_M|aider",
@@ -445,6 +445,15 @@
       "num_tests_run": 225
     },
     {
+      "column_id": "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider",
+      "folder": "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp",
+      "bench": "aider",
+      "edit_format": "whole",
+      "model": "openai/rtx5090:tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp",
+      "run_dir": "20261207-135010",
+      "num_tests_run": 154
+    },
+    {
       "column_id": "rtx5090-vllm-dockerized-Qwen3.8-27B-NVFP4-CUDA|aider",
       "folder": "rtx5090-vllm-dockerized-Qwen3.8-27B-NVFP4-CUDA",
       "bench": "aider",
@@ -507,6 +516,18 @@
           "p2": false,
           "n": 2,
           "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, malformed:1",
+          "errs": {
+            "error_output": 1,
+            "malformed": 1
+          }
         },
         "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
           "p1": false,
@@ -597,6 +618,18 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, malformed:1",
+          "errs": {
+            "error_output": 1,
+            "malformed": 1
+          }
         }
       }
     },
@@ -657,6 +690,12 @@
           "p1": false,
           "p2": true,
           "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
@@ -803,18 +842,6 @@
           "n": 2,
           "status": "ran"
         },
-        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
-          "p1": false,
-          "p2": false,
-          "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2, ctx_exhausted:2",
-          "errs": {
-            "error_output": 2,
-            "ctx_exhausted": 2
-          }
-        },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
@@ -897,6 +924,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -946,6 +979,18 @@
           "p2": false,
           "n": 2,
           "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, malformed:2",
+          "errs": {
+            "error_output": 2,
+            "malformed": 2
+          }
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
@@ -1138,6 +1183,18 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         }
       }
     },
@@ -1181,6 +1238,18 @@
           "p2": true,
           "n": 2,
           "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, malformed:1",
+          "errs": {
+            "error_output": 1,
+            "malformed": 1
+          }
         },
         "mimo-v2.6-flash-rl-iq2s-vulkan|aider": {
           "p1": false,
@@ -1309,6 +1378,18 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -1447,6 +1528,12 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "mimo-v2.6-flash-rl-iq2s-vulkan|aider": {
           "p1": false,
           "p2": false,
@@ -1580,18 +1667,6 @@
           "n": 2,
           "status": "ran"
         },
-        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
-          "p1": false,
-          "p2": true,
-          "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:1, ctx_exhausted:1",
-          "errs": {
-            "error_output": 1,
-            "ctx_exhausted": 1
-          }
-        },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
@@ -1678,6 +1753,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -1732,6 +1813,12 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
@@ -1811,6 +1898,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -1854,6 +1947,12 @@
             "error_output": 1
           }
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
           "p1": false,
           "p2": true,
@@ -1866,10 +1965,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_output:1, ctx_exhausted:1",
+          "errd": "error_output:3, malformed:3",
           "errs": {
-            "error_output": 1,
-            "ctx_exhausted": 1
+            "error_output": 3,
+            "malformed": 3
           }
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
@@ -1937,6 +2036,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -1975,6 +2080,12 @@
           "n": 1,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "mimo-v2.6-flash-rl-iq2s-vulkan|aider": {
           "p1": false,
           "p2": false,
@@ -1988,6 +2099,12 @@
           }
         },
         "mimo-v2.6-flash-rl-iq2s-vulkan-dry|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -2062,6 +2179,18 @@
           "errs": {
             "error_output": 2,
             "ctx_exhausted": 2
+          }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
           }
         }
       }
@@ -2196,6 +2325,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -2243,6 +2378,12 @@
         "mimo-v2.6-flash-rl-iq2s-vulkan-dry|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -2355,6 +2496,12 @@
             "malformed": 2
           }
         },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": true,
           "p2": true,
@@ -2427,6 +2574,18 @@
             "ctx_exhausted": 2
           }
         },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
+        },
         "rtx5090-vllm-dockerized-Qwen3.8-27B-NVFP4-CUDA|aider": {
           "p1": true,
           "p2": true,
@@ -2471,6 +2630,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -2535,6 +2700,18 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         }
       }
     },
@@ -2592,6 +2769,12 @@
           }
         },
         "mimo-v2.6-flash-rl-iq2s-vulkan-dry|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -2673,6 +2856,18 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, malformed:1",
+          "errs": {
+            "error_output": 1,
+            "malformed": 1
+          }
         }
       }
     },
@@ -2728,6 +2923,24 @@
           "p2": true,
           "n": 2,
           "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": true,
@@ -2838,6 +3051,18 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, malformed:2",
+          "errs": {
+            "error_output": 2,
+            "malformed": 2
+          }
+        },
         "mimo-v2.6-flash-rl-iq2s-vulkan-dry|aider": {
           "p1": false,
           "p2": false,
@@ -2915,6 +3140,19 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, malformed:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 2,
+            "malformed": 1,
+            "ctx_exhausted": 1
+          }
         }
       }
     },
@@ -2969,6 +3207,12 @@
           "errs": {
             "error_output": 4
           }
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
@@ -3041,6 +3285,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -3217,6 +3467,12 @@
           "n": 1,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "mimo-v2.6-flash-rl-iq2s-vulkan-dry|aider": {
           "p1": false,
           "p2": false,
@@ -3288,6 +3544,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -3331,6 +3593,18 @@
           "p2": true,
           "n": 2,
           "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, malformed:2",
+          "errs": {
+            "error_output": 2,
+            "malformed": 2
+          }
         },
         "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
           "p1": false,
@@ -3426,6 +3700,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -3541,6 +3821,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -3578,6 +3864,18 @@
           "p2": true,
           "n": 1,
           "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, malformed:1",
+          "errs": {
+            "error_output": 1,
+            "malformed": 1
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
@@ -3644,6 +3942,18 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -3692,6 +4002,18 @@
           "p2": true,
           "n": 2,
           "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, malformed:1",
+          "errs": {
+            "error_output": 1,
+            "malformed": 1
+          }
         },
         "mimo-v2.6-flash-rl-iq2s-vulkan-dry|aider": {
           "p1": false,
@@ -3800,6 +4122,12 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-Nex-N2.5-mini-Q4_K_L|aider": {
@@ -3911,6 +4239,18 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Nex-N2.5-mini-Q4_K_L|aider": {
           "p1": false,
           "p2": false,
@@ -3982,6 +4322,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -4020,6 +4366,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -4090,6 +4442,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         }
       }
     },
@@ -4132,6 +4490,12 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
@@ -4199,6 +4563,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -4234,6 +4604,12 @@
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -4320,6 +4696,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -4441,6 +4823,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -4476,6 +4864,12 @@
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
           "n": 2,
           "status": "ran"
         },
@@ -4539,6 +4933,12 @@
             "ctx_exhausted": 1
           }
         },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-vllm-dockerized-Qwen3.8-27B-NVFP4-CUDA|aider": {
           "p1": false,
           "p2": true,
@@ -4586,6 +4986,12 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
@@ -4653,6 +5059,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         }
       }
     },
@@ -4686,6 +5098,18 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -4792,6 +5216,12 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
@@ -4919,6 +5349,12 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
@@ -5101,6 +5537,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         }
       }
     },
@@ -5134,6 +5576,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -5231,6 +5679,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -5394,6 +5848,12 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
           "p2": false,
@@ -5497,6 +5957,12 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
           "p2": true,
@@ -5562,6 +6028,12 @@
             "error_output": 1,
             "ctx_exhausted": 1
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -5616,18 +6088,6 @@
           "p2": true,
           "n": 1,
           "status": "ran"
-        },
-        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
-          "p1": true,
-          "p2": true,
-          "n": 1,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:1, ctx_exhausted:1",
-          "errs": {
-            "error_output": 1,
-            "ctx_exhausted": 1
-          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
@@ -5700,6 +6160,12 @@
             "error_output": 1,
             "ctx_exhausted": 1
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         }
       }
     },
@@ -5739,6 +6205,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -5815,6 +6287,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -5859,6 +6337,12 @@
           "n": 1,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "mimo-v2.6-flash-rl-iq2s-vulkan-dry|aider": {
           "p1": false,
           "p2": false,
@@ -5872,12 +6356,6 @@
           }
         },
         "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
-          "p1": false,
-          "p2": false,
-          "n": 2,
-          "status": "ran"
-        },
-        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -6099,6 +6577,17 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1",
+          "errs": {
+            "error_output": 1
+          }
         }
       }
     },
@@ -6220,6 +6709,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -6256,6 +6751,12 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
           "status": "ran"
         },
         "mimo-v2.6-flash-rl-iq2s-rocm-dry|aider": {
@@ -6329,6 +6830,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -6368,6 +6875,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -6450,6 +6963,12 @@
             "ctx_exhausted": 2
           }
         },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-vllm-dockerized-Qwen3.8-27B-NVFP4-CUDA|aider": {
           "p1": false,
           "p2": false,
@@ -6497,6 +7016,12 @@
           "p1": false,
           "p2": false,
           "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
@@ -6552,6 +7077,18 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         }
       }
     },
@@ -6585,6 +7122,18 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -6631,6 +7180,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -6669,17 +7224,17 @@
           "n": 1,
           "status": "ran"
         },
-        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
-          "p2": false,
+          "p2": true,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2, ctx_exhausted:2",
-          "errs": {
-            "error_output": 2,
-            "ctx_exhausted": 2
-          }
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
@@ -6784,6 +7339,12 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
           "p2": false,
@@ -6872,6 +7433,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -6905,6 +7472,18 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -6975,6 +7554,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -7267,6 +7852,18 @@
           "n": 1,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
+        },
         "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
           "p1": false,
           "p2": false,
@@ -7332,6 +7929,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -7374,6 +7977,12 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
@@ -7496,6 +8105,12 @@
           "n": 1,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
           "p2": true,
@@ -7555,6 +8170,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -7590,6 +8211,12 @@
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
           "n": 2,
           "status": "ran"
         },
@@ -7773,6 +8400,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -7815,6 +8448,18 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
@@ -7888,6 +8533,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -7926,9 +8577,21 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "mimo-v2.6-flash-rl-iq2s-vulkan-dry|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -7991,6 +8654,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -8106,6 +8775,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         }
       }
     },
@@ -8151,6 +8826,12 @@
           "status": "ran"
         },
         "gfx1151-ROCm0-Ornith-1.0-35B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -8353,6 +9034,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -8386,6 +9073,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -8484,6 +9177,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -8522,7 +9221,19 @@
           "n": 1,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "mimo-v2.6-flash-rl-iq2s-vulkan|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -8593,6 +9304,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -8637,9 +9354,21 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "mimo-v2.6-flash-rl-iq2s-vulkan|aider": {
           "p1": false,
           "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
           "n": 2,
           "status": "ran"
         },
@@ -8702,6 +9431,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -8739,6 +9474,18 @@
           "p2": true,
           "n": 1,
           "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": true,
@@ -8799,6 +9546,18 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         }
       }
     },
@@ -8843,6 +9602,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -8964,6 +9729,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -9211,6 +9982,12 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
           "p2": true,
@@ -9332,6 +10109,18 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
@@ -9391,6 +10180,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -9429,9 +10224,21 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -9482,6 +10289,18 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         }
       }
     },
@@ -9515,6 +10334,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -9750,11 +10575,29 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "mimo-v2.6-flash-rl-iq2s-vulkan-dry|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
           "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
@@ -9865,6 +10708,18 @@
           "n": 1,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
+        },
         "mimo-v2.6-flash-rl-iq2s-vulkan-dry|aider": {
           "p1": false,
           "p2": false,
@@ -9942,6 +10797,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -9980,7 +10841,25 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, malformed:1",
+          "errs": {
+            "error_output": 1,
+            "malformed": 1
+          }
+        },
         "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -10051,6 +10930,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -10087,6 +10972,18 @@
           "p1": false,
           "p2": false,
           "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
@@ -10160,6 +11057,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -10196,6 +11099,18 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
@@ -10331,6 +11246,12 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-Inkling-2-Mini-Q8_0|aider": {
           "p1": true,
           "p2": true,
@@ -10426,6 +11347,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         }
       }
     },
@@ -10470,6 +11397,12 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "mimo-v2.6-flash-rl-iq2s-vulkan-dry|aider": {
           "p1": false,
           "p2": false,
@@ -10481,6 +11414,12 @@
             "error_output": 1,
             "ctx_exhausted": 1
           }
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
@@ -10559,6 +11498,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -10597,23 +11542,17 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
           "status": "ran"
-        },
-        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
-          "p1": false,
-          "p2": false,
-          "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2, ctx_exhausted:2",
-          "errs": {
-            "error_output": 2,
-            "ctx_exhausted": 2
-          }
         },
         "rtx5090-Nanbeige4.3-33B-Q6_K_S|aider": {
           "p1": false,
@@ -10704,6 +11643,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -10739,6 +11684,12 @@
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
           "n": 2,
           "status": "ran"
         },
@@ -10831,6 +11782,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -10870,6 +11827,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -11008,6 +11971,12 @@
           "n": 1,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
           "p2": true,
@@ -11084,6 +12053,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -11117,6 +12092,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -11193,6 +12174,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -11234,6 +12221,12 @@
           "p1": false,
           "p2": false,
           "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
@@ -11283,6 +12276,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         }
       }
     },
@@ -11324,6 +12323,12 @@
         "gfx1151-Qwen3.8-Flash-Next-UD-Q4_K_XL|aider": {
           "p1": false,
           "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
           "n": 2,
           "status": "ran"
         },
@@ -11404,6 +12409,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -11449,6 +12460,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -11531,6 +12548,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -11564,6 +12587,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -11610,6 +12639,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -11654,7 +12689,31 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
+        },
         "mimo-v2.6-flash-rl-iq2s-vulkan|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -11748,6 +12807,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -11804,6 +12869,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
           "p2": true,
@@ -11869,6 +12940,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         }
       }
     },
@@ -11907,6 +12984,12 @@
           "n": 1,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "mimo-v2.6-flash-rl-iq2s-vulkan|aider": {
           "p1": false,
           "p2": true,
@@ -11918,18 +13001,6 @@
           "p2": true,
           "n": 2,
           "status": "ran"
-        },
-        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
-          "p1": false,
-          "p2": false,
-          "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2, ctx_exhausted:2",
-          "errs": {
-            "error_output": 2,
-            "ctx_exhausted": 2
-          }
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": true,
@@ -12008,6 +13079,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -12041,6 +13118,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -12129,6 +13212,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -12162,6 +13251,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -12238,6 +13333,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -12376,6 +13477,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -12427,6 +13534,12 @@
           }
         },
         "mimo-v2.6-flash-rl-iq2s-vulkan|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -12493,6 +13606,18 @@
           "status": "ran"
         },
         "rtx5090-qwen3.8-27b-exl3-3.5bpw-wm|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -12612,6 +13737,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -12745,6 +13876,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -12904,6 +14041,12 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "mimo-v2.6-flash-rl-iq2s-vulkan-dry|aider": {
           "p1": false,
           "p2": false,
@@ -13005,6 +14148,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         }
       }
     },
@@ -13046,12 +14195,6 @@
         "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": false,
-          "n": 2,
-          "status": "ran"
-        },
-        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
-          "p1": false,
-          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -13131,6 +14274,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -13170,6 +14319,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -13252,6 +14407,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -13301,6 +14462,18 @@
           "p2": false,
           "n": 2,
           "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
@@ -13417,7 +14590,7 @@
           "n": 2,
           "status": "ran"
         },
-        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -13482,6 +14655,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -13515,6 +14694,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -13653,6 +14838,12 @@
           "n": 1,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "mimo-v2.6-flash-rl-iq2s-vulkan|aider": {
           "p1": false,
           "p2": false,
@@ -13768,6 +14959,12 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "mimo-v2.6-flash-rl-iq2s-vulkan-dry|aider": {
           "p1": false,
           "p2": false,
@@ -13845,6 +15042,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -13895,6 +15098,12 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
           "p1": false,
           "p2": false,
@@ -13906,6 +15115,12 @@
             "error_output": 1,
             "ctx_exhausted": 1
           }
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         },
         "rtx5090-Nex-N2.5-mini-Q4_K_L|aider": {
           "p1": false,
@@ -14009,6 +15224,18 @@
           "p2": true,
           "n": 1,
           "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "mimo-v2.6-flash-rl-iq2s-vulkan-dry|aider": {
           "p1": false,
@@ -14282,6 +15509,12 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "mimo-v2.6-flash-rl-iq2s-vulkan|aider": {
           "p1": false,
           "p2": true,
@@ -14289,6 +15522,12 @@
           "status": "ran"
         },
         "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -14371,6 +15610,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -14404,6 +15649,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -14493,6 +15744,18 @@
           "status": "ran"
         },
         "rtx5090-qwen3.8-27b-exl3-3.5bpw-wm|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -14636,6 +15899,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -14669,6 +15938,18 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -14727,6 +16008,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -14848,6 +16135,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -14881,6 +16174,18 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -14968,6 +16273,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -15011,6 +16322,18 @@
           "p2": true,
           "n": 1,
           "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "mimo-v2.6-flash-rl-iq2s-vulkan-dry|aider": {
           "p1": false,
@@ -15132,6 +16455,12 @@
             "timeout": 1
           }
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "mimo-v2.6-flash-rl-iq2s-vulkan-dry|aider": {
           "p1": false,
           "p2": false,
@@ -15222,6 +16551,18 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         }
       }
     },
@@ -15263,6 +16604,12 @@
         "gfx1151-ROCm0-Ornith-1.0-35B-Q8_0|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -15386,6 +16733,12 @@
           "n": 1,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
           "p1": false,
           "p2": false,
@@ -15463,6 +16816,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -15508,6 +16867,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -15616,6 +16981,18 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
           "p2": true,
@@ -15675,6 +17052,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -15717,6 +17100,18 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
@@ -15796,6 +17191,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -15829,6 +17230,18 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -15899,6 +17312,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         }
       }
     },
@@ -16020,6 +17439,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -16063,6 +17488,24 @@
           "p2": true,
           "n": 2,
           "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
@@ -16145,6 +17588,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -16178,6 +17627,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -16345,6 +17800,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -16383,7 +17844,19 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "mimo-v2.6-flash-rl-iq2s-vulkan-dry|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -16492,6 +17965,12 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": true,
           "p2": true,
@@ -16593,6 +18072,12 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
@@ -16710,6 +18195,12 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
@@ -16769,6 +18260,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -16821,6 +18318,12 @@
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -16913,6 +18416,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -16946,6 +18455,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -17028,6 +18543,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -17069,6 +18590,12 @@
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -17155,6 +18682,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -17320,6 +18853,12 @@
           "n": 1,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
@@ -17397,6 +18936,18 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, malformed:2",
+          "errs": {
+            "error_output": 2,
+            "malformed": 2
+          }
         }
       }
     },
@@ -17448,6 +18999,18 @@
           "status": "ran"
         },
         "gfx1151-ROCm0-Ornith-1.0-35B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -17518,6 +19081,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -17569,6 +19138,12 @@
           "status": "ran"
         },
         "gfx1151-ROCm0-Ornith-1.0-35B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -17657,6 +19232,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -17696,6 +19277,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.8-Flash-Next-UD-Q4_K_XL|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -17778,6 +19365,18 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         }
       }
     },
@@ -17814,6 +19413,12 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
           "status": "ran"
         },
         "mimo-v2.6-flash-rl-iq2s-vulkan|aider": {
@@ -18008,6 +19613,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -18047,6 +19658,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.8-Flash-Next-UD-Q4_K_XL-sequential|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -18117,6 +19734,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -18238,6 +19861,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -18289,6 +19918,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -18353,6 +19988,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -18413,6 +20054,12 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
@@ -18525,6 +20172,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -18644,6 +20297,18 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
+        },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": true,
           "p2": true,
@@ -18721,6 +20386,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -18769,6 +20440,12 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-Nanbeige4.3-33B-Q6_K_S|aider": {
@@ -18830,6 +20507,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -18880,7 +20563,19 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -18963,6 +20658,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -19084,6 +20785,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -19128,6 +20835,12 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "mimo-v2.6-flash-rl-iq2s-vulkan|aider": {
           "p1": false,
           "p2": false,
@@ -19138,18 +20851,6 @@
           "errs": {
             "error_output": 1,
             "ctx_exhausted": 1
-          }
-        },
-        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
-          "p1": false,
-          "p2": false,
-          "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2, ctx_exhausted:2",
-          "errs": {
-            "error_output": 2,
-            "ctx_exhausted": 2
           }
         },
         "rtx5090-Nanbeige4.3-33B-Q6_K_S|aider": {
@@ -19244,6 +20945,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -19376,6 +21083,12 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
           "p2": true,
@@ -19435,6 +21148,12 @@
             "error_output": 1,
             "ctx_exhausted": 1
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -19544,6 +21263,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         }
       }
     },
@@ -19595,6 +21320,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -19671,6 +21402,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -19707,6 +21444,12 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
@@ -19780,6 +21523,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         }
       }
     },
@@ -19818,7 +21567,19 @@
           "n": 1,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -19950,6 +21711,12 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
@@ -20027,6 +21794,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -20069,6 +21842,12 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
           "status": "ran"
         },
         "mimo-v2.6-flash-rl-iq2s-vulkan|aider": {
@@ -20154,6 +21933,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -20187,6 +21972,18 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -20307,23 +22104,17 @@
           "n": 2,
           "status": "ran"
         },
-        "mimo-v2.6-flash-rl-iq2s-vulkan|aider": {
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
           "status": "ran"
         },
-        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+        "mimo-v2.6-flash-rl-iq2s-vulkan|aider": {
           "p1": false,
-          "p2": false,
+          "p2": true,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2, ctx_exhausted:2",
-          "errs": {
-            "error_output": 2,
-            "ctx_exhausted": 2
-          }
+          "status": "ran"
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
@@ -20428,6 +22219,18 @@
           "n": 1,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
           "p2": true,
@@ -20505,6 +22308,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         }
       }
     },
@@ -20560,18 +22369,6 @@
           "p2": false,
           "n": 2,
           "status": "ran"
-        },
-        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
-          "p1": false,
-          "p2": false,
-          "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:1, ctx_exhausted:1",
-          "errs": {
-            "error_output": 1,
-            "ctx_exhausted": 1
-          }
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
@@ -20644,6 +22441,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -20928,6 +22731,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -20967,6 +22776,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -21025,6 +22840,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -21127,6 +22948,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -21170,6 +22997,24 @@
           "p2": true,
           "n": 2,
           "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
@@ -21242,6 +23087,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -21309,18 +23160,6 @@
           "p2": true,
           "n": 2,
           "status": "ran"
-        },
-        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
-          "p1": false,
-          "p2": false,
-          "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:1, ctx_exhausted:1",
-          "errs": {
-            "error_output": 1,
-            "ctx_exhausted": 1
-          }
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
@@ -21405,6 +23244,17 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:4",
+          "errs": {
+            "error_output": 4
+          }
         }
       }
     },
@@ -21438,6 +23288,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -21532,6 +23388,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -21576,9 +23438,21 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
           "p1": false,
           "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
           "n": 2,
           "status": "ran"
         },
@@ -21703,6 +23577,12 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
           "p1": false,
           "p2": true,
@@ -21762,6 +23642,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -21804,6 +23690,12 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
@@ -21865,6 +23757,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -21901,6 +23799,12 @@
           "p1": false,
           "p2": true,
           "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-Nanbeige4.3-33B-Q6_K_S|aider": {
@@ -21980,6 +23884,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -22027,6 +23937,12 @@
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -22131,6 +24047,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -22170,6 +24092,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -22258,6 +24186,12 @@
             "error_output": 1,
             "ctx_exhausted": 1
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -22303,6 +24237,12 @@
           "status": "ran"
         },
         "gfx1151-ROCm0-Ornith-1.0-35B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -22397,6 +24337,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -22436,6 +24382,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -22506,6 +24458,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -22548,6 +24506,12 @@
           "p1": false,
           "p2": true,
           "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
@@ -22630,6 +24594,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -22762,6 +24732,18 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
+        },
         "rtx5090-Nanbeige4.3-33B-Q6_K_S|aider": {
           "p1": false,
           "p2": false,
@@ -22844,6 +24826,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         }
       }
     },
@@ -22880,6 +24868,12 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
@@ -22959,6 +24953,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -22995,6 +24995,12 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
           "status": "ran"
         },
         "mimo-v2.6-flash-rl-iq2s-vulkan|aider": {
@@ -23124,6 +25130,12 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
           "p1": false,
           "p2": false,
@@ -23195,6 +25207,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -23243,6 +25261,12 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
@@ -23310,6 +25334,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -23425,6 +25455,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -23470,6 +25506,18 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -23578,23 +25626,17 @@
           "n": 1,
           "status": "ran"
         },
-        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
           "status": "ran"
         },
-        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
-          "p1": false,
-          "p2": false,
-          "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2, ctx_exhausted:2",
-          "errs": {
-            "error_output": 2,
-            "ctx_exhausted": 2
-          }
+        "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": true,
@@ -23661,6 +25703,12 @@
             "error_output": 1,
             "ctx_exhausted": 1
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         }
       }
     },
@@ -23717,17 +25765,11 @@
           "n": 1,
           "status": "ran"
         },
-        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
-          "p2": true,
+          "p2": false,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:1, ctx_exhausted:1",
-          "errs": {
-            "error_output": 1,
-            "ctx_exhausted": 1
-          }
+          "status": "ran"
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": true,
@@ -23850,6 +25892,12 @@
           "n": 1,
           "status": "ran"
         },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
@@ -23939,6 +25987,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -23974,6 +26028,12 @@
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
           "n": 2,
           "status": "ran"
         },
@@ -24048,6 +26108,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -24083,6 +26149,18 @@
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
           "n": 2,
           "status": "ran"
         },
@@ -24162,6 +26240,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -24195,6 +26279,18 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -24289,6 +26385,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         }
       }
     },
@@ -24332,6 +26434,18 @@
           "p2": false,
           "n": 2,
           "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
@@ -24436,6 +26550,12 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
           "p2": false,
@@ -24483,6 +26603,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -24516,6 +26642,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -24604,6 +26736,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -24645,6 +26783,12 @@
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -24785,6 +26929,12 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "mimo-v2.6-flash-rl-iq2s-vulkan-dry|aider": {
           "p1": false,
           "p2": false,
@@ -24795,13 +26945,7 @@
           "p1": false,
           "p2": false,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2, ctx_exhausted:2",
-          "errs": {
-            "error_output": 2,
-            "ctx_exhausted": 2
-          }
+          "status": "ran"
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": false,
@@ -24912,6 +27056,12 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "mimo-v2.6-flash-rl-iq2s-vulkan|aider": {
           "p1": false,
           "p2": false,
@@ -25012,6 +27162,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -25048,6 +27204,12 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
@@ -25139,6 +27301,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -25254,6 +27422,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -25287,6 +27461,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -25357,6 +27537,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         }
       }
     },
@@ -25395,17 +27581,11 @@
           "n": 1,
           "status": "ran"
         },
-        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
-          "p1": false,
-          "p2": false,
-          "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:1, ctx_exhausted:1",
-          "errs": {
-            "error_output": 1,
-            "ctx_exhausted": 1
-          }
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": true,
@@ -25471,6 +27651,18 @@
           "errs": {
             "error_output": 2,
             "ctx_exhausted": 2
+          }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
           }
         }
       }
@@ -25661,6 +27853,12 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
@@ -25775,6 +27973,30 @@
           "p2": true,
           "n": 1,
           "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Qwen3.6-27B-Q6_K-MTP|aider": {
           "p1": true,
@@ -25956,6 +28178,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -26001,6 +28229,12 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -26065,6 +28299,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         }
       }
     },
@@ -26107,6 +28347,12 @@
           "p1": false,
           "p2": false,
           "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
@@ -26186,6 +28432,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -26223,6 +28475,24 @@
           "p2": false,
           "n": 2,
           "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
@@ -26295,6 +28565,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -26328,6 +28604,18 @@
           "status": "ran"
         },
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-Inkling-2-Mini-Q8_0|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -26454,6 +28742,12 @@
           "n": 2,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "mimo-v2.6-flash-rl-iq2s-vulkan-dry|aider": {
           "p1": false,
           "p2": false,
@@ -26537,6 +28831,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         }
       }
     },
@@ -26596,6 +28896,12 @@
         "gfx1151-Qwen3.6-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": false,
+          "p2": false,
           "n": 2,
           "status": "ran"
         },
@@ -26708,6 +29014,12 @@
           "n": 1,
           "status": "ran"
         },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
           "p1": false,
           "p2": false,
@@ -26773,6 +29085,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         }
       }
     },
@@ -26870,6 +29188,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         }
       }
     },
@@ -26909,6 +29233,12 @@
           "status": "ran"
         },
         "gfx1151-ROCm0-Ornith-1.0-35B-Q8_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -27106,6 +29436,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         }
       }
     },
@@ -27151,6 +29487,12 @@
           "status": "ran"
         },
         "gfx1151-ROCm0-Ornith-1.0-35B-Q8_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "gfx1151-ROCm0-Qwen4-35B-A3B-Q8_0|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -27372,6 +29714,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     }
@@ -27416,6 +29764,7 @@
     "gfx1151-Qwen3.6-35B-A3B-UD-Q3_K_XL/aider/20260613-014137: no per-test blocks",
     "gfx1151-ROCm0-Ornith-1.0-35B-Q8_0/aider/20260626-120023: no per-test blocks",
     "gfx1151-ROCm0-Qwen3.6-35B-A3B-Q8_0/aider/20260708-000003: no per-test blocks",
+    "gfx1151-ROCm0-Qwen4-35B-A3B-ggml-Q8_0/aider/20261206-150932: no per-test blocks",
     "gfx1151-gemma-4-26B-A4B-it-UD-Q6_K_XL/aider/20260705-234910: no per-test blocks",
     "gfx1151-gemma-4-26B-A4B-it-qat-q4_0/aider/20260705-091619: no per-test blocks",
     "mimo-v2.6-flash-rl-iq2s-vulkan/aider/20260926-095208: no per-test blocks",
@@ -27447,6 +29796,9 @@
     "rtx5090-Qwen3.6-35B-A3B-UD-Q3_K_XL/aider-diff/20260612-170924: no per-test blocks",
     "rtx5090-Qwen3.6-35B-A3B-UD-Q5_K_XL/aider/20260604-083356: no per-test blocks",
     "rtx5090-Qwen3.6-35B-A3B-UD-Q5_K_XL/aider/20260604-083526: no per-test blocks",
+    "rtx5090-Qwen4-35B-A3B-Q8_0-split/aider/20261206-154658: no per-test blocks",
+    "rtx5090-Qwen4-35B-A3B-Q8_0-split/aider/20261206-160919: no per-test blocks",
+    "rtx5090-Qwen4-35B-A3B-Q8_0-split-5-4/aider/20261206-164638: no per-test blocks",
     "rtx5090-gemma-4-26B-A4B-it-UD-Q6_K_XL/aider/20260604-205613: no per-test blocks",
     "rtx5090-gemma-4-26B-A4B-it-UD-Q6_K_XL/aider/20260611-085710: no per-test blocks",
     "rtx5090-gemma-4-26B-A4B-it-UD-Q8_K_XL/aider/20260611-111247: no per-test blocks",
