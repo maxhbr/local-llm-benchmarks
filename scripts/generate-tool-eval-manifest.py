@@ -216,7 +216,7 @@ def parse_result_json(d: dict[str, Any]) -> dict[str, Any]:
 META_KEEP = (
     "timestamp", "host", "bench", "model", "endpoint", "run_name",
     "short", "hardmode", "hardmode_only", "categories", "scenarios", "seed",
-    "trials", "parallel", "temperature", "no_think", "max_turns",
+    "trials", "parallel", "temperature", "no_think", "reasoning_effort", "max_turns",
 )
 
 

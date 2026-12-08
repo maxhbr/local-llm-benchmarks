@@ -66,6 +66,8 @@ Run control:
   --parallel <n>            Run N scenarios concurrently (default: 1)
   --temperature <f>         Sampling temperature (default: 0.0)
   --no-think                Disable thinking/reasoning (enable_thinking=false)
+  --reasoning-effort <lvl>  Send this OpenAI reasoning_effort (e.g. low, high, max)
+                            with every request (via --backend-kwargs)
   --timeout <s>             Per-request timeout in seconds (default: tool-eval-bench 120)
   --max-turns <n>           Max turns per scenario (default: 8)
   --no-preflight            Skip the strict model availability pre-flight check
@@ -129,6 +131,7 @@ TRIALS=""
 PARALLEL=""
 TEMPERATURE=""
 NO_THINK=false
+REASONING_EFFORT=""
 TIMEOUT=""
 MAX_TURNS=""
 NO_PREFLIGHT=false
@@ -172,6 +175,7 @@ while [[ $# -gt 0 ]]; do
         --parallel)                PARALLEL="$2"; shift 2 ;;
         --temperature)             TEMPERATURE="$2"; shift 2 ;;
         --no-think)                NO_THINK=true; shift ;;
+        --reasoning-effort)        REASONING_EFFORT="$2"; shift 2 ;;
         --timeout)                 TIMEOUT="$2"; shift 2 ;;
         --max-turns)               MAX_TURNS="$2"; shift 2 ;;
         --no-preflight)            NO_PREFLIGHT=true; shift ;;
@@ -329,6 +333,9 @@ fi
 [[ -n "$MAX_TURNS" ]]           && TEB_ARGS+=( --max-turns "$MAX_TURNS" )
 [[ -n "$BACKEND" ]]             && TEB_ARGS+=( --backend "$BACKEND" )
 [[ -n "$LABEL" ]]               && TEB_ARGS+=( --label "$LABEL" )
+# tool-eval-bench merges --backend-kwargs into every request body.  A
+# --backend-kwargs in --extra-args comes later and replaces this one.
+[[ -n "$REASONING_EFFORT" ]]    && TEB_ARGS+=( --backend-kwargs "{\"reasoning_effort\": \"$REASONING_EFFORT\"}" )
 
 # Throughput knobs (only relevant with --perf / --perf-only).
 [[ -n "$DEPTH" ]]               && TEB_ARGS+=( --depth "$DEPTH" )
@@ -376,6 +383,7 @@ write_meta \
     "parallel=${PARALLEL:-1}" \
     "temperature=${TEMPERATURE:-0.0}" \
     "no_think=$NO_THINK" \
+    "reasoning_effort=${REASONING_EFFORT:-default}" \
     "timeout=${TIMEOUT:-default}" \
     "max_turns=${MAX_TURNS:-8}" \
     "no_preflight=$NO_PREFLIGHT" \
