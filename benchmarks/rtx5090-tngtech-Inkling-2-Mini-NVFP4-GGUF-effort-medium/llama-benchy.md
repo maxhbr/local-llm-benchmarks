@@ -1,0 +1,1 @@
+/home/mhuber/MINE/REPOS/local-llm-benchmarks/benchmarks/rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-effort-medium/llama-benchy/20261208-180954/result.md
