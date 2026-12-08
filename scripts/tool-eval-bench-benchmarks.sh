@@ -19,8 +19,8 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-# shellcheck source=lib/common.sh
-. "$SCRIPT_DIR/lib/common.sh"
+# shellcheck source=../lib/common.sh
+. "$SCRIPT_DIR/../lib/common.sh"
 
 TOOL_EVAL_BENCH_REPO="https://github.com/SeraphimSerapis/tool-eval-bench.git"
 # [perf] bundles llama-benchy so --perf throughput works out of the box.

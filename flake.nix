@@ -15,17 +15,17 @@
       # that contains the shell scripts plus lib/ and the python script,
       # so the wrappers below can reference stable paths in the store.
       src = pkgs.runCommand "local-llm-benchmarks-src" { } ''
-        mkdir -p $out/lib
-        cp ${./lib/common.sh}                    $out/lib/common.sh
-        cp ${./lib/llmprobe_report.py}           $out/lib/llmprobe_report.py
-        cp ${./aider-polyglot-benchmarks.sh}     $out/aider-polyglot-benchmarks.sh
-        cp ${./llama-benchy-benchmarks.sh}       $out/llama-benchy-benchmarks.sh
-        cp ${./terminal-bench-benchmarks.sh}     $out/terminal-bench-benchmarks.sh
-        cp ${./tool-eval-bench-benchmarks.sh}    $out/tool-eval-bench-benchmarks.sh
-        cp ${./agent_bench.py}                   $out/agent_bench.py
-        cp ${./llmprobe_bench.py}                $out/llmprobe_bench.py
-        cp ${./run_benchmarks.py}                $out/run_benchmarks.py
-        chmod +x $out/*.sh $out/*.py
+        mkdir -p $out/lib $out/scripts
+        cp ${./lib/common.sh}                            $out/lib/common.sh
+        cp ${./lib/llmprobe_report.py}                   $out/lib/llmprobe_report.py
+        cp ${./scripts/aider-polyglot-benchmarks.sh}     $out/scripts/aider-polyglot-benchmarks.sh
+        cp ${./scripts/llama-benchy-benchmarks.sh}       $out/scripts/llama-benchy-benchmarks.sh
+        cp ${./scripts/terminal-bench-benchmarks.sh}     $out/scripts/terminal-bench-benchmarks.sh
+        cp ${./scripts/tool-eval-bench-benchmarks.sh}    $out/scripts/tool-eval-bench-benchmarks.sh
+        cp ${./scripts/agent_bench.py}                   $out/scripts/agent_bench.py
+        cp ${./scripts/llmprobe_bench.py}                $out/scripts/llmprobe_bench.py
+        cp ${./scripts/run_benchmarks.py}                $out/scripts/run_benchmarks.py
+        chmod +x $out/scripts/*.sh $out/scripts/*.py
       '';
 
       commonRuntime = with pkgs; [ bash coreutils curl jq git ];
@@ -36,7 +36,7 @@
       benchLdLibraryPath = lib.makeLibraryPath [ pkgs.stdenv.cc.cc.lib pkgs.zlib ];
 
       # Wrap a bash benchmark script with the right PATH.  Each script
-      # uses its own $SCRIPT_DIR to locate lib/common.sh; we point it at
+      # uses its own $SCRIPT_DIR to locate ../lib/common.sh; we point it at
       # the shared src/ derivation above.
       mkBenchScript = { name, srcFile, runtimeInputs }:
         pkgs.writeShellApplication {
@@ -44,7 +44,7 @@
           runtimeInputs = runtimeInputs ++ commonRuntime;
           text = ''
             export LD_LIBRARY_PATH=${benchLdLibraryPath}''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
-            exec ${pkgs.bash}/bin/bash ${src}/${srcFile} "$@"
+            exec ${pkgs.bash}/bin/bash ${src}/scripts/${srcFile} "$@"
           '';
         };
 
@@ -80,7 +80,7 @@
         name = "agent-bench";
         runtimeInputs = commonRuntime;
         text = ''
-          exec ${pyEnv}/bin/python ${src}/agent_bench.py "$@"
+          exec ${pyEnv}/bin/python ${src}/scripts/agent_bench.py "$@"
         '';
       };
 
@@ -89,7 +89,7 @@
         name = "llmprobe-bench";
         runtimeInputs = commonRuntime ++ [ pkgs.nodejs_24 ];
         text = ''
-          exec ${pkgs.python3}/bin/python3 ${src}/llmprobe_bench.py "$@"
+          exec ${pkgs.python3}/bin/python3 ${src}/scripts/llmprobe_bench.py "$@"
         '';
       };
 
@@ -107,7 +107,7 @@
           llmprobe-bench
         ];
         text = ''
-          exec ${pkgs.python3}/bin/python3 ${src}/run_benchmarks.py "$@"
+          exec ${pkgs.python3}/bin/python3 ${src}/scripts/run_benchmarks.py "$@"
         '';
       };
     in

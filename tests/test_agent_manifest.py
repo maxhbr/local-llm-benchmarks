@@ -291,7 +291,7 @@ class AgentManifestTests(unittest.TestCase):
         )
         fake_python.chmod(0o755)
         result = subprocess.run(
-            ["bash", str(REPO / "benchmarks.update.sh"), "--no-serve", str(self.bench)],
+            ["bash", str(REPO / "scripts" / "benchmarks.update.sh"), "--no-serve", str(self.bench)],
             cwd=self.base, env={**os.environ, "PYTHON": str(fake_python), "COMMAND_LOG": str(log)},
             capture_output=True, text=True, check=True,
         )

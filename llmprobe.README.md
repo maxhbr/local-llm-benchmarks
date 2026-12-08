@@ -23,8 +23,8 @@ alias = "my-model-Q4_K_M"
 ```
 
 ```bash
-python3 run_benchmarks.py --config your-config.toml --only llmprobe --dry-run
-python3 run_benchmarks.py --config your-config.toml --only llmprobe
+python3 scripts/run_benchmarks.py --config your-config.toml --only llmprobe --dry-run
+python3 scripts/run_benchmarks.py --config your-config.toml --only llmprobe
 # Or use the packaged harness:
 nix run .#run-benchmarks -- --config your-config.toml --only llmprobe
 ```
@@ -36,7 +36,7 @@ The default driver runs the standard upstream probes without its performance swe
 For a short compatibility run, invoke the driver with `--quick`. For performance measurements, add `--bench`. These flags apply to direct driver runs, not TOML settings.
 
 ```bash
-python3 llmprobe_bench.py --endpoint http://localhost:8080/v1 \
+python3 scripts/llmprobe_bench.py --endpoint http://localhost:8080/v1 \
   --model exact-api-model-id --run-name my-model-Q4_K_M --quick
 
 nix run .#llmprobe-bench -- --endpoint http://localhost:8080/v1 \
@@ -72,7 +72,7 @@ The native report uses `version: 2`. It records the target, run depth, phase sta
 Run the usual update command, then open the llmprobe tab in `benchmarks/index.html`. Serve the directory over HTTP rather than opening the file directly.
 
 ```bash
-./benchmarks.update.sh
+scripts/benchmarks.update.sh
 # Or generate only the llmprobe manifest:
 python3 scripts/generate-llmprobe-manifest.py --root benchmarks
 python3 -m http.server --directory benchmarks 8000

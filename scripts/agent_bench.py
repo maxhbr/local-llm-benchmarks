@@ -359,7 +359,7 @@ def main() -> int:
         print("\nRe-run with --model <name> (repeatable) to start the benchmark.")
         return 0
 
-    repo_root = Path(__file__).resolve().parent
+    repo_root = Path(__file__).resolve().parents[1]
     output_root = Path(args.output_dir).resolve()
     output_root.mkdir(parents=True, exist_ok=True)
     ts = datetime.now().strftime("%Y%m%d-%H%M%S")

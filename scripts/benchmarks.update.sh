@@ -20,15 +20,15 @@
 #        -> serves the benchmarks folder over HTTP   (skip with --no-serve)
 #
 # Usage:
-#   ./benchmarks.update.sh                       # use default benchmarks/ dir
-#   ./benchmarks.update.sh path/to/bench         # use a custom benchmarks dir
-#   ./benchmarks.update.sh --no-serve [benchdir] # regenerate only, do not serve
+#   scripts/benchmarks.update.sh                       # use default benchmarks/ dir
+#   scripts/benchmarks.update.sh path/to/bench         # use a custom benchmarks dir
+#   scripts/benchmarks.update.sh --no-serve [benchdir] # regenerate only, do not serve
 #
 set -euo pipefail
 
 # Resolve the directory of this script so it works regardless of CWD.
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &> /dev/null && pwd)"
-cd "$SCRIPT_DIR"
+cd "$SCRIPT_DIR/.."
 
 SERVE=1
 BENCH_DIR="benchmarks"

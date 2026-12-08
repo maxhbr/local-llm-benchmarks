@@ -4,7 +4,7 @@
 # generated dashboard stays live while you work.
 #
 # What it does:
-#   1. runs ./benchmarks.update.sh --no-serve once  (so outputs are fresh)
+#   1. runs scripts/benchmarks.update.sh --no-serve once  (so outputs are fresh)
 #   2. starts `python3 -m http.server` in the background (port $HTTP_PORT)
 #   3. watches benchmarks/ with `entr`, re-running the update on every change
 #
@@ -19,14 +19,14 @@
 # the initial update.
 #
 # Usage:
-#   ./benchmarks.watch.sh                  # default benchmarks/ dir, port 8000
-#   ./benchmarks.watch.sh path/to/bench    # custom benchmarks dir
-#   HTTP_PORT=8080 ./benchmarks.watch.sh   # custom port
+#   scripts/benchmarks.watch.sh                  # default benchmarks/ dir, port 8000
+#   scripts/benchmarks.watch.sh path/to/bench    # custom benchmarks dir
+#   HTTP_PORT=8080 scripts/benchmarks.watch.sh   # custom port
 #
 set -euo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &> /dev/null && pwd)"
-cd "$SCRIPT_DIR"
+cd "$SCRIPT_DIR/.."
 
 BENCH_DIR="${1:-benchmarks}"
 HTTP_PORT="${HTTP_PORT:-8000}"

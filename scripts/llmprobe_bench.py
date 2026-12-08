@@ -16,6 +16,9 @@ import sys
 import time
 from typing import Any
 
+# Drivers live in scripts/; shared helpers live in lib/ at the repository root.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from run_benchmarks import slugify_model
 from lib.llmprobe_report import PHASES, read_json, validate_report
 

@@ -668,7 +668,7 @@ def parse_args() -> argparse.Namespace:
 
 
 def find_default_config(script_dir: Path) -> Path | None:
-    for candidate in (Path.cwd() / "benchmarks.toml", script_dir / "benchmarks.toml"):
+    for candidate in (Path.cwd() / "benchmarks.toml", script_dir.parent / "benchmarks.toml"):
         if candidate.is_file():
             return candidate
     return None

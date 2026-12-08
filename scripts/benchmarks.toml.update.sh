@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run scripts/generate-benchmarks-toml.sh against the default litellm endpoint
+# Run generate-benchmarks-toml.sh against the default litellm endpoint
 # plus the per-host direct endpoints on gfx1151 and rtx5090.
 # Add --variants flag to include variant benchmarks
 # Add --reasoning-efforts to write each model's reasoning_effort list active
@@ -24,7 +24,7 @@ REASONING_INFO_URLS="${REASONING_INFO_URLS-http://localhost:4000/model/info}"
 
 # Define script directory and generate script path
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)"
-GEN="${SCRIPT_DIR}/scripts/generate-benchmarks-toml.sh"
+GEN="${SCRIPT_DIR}/generate-benchmarks-toml.sh"
 
 # Default litellm host (uses script defaults for ENDPOINT_URL / ENDPOINT_NAME).
 echo "==> litellm (default endpoint)" >&2
