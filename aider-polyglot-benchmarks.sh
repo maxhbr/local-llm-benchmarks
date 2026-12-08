@@ -37,6 +37,8 @@ aider options:
   --threads <n>             Number of parallel threads (default: 1)
   --request-timeout <secs>  Per-LLM-request HTTP timeout in seconds.  Bump this
                             when you see 'litellm.Timeout' errors (e.g. 1200).
+  --reasoning-effort <lvl>  Send this OpenAI reasoning_effort (e.g. low, high, max)
+                            with every request (aider --reasoning-effort).
 
 Examples:
   $(basename "$0") --endpoint http://localhost:8080/v1 --model my-qwen-model
@@ -56,6 +58,7 @@ EDIT_FORMAT="whole"
 NUM_TESTS=""
 THREADS=1
 REQUEST_TIMEOUT="3300"
+REASONING_EFFORT=""
 REBUILD=false
 SHELL_ONLY=false
 NEW=false
@@ -73,6 +76,7 @@ while [[ $# -gt 0 ]]; do
         --num-tests)          NUM_TESTS="$2"; shift 2 ;;
         --threads)            THREADS="$2"; shift 2 ;;
         --request-timeout)    REQUEST_TIMEOUT="$2"; shift 2 ;;
+        --reasoning-effort)   REASONING_EFFORT="$2"; shift 2 ;;
         --rebuild)            REBUILD=true; shift ;;
         --shell-only)         SHELL_ONLY=true; shift ;;
         --new)                NEW=true; shift ;;
@@ -209,6 +213,13 @@ EOF
     EXTRA_MODEL_SETTINGS_FLAG="--read-model-settings /aider/aider-extra-model-settings.yml"
 fi
 
+# aider puts this into extra_body.reasoning_effort for openai/ models, so the
+# field reaches the endpoint unchanged (see Model.set_reasoning_effort).
+REASONING_EFFORT_FLAG=""
+if [[ -n "$REASONING_EFFORT" ]]; then
+    REASONING_EFFORT_FLAG="--reasoning-effort $REASONING_EFFORT"
+fi
+
 BENCHMARK_CMD="benchmark/benchmark.py $RUN_NAME \
   --model openai/$MODEL \
   --edit-format $EDIT_FORMAT \
@@ -216,6 +227,7 @@ BENCHMARK_CMD="benchmark/benchmark.py $RUN_NAME \
   --exercises-dir polyglot-benchmark \
   --threads $THREADS \
   $NUM_TESTS_FLAG \
+  $REASONING_EFFORT_FLAG \
   $EXTRA_MODEL_SETTINGS_FLAG"
 
 init_run_dir "$OUTPUT_DIR" "$RUN_NAME" "$_bench_tag"
@@ -233,6 +245,7 @@ write_meta \
     "num_tests=${NUM_TESTS:-all}" \
     "threads=$THREADS" \
     "request_timeout=${REQUEST_TIMEOUT:-default}" \
+    "reasoning_effort=${REASONING_EFFORT:-default}" \
     "container_runtime=$CONTAINER_RUNTIME"
 
 RUN_ARGS=(
@@ -274,6 +287,7 @@ echo "    Edit format:  $EDIT_FORMAT"
 echo "    Tests:        ${NUM_TESTS:-all}"
 echo "    Threads:      $THREADS"
 echo "    Req timeout:  ${REQUEST_TIMEOUT:+${REQUEST_TIMEOUT}s }${REQUEST_TIMEOUT:-aider default (600s)}"
+echo "    Reasoning:    ${REASONING_EFFORT:-server default}"
 echo "    Run name:     $RUN_NAME"
 echo "    Run dir:      $RUN_DIR"
 echo ""
