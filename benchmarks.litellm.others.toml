@@ -19,18 +19,30 @@ benchmarks = ["llama-benchy", "aider", "tool-eval-bench", "llmprobe"]
   name = "localhost:22546:localhost:22546"
   [[endpoints.models]]
   name = "trustedtokens/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+  # reasoning efforts: low, high, max (default: high)
+  # reasoning_effort = ["low", "high", "max"]
   [[endpoints.models]]
   name = "trustedtokens/google/diffusiongemma-26B-A4B-it"
   [[endpoints.models]]
   name = "trustedtokens/google/gemma-4-26B-A4B-it"
+  # reasoning efforts: none, medium (default: medium)
+  # reasoning_effort = ["none", "medium"]
   [[endpoints.models]]
   name = "trustedtokens/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B"
+  # reasoning efforts: none, medium (default: medium)
+  # reasoning_effort = ["none", "medium"]
   [[endpoints.models]]
   name = "trustedtokens/openai/gpt-oss-120b"
+  # reasoning efforts: low, medium, high (default: medium)
+  # reasoning_effort = ["low", "medium", "high"]
   [[endpoints.models]]
   name = "trustedtokens/Qwen/Qwen3.6-35B-A3B-FP8"
+  # reasoning efforts: none, medium (default: medium)
+  # reasoning_effort = ["none", "medium"]
   [[endpoints.models]]
   name = "trustedtokens/Qwen/Qwen3.8-27B"
+  # reasoning efforts: none, low, medium, xhigh (default: medium)
+  # reasoning_effort = ["none", "low", "medium", "xhigh"]
   [[endpoints.models]]
   name = "trustedtokens/tng-internal/Alibaba-NLP/gte-Qwen2-7B-instruct"
   [[endpoints.models]]
@@ -57,11 +69,18 @@ benchmarks = ["llama-benchy", "aider", "tool-eval-bench", "llmprobe"]
   name = "trustedtokens/tng-internal/zai-org/GLM-5.2-long-context"
   [[endpoints.models]]
   name = "trustedtokens/tng-internal/zai-org/GLM-5.3-long-context"
+  # reasoning efforts: low, high, max (default: high)
+  # reasoning_effort = ["low", "high", "max"]
   [[endpoints.models]]
   name = "trustedtokens/tngtech/DeepSeek-TNG-R1T2-Chimera"
+  # reasoning: always on, no effort levels
   [[endpoints.models]]
   name = "trustedtokens/zai-org/GLM-5.2"
   [[endpoints.models]]
   name = "trustedtokens/zai-org/GLM-5.3"
+  # reasoning efforts: low, high, max (default: high)
+  # reasoning_effort = ["low", "high", "max"]
   [[endpoints.models]]
   name = "trustedtokens/zai-org/GLM-5.3-Flash"
+  # reasoning efforts: low, high, max (default: high)
+  # reasoning_effort = ["low", "high", "max"]
