@@ -160,6 +160,13 @@ Alternative to the interview above when the endpoint is already running,
   ENDPOINT_PRODUCER=rtx5090 ENDPOINT_BACKEND_LABEL=cuda \
   ./scripts/generate-benchmarks-toml.sh
   ```
+- LiteLLM reasoning metadata (`model_info.reasoning`) is written under each
+  model as `# reasoning efforts: …` plus a commented
+  `# reasoning_effort = [...]` line. `ENABLE_REASONING_EFFORTS=true` writes
+  that line active. `REASONING_INFO_URLS` (space-separated `/model/info`
+  URLs) fills in models the main source has no data for.
+  `benchmarks.toml.update.sh` uses `http://localhost:4000/model/info` for
+  this and accepts `--reasoning-efforts`.
 
 Post-result helpers in `scripts/` (mention if the user asks to analyse runs):
 

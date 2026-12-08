@@ -29,6 +29,17 @@
 # sans the implicit "smoke"); ids NOT in the active list are written as a
 # "# remaining options:" comment line directly after the benchmarks array,
 # so options stay visible without being enabled.
+#
+# Reasoning efforts: for each model the LiteLLM /model/info
+# model_info.reasoning block (supported_efforts, default_effort, mandatory) or
+# model_info.reasoning_effort_levels is written under the model as comments:
+#     # reasoning efforts: low, high, max (default: high)
+#     # reasoning_effort = ["low", "high", "max"]
+# Uncomment the second line to run the model once per effort.  With
+# ENABLE_REASONING_EFFORTS=true it is written active instead.
+# REASONING_INFO_URLS (space-separated LiteLLM /model/info URLs) adds extra
+# sources; they only fill models that the main source has no data for.  An
+# unreachable extra source is skipped with a warning.
 
 set -euo pipefail
 
@@ -41,6 +52,8 @@ ENDPOINT_BACKEND_LABEL="${ENDPOINT_BACKEND_LABEL:-}"
 API_KEY="${API_KEY:-EMPTY}"
 OUTPUT_DIR_VALUE="${OUTPUT_DIR_VALUE:-./benchmarks}"
 BENCHMARKS="${BENCHMARKS:-llama-benchy, aider, tool-eval-bench, llmprobe}"
+ENABLE_REASONING_EFFORTS="${ENABLE_REASONING_EFFORTS:-false}"
+REASONING_INFO_URLS="${REASONING_INFO_URLS:-}"
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)"
 REPO_ROOT="$(cd -- "${SCRIPT_DIR}/.." &>/dev/null && pwd)"
@@ -57,10 +70,90 @@ case "$ENDPOINT_BACKEND" in
 esac
 
 tmpjson="$(mktemp)"
-trap 'rm -f "$tmpjson"' EXIT
+tmpextra="$(mktemp)"
+trap 'rm -f "$tmpjson" "$tmpextra"' EXIT
 
 echo "Fetching model info from ${INFO_URL}..." >&2
 curl -fsS "$INFO_URL" -o "$tmpjson"
+
+# ---------------------------------------------------------------------------
+# Reasoning efforts per model name
+# ---------------------------------------------------------------------------
+# Emits one \x1f-separated line per model: name, efforts (comma list, canonical order),
+# default effort, mandatory flag.  Deployments sharing a model_name are merged
+# (union of efforts).  Plain /models responses (direct) yield nothing.
+reasoning_tsv() {
+    jq -r '
+        def order: ["none","minimal","low","medium","high","xhigh","max"];
+        def rank($e): (order | index($e)) // 99;
+        [ (.data // [])[]
+          | select(.model_name != null and .model_info != null)
+          | .model_info as $mi
+          | {
+              name: .model_name,
+              efforts: ($mi.reasoning.supported_efforts // $mi.reasoning_effort_levels // []),
+              default: ($mi.reasoning.default_effort // $mi.default_reasoning_effort // ""),
+              mandatory: ($mi.reasoning.mandatory // false)
+            }
+          | select((.efforts | length) > 0 or .mandatory)
+        ]
+        | group_by(.name)[]
+        | {
+            name: .[0].name,
+            efforts: ([.[].efforts[]] | unique | sort_by(rank(.))),
+            default: ([.[].default | select(. != "")] | first // ""),
+            mandatory: (any(.[]; .mandatory))
+          }
+        | [.name, (.efforts | join(",")), .default, (.mandatory | tostring)]
+        | join("\u001f")
+    ' "$1"
+}
+
+declare -A REASONING_EFFORTS=() REASONING_DEFAULT=() REASONING_MANDATORY=()
+load_reasoning() {
+    local name efforts default mandatory
+    # \x1f separator: tabs are IFS whitespace, so read would merge empty fields.
+    while IFS=$'\x1f' read -r name efforts default mandatory; do
+        [[ -z "$name" || -n "${REASONING_MANDATORY[$name]:-}" ]] && continue
+        REASONING_EFFORTS[$name]="$efforts"
+        REASONING_DEFAULT[$name]="$default"
+        REASONING_MANDATORY[$name]="$mandatory"
+    done < <(reasoning_tsv "$1")
+}
+
+if [[ "$ENDPOINT_BACKEND" == "litellm" ]]; then
+    load_reasoning "$tmpjson"
+fi
+for url in $REASONING_INFO_URLS; do
+    echo "Fetching reasoning info from ${url}..." >&2
+    if curl -fsS --max-time 15 "$url" -o "$tmpextra"; then
+        load_reasoning "$tmpextra"
+    else
+        echo "WARN: could not fetch ${url}; skipping it" >&2
+    fi
+done
+echo "Reasoning info found for ${#REASONING_MANDATORY[@]} model(s)" >&2
+
+# Print the reasoning comment (and optional reasoning_effort line) for $1.
+reasoning_lines() {
+    local m="$1"
+    [[ -z "${REASONING_MANDATORY[$m]:-}" ]] && return 0
+    local efforts="${REASONING_EFFORTS[$m]}" default="${REASONING_DEFAULT[$m]}"
+    if [[ -z "$efforts" ]]; then
+        printf '  # reasoning: always on, no effort levels\n'
+        return 0
+    fi
+    local note="${efforts//,/, }"
+    [[ -n "$default" ]] && note+=" (default: ${default})"
+    [[ "${REASONING_MANDATORY[$m]}" == "true" ]] && note+=" (reasoning always on)"
+    printf '  # reasoning efforts: %s\n' "$note"
+    local arr="[\"${efforts//,/\", \"}\"]"
+    if [[ "$ENABLE_REASONING_EFFORTS" == "true" ]]; then
+        printf '  reasoning_effort = %s\n' "$arr"
+    else
+        printf '  # reasoning_effort = %s\n' "$arr"
+    fi
+}
 
 # Convert "a, b, c" -> TOML array literal: ["a", "b", "c"]
 benchmarks_toml_array() {
@@ -184,6 +277,7 @@ write_toml() {
             if [[ "$ENDPOINT_BACKEND" == "direct" ]]; then
                 printf '  alias = "%s:%s"\n' "$producer" "$m"
             fi
+            reasoning_lines "$m"
         done
     } >"$out_file"
 }
