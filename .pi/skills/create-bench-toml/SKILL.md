@@ -50,7 +50,7 @@ Show the full benchmark table and let the user choose (default:
 `["llama-benchy"]`; `smoke` is not an option or required — the runner
 always prepends it and gates the rest on it). The canonical id list lives in
 the `BENCHMARKS` map in `run_benchmarks.py`; verify with
-`./run_benchmarks.py --list-benchmarks`.
+`scripts/run_benchmarks.py --list-benchmarks`.
 
 | id                | driver                       | what it runs |
 |-------------------|------------------------------|--------------|
@@ -121,16 +121,16 @@ comment (drop the comment once every option is active). This mirrors
 ## Step 6 — Verify and hand over the run command
 
 ```bash
-./run_benchmarks.py --config benchmarks.<endpoint-name>.toml --dry-run
+scripts/run_benchmarks.py --config benchmarks.<endpoint-name>.toml --dry-run
 ```
 
 Confirm the planned jobs look right (correct endpoint, model, alias,
 benchmarks). Then give the user the commands to run for real:
 
 ```bash
-./run_benchmarks.py --config benchmarks.<endpoint-name>.toml            # run once
-./run_benchmarks.py --config benchmarks.<endpoint-name>.toml --new      # re-run, ignoring existing outputs
-./run_benchmarks.py --config benchmarks.<endpoint-name>.toml --only agent-bench
+scripts/run_benchmarks.py --config benchmarks.<endpoint-name>.toml            # run once
+scripts/run_benchmarks.py --config benchmarks.<endpoint-name>.toml --new      # re-run, ignoring existing outputs
+scripts/run_benchmarks.py --config benchmarks.<endpoint-name>.toml --only agent-bench
 # ^ only agent-bench: no auto smoke and no file default (llama-benchy)
 ```
 
@@ -165,7 +165,7 @@ Alternative to the interview above when the endpoint is already running,
   `# reasoning_effort = [...]` line. `ENABLE_REASONING_EFFORTS=true` writes
   that line active. `REASONING_INFO_URLS` (space-separated `/model/info`
   URLs) fills in models the main source has no data for.
-  `benchmarks.toml.update.sh` uses `http://localhost:4000/model/info` for
+  `scripts/benchmarks.toml.update.sh` (`just tomls`) uses `http://localhost:4000/model/info` for
   this and accepts `--reasoning-efforts`.
 
 Post-result helpers in `scripts/` (mention if the user asks to analyse runs):
