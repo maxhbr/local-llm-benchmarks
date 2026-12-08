@@ -28,6 +28,10 @@ Common options:
   --rebuild                 Rebuild the container image before running
   --shell-only              Drop into the container shell instead of running the benchmark
   --new                     Re-run even if the output symlink already exists
+  --verbose                 Print the full container output (model responses,
+                            test output) to the terminal. By default only the
+                            per-test YAML summaries are shown; run.log always
+                            gets the full output.
   -h, --help                Show this help message
 
 aider options:
@@ -62,6 +66,7 @@ REASONING_EFFORT=""
 REBUILD=false
 SHELL_ONLY=false
 NEW=false
+VERBOSE=false
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
@@ -80,6 +85,7 @@ while [[ $# -gt 0 ]]; do
         --rebuild)            REBUILD=true; shift ;;
         --shell-only)         SHELL_ONLY=true; shift ;;
         --new)                NEW=true; shift ;;
+        --verbose)            VERBOSE=true; shift ;;
         -h|--help)            usage ;;
         *) echo "Unknown option: $1"; usage ;;
     esac
@@ -302,12 +308,46 @@ write_cmd "$CONTAINER_RUNTIME" run "${RUN_ARGS[@]}" \
     aider-benchmark \
     bash -c "$INNER_CMD"
 
-$CONTAINER_RUNTIME run "${RUN_ARGS[@]}" \
-    -w /aider \
-    -e STATS_FILE=/run/stats.txt \
-    aider-benchmark \
-    bash -c "$INNER_CMD" \
-    2>&1 | tee "$LOG_FILE"
+# Print only the YAML summary blocks aider emits after each test. A block
+# starts at "- dirname:" and ends at the first blank line; the "costs:" line
+# right after it is kept too. Lines starting with "--- " are progress markers
+# from INNER_CMD. ANSI colour codes and CRs are stripped only for matching;
+# lines are printed unchanged.
+summary_filter() {
+    awk '
+        {
+            plain = $0
+            gsub(/\033\[[0-9;]*[A-Za-z]/, "", plain)
+            gsub(/\r/, "", plain)
+        }
+        plain ~ /^- dirname:/ { in_block = 1; print ""; print; fflush(); next }
+        in_block {
+            print; fflush()
+            if (plain ~ /^[[:space:]]*$/) { in_block = 0; after_block = 1 }
+            next
+        }
+        after_block && plain ~ /^costs:/ { print; fflush(); after_block = 0; next }
+        { after_block = 0 }
+        plain ~ /^--- / { print; fflush() }
+    '
+}
+
+if [[ "$VERBOSE" == true ]]; then
+    $CONTAINER_RUNTIME run "${RUN_ARGS[@]}" \
+        -w /aider \
+        -e STATS_FILE=/run/stats.txt \
+        aider-benchmark \
+        bash -c "$INNER_CMD" \
+        2>&1 | tee "$LOG_FILE"
+else
+    echo ">>> Showing YAML summaries only (full output: $LOG_FILE, use --verbose to stream it)"
+    $CONTAINER_RUNTIME run "${RUN_ARGS[@]}" \
+        -w /aider \
+        -e STATS_FILE=/run/stats.txt \
+        aider-benchmark \
+        bash -c "$INNER_CMD" \
+        2>&1 | tee "$LOG_FILE" | summary_filter
+fi
 
 # Copy aider's per-run artifact directory into the result dir for archival.
 AIDER_RUN_ARTIFACTS="$AIDER_DIR/tmp.benchmarks/$RUN_NAME"
