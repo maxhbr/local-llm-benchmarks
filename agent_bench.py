@@ -90,8 +90,18 @@ class Metrics:
 _TrialResult = dict[str, Any]  # keys: turn_1_tps, json_valid, tool_name_ok, math_ok, turn_2_tps, final_ok, error
 
 
-def _run_single_trial(client: OpenAI, model_name: str, trial: int, out, temperature: float = 0.3) -> _TrialResult:
+def _run_single_trial(
+    client: OpenAI,
+    model_name: str,
+    trial: int,
+    out,
+    temperature: float = 0.3,
+    reasoning_effort: str | None = None,
+) -> _TrialResult:
     """Run one trial and return a dict with per-trial measurements."""
+    # extra_body adds raw fields to the request JSON, so any server that
+    # understands the OpenAI `reasoning_effort` field receives it.
+    extra_body = {"reasoning_effort": reasoning_effort} if reasoning_effort else None
     result: _TrialResult = {
         "turn_1_tps": 0.0,
         "json_valid": False,
@@ -128,6 +138,7 @@ def _run_single_trial(client: OpenAI, model_name: str, trial: int, out, temperat
             messages=history,
             temperature=temperature,
             max_tokens=200,
+            extra_body=extra_body,
         )
         duration = time.time() - start
         raw_output = (response.choices[0].message.content or "").strip()
@@ -190,6 +201,7 @@ def _run_single_trial(client: OpenAI, model_name: str, trial: int, out, temperat
             messages=history,
             temperature=temperature,
             max_tokens=300,
+            extra_body=extra_body,
         )
         duration = time.time() - start
         tokens_gen = response_t2.usage.completion_tokens if response_t2.usage else 0
@@ -232,19 +244,28 @@ def _run_single_trial(client: OpenAI, model_name: str, trial: int, out, temperat
 NUM_TRIALS = 10
 
 
-def run_agent_benchmark(client: OpenAI, model_name: str, log, num_trials: int = NUM_TRIALS) -> Metrics:
+def run_agent_benchmark(
+    client: OpenAI,
+    model_name: str,
+    log,
+    num_trials: int = NUM_TRIALS,
+    reasoning_effort: str | None = None,
+) -> Metrics:
     def out(msg: str = "") -> None:
         print(msg)
         log.write(msg + "\n")
         log.flush()
 
-    out(f"\n{'=' * 60}\nRUNNING BENCHMARK: {model_name} ({num_trials} trials)\n{'=' * 60}")
+    effort = f", reasoning_effort={reasoning_effort}" if reasoning_effort else ""
+    out(f"\n{'=' * 60}\nRUNNING BENCHMARK: {model_name} ({num_trials} trials{effort})\n{'=' * 60}")
 
     trials: list[_TrialResult] = []
     for i in range(1, num_trials + 1):
         temp = 0.0 if i == 1 else 0.3
         out(f"\n--- Trial {i}/{num_trials} (temp={temp}) ---")
-        t = _run_single_trial(client, model_name, i, out, temperature=temp)
+        t = _run_single_trial(
+            client, model_name, i, out, temperature=temp, reasoning_effort=reasoning_effort
+        )
         t["temperature"] = temp
         trials.append(t)
 
@@ -321,6 +342,11 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Re-run even if the output symlink already exists (default: skip if symlink present)",
     )
+    p.add_argument(
+        "--reasoning-effort",
+        default=None,
+        help="Send this OpenAI reasoning_effort (e.g. low, high, max) with every request",
+    )
     return p.parse_args()
 
 
@@ -367,6 +393,7 @@ def main() -> int:
             "model": model,
             "endpoint": args.endpoint,
             "run_name": args.run_name or slug,
+            "reasoning_effort": args.reasoning_effort,
         }
         meta_path.write_text(json.dumps(meta, indent=2) + "\n")
 
@@ -380,6 +407,8 @@ def main() -> int:
         ]
         if args.run_name:
             cmd_argv += ["--run-name", args.run_name]
+        if args.reasoning_effort:
+            cmd_argv += ["--reasoning-effort", args.reasoning_effort]
         cmd_path.write_text(
             "#!/usr/bin/env bash\n"
             f"# Replayable command for run {ts}\n"
@@ -389,7 +418,9 @@ def main() -> int:
 
         try:
             with log_path.open("w") as log:
-                m = run_agent_benchmark(client, model, log)
+                m = run_agent_benchmark(
+                    client, model, log, reasoning_effort=args.reasoning_effort
+                )
         except APIStatusError as e:
             print(f"!!! endpoint returned HTTP {e.status_code} for model {model}: {e.message}", file=sys.stderr)
             return 1
