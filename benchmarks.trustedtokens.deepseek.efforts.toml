@@ -1,0 +1,25 @@
+# DeepSeek-V4.1-Flash on trustedtokens (via the LiteLLM router on
+# localhost:4000), once per reasoning effort.
+#
+# Efforts come from LiteLLM /model/info:
+#   model_info.reasoning.supported_efforts = ["max", "high", "low"]
+#   (default_effort "high"; reasoning_effort is in supported_openai_params)
+# The client sends reasoning_effort with each request; nothing changes on the
+# server.  Output dirs (no alias -> slugified model id + effort suffix):
+#   trustedtokens_deepseek-ai_DeepSeek-V4.1-Flash-1017-effort-{low,high,max}
+#
+# llama-benchy is left out: it cannot send reasoning_effort, so it would run the
+# same throughput sweep three times.
+
+output_dir = "./benchmarks"
+
+[[endpoints]]
+name       = "litellm-4000"
+url        = "http://localhost:4000/v1"
+api_key    = "EMPTY"
+benchmarks = ["aider", "tool-eval-bench", "llmprobe"]
+# remaining options: "agent-bench", "terminal-bench", "llama-benchy"
+
+  [[endpoints.models]]
+  name             = "trustedtokens/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+  reasoning_effort = ["low", "high", "max"]
