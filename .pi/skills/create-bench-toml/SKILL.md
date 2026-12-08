@@ -93,7 +93,16 @@ benchmarks = ["llama-benchy"]
   alias = "<friendly alias>"
   # benchmarks = ["aider"]        # optional per-model override
   # edit_format = "diff"          # optional, aider only
+  # reasoning_effort = ["low", "high"]  # optional: one run per effort
 ```
+
+`reasoning_effort` (endpoint or model level; string or list) is sent by the
+client as the OpenAI `reasoning_effort` field, so no server change is needed.
+Each effort writes to `<alias or name>-effort-<effort>`. A single string effort
+on a model with an explicit alias keeps the alias as is. llama-benchy cannot
+send it. Check that the model supports it: LiteLLM `/model/info` lists
+`reasoning_effort` in `supported_openai_params` and the levels under
+`model_info.reasoning.supported_efforts`.
 
 Omit the `[[endpoints.models]]` block entirely if the user wants every
 model the service reports.

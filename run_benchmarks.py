@@ -75,6 +75,22 @@ Config schema (TOML):
     #   name       = "my-coder-model"
     #   edit_format = "diff"     # override for this model only
     #
+    # Reasoning effort (client side, no server change needed): set
+    # `reasoning_effort` on the endpoint or the model (model wins).  A string
+    # runs one effort; a list runs the model once per effort:
+    #
+    #   [[endpoints.models]]
+    #   name             = "zai-org/GLM-5.3"
+    #   alias            = "glm-5.3"
+    #   reasoning_effort = ["low", "high", "max"]
+    #
+    # Each effort gets its own output dir: "<alias or name>-effort-<effort>".
+    # Exception: a single string effort on a model with an explicit alias uses
+    # the alias verbatim.  The effort is sent as the OpenAI `reasoning_effort`
+    # request field (smoke, agent-bench, aider, tool-eval-bench), as
+    # llmprobe --reasoning, and as the harbor agent kwarg `reasoning_effort`
+    # (terminal-bench).  llama-benchy cannot send it and ignores it.
+    #
 """
 
 from __future__ import annotations
@@ -128,6 +144,7 @@ class Job:
     bench: str
     alias: str | None = None  # friendly name used for output dirs + display
     edit_format: str = "whole"  # aider edit format (whole, diff, etc.)
+    reasoning_effort: str | None = None  # OpenAI reasoning_effort sent per request
     # Result fields populated after run():
     returncode: int | None = None
     duration_s: float | None = None
@@ -197,6 +214,7 @@ def build_plan(
         default_benches = ep.get("benchmarks", [])
         models = ep.get("models", [])
         ep_edit_format = ep.get("edit_format", "whole")
+        ep_effort = ep.get("reasoning_effort")
         if not models:
             # No [[endpoints.models]] defined — fetch from the endpoint's
             # /v1/models endpoint and run for every model that is configured.
@@ -229,35 +247,87 @@ def build_plan(
             if not mname:
                 raise SystemExit(f"Config error: endpoint {ep_name!r} has model without name")
             malias = mdl.get("alias") or None
-            # --model filter matches either the real name or the alias
-            if only_model and only_model not in (mname, malias):
-                continue
             model_edit_format = mdl.get("edit_format", ep_edit_format)
-            # "smoke" is implicit: always placed first in the model's list (unless a
-            # --only filter drops it); when its run fails, the model's remaining benchmarks
-            # are skipped by the execution loop below (otherwise they
-            # waste warmup calls on a backend that can't respond).
-            benches = ["smoke"] + [b for b in mdl.get("benchmarks", default_benches) if b != "smoke"]
-            for b in benches:
-                if b not in BENCHMARKS:
-                    raise SystemExit(
-                        f"Config error: unknown benchmark {b!r} for {ep_name}/{mname}. "
-                        f"Valid: {sorted(BENCHMARKS)}"
-                    )
-                if only_benches and b not in only_benches:
+            efforts = _normalize_efforts(
+                mdl.get("reasoning_effort", ep_effort), f"{ep_name}/{mname}"
+            )
+            for effort, effort_alias in _effort_variants(efforts, mname, malias):
+                # --model filter matches the real name, the alias or the effort alias
+                if only_model and only_model not in (mname, malias, effort_alias):
                     continue
-                plan.jobs.append(
-                    Job(
-                        endpoint_name=ep_name,
-                        endpoint_url=url,
-                        api_key=api_key,
-                        model=mname,
-                        alias=malias,
-                        bench=b,
-                        edit_format=model_edit_format,
-                    )
+                _append_model_jobs(
+                    plan, mdl, default_benches, only_benches, ep_name, url, api_key,
+                    mname, effort_alias, model_edit_format, effort,
                 )
     return plan
+
+
+def _normalize_efforts(value: Any, where: str) -> list[str | None]:
+    """TOML reasoning_effort (absent, string or list) -> list of efforts."""
+    if value is None:
+        return [None]
+    if isinstance(value, str):
+        value = [value]
+    if not isinstance(value, list) or not value or not all(
+        isinstance(v, str) and v.strip() for v in value
+    ):
+        raise SystemExit(
+            f"Config error: reasoning_effort for {where} must be a non-empty string or list of strings"
+        )
+    return [v.strip() for v in value]
+
+
+def _effort_variants(
+    efforts: list[str | None], mname: str, malias: str | None
+) -> list[tuple[str | None, str | None]]:
+    """Pair each effort with the alias that names its output dir."""
+    if efforts == [None]:
+        return [(None, malias)]
+    if len(efforts) == 1 and malias:
+        # Explicit alias + single effort: the user named the run; keep it.
+        return [(efforts[0], malias)]
+    base = malias or mname
+    return [(e, f"{base}-effort-{e}") for e in efforts]
+
+
+def _append_model_jobs(
+    plan: Plan,
+    mdl: dict[str, Any],
+    default_benches: list[str],
+    only_benches: set[str] | None,
+    ep_name: str,
+    url: str,
+    api_key: str,
+    mname: str,
+    malias: str | None,
+    model_edit_format: str,
+    effort: str | None,
+) -> None:
+    # "smoke" is implicit: always placed first in the model's list (unless a
+    # --only filter drops it); when its run fails, the model's remaining benchmarks
+    # are skipped by the execution loop below (otherwise they
+    # waste warmup calls on a backend that can't respond).
+    benches = ["smoke"] + [b for b in mdl.get("benchmarks", default_benches) if b != "smoke"]
+    for b in benches:
+        if b not in BENCHMARKS:
+            raise SystemExit(
+                f"Config error: unknown benchmark {b!r} for {ep_name}/{mname}. "
+                f"Valid: {sorted(BENCHMARKS)}"
+            )
+        if only_benches and b not in only_benches:
+            continue
+        plan.jobs.append(
+            Job(
+                endpoint_name=ep_name,
+                endpoint_url=url,
+                api_key=api_key,
+                model=mname,
+                alias=malias,
+                bench=b,
+                edit_format=model_edit_format,
+                reasoning_effort=effort,
+            )
+        )
 
 
 # ---------------------------------------------------------------------------
@@ -275,6 +345,9 @@ WRAPPERS: dict[str, str] = {
     "llmprobe":       "llmprobe-bench",
     # "smoke" is intentionally absent — handled inline by run_smoke_job().
 }
+
+# Drivers that have no way to send reasoning_effort.
+EFFORT_UNSUPPORTED = {"llama-benchy"}
 
 
 # ---------------------------------------------------------------------------
@@ -308,7 +381,7 @@ def run_smoke_job(job: Job, output_dir: Path, force_new: bool) -> None:
             pass
 
     url = job.endpoint_url.rstrip("/") + "/chat/completions"
-    payload = json.dumps({
+    body: dict[str, Any] = {
         "model": job.model,
         "messages": [
             {"role": "user", "content": "Say 'pong' and nothing else."},
@@ -316,7 +389,12 @@ def run_smoke_job(job: Job, output_dir: Path, force_new: bool) -> None:
         "max_tokens": 16,
         "temperature": 0.0,
         "stream": False,
-    }).encode()
+    }
+    # Send the effort so an endpoint that rejects it fails here, before the
+    # long benchmarks start.
+    if job.reasoning_effort:
+        body["reasoning_effort"] = job.reasoning_effort
+    payload = json.dumps(body).encode()
     req = urllib.request.Request(
         url,
         data=payload,
@@ -455,6 +533,11 @@ def run_job(job: Job, output_dir: Path, script_dir: Path, dry_run: bool, force_n
         argv.append("--new")
     if job.bench == "aider" and job.edit_format != "whole":
         argv.extend(["--edit-format", job.edit_format])
+    if job.reasoning_effort:
+        if job.bench in EFFORT_UNSUPPORTED:
+            print(f"    note: {job.bench} cannot send reasoning_effort; running without it")
+        else:
+            argv.extend(["--reasoning-effort", job.reasoning_effort])
     pretty = " ".join(argv)
     label = f"{job.alias} ({job.model})" if job.alias else job.model
     print(f"\n>>> [{job.endpoint_name}] {label} :: {job.bench}")
@@ -630,7 +713,8 @@ def main() -> int:
     print(f">>> planned jobs: {len(plan.jobs)}")
     for j in plan.jobs:
         label = f"{j.alias} ({j.model})" if j.alias else j.model
-        print(f"    - [{j.endpoint_name}] {label} :: {j.bench}")
+        effort = f" [reasoning_effort={j.reasoning_effort}]" if j.reasoning_effort else ""
+        print(f"    - [{j.endpoint_name}] {label} :: {j.bench}{effort}")
 
     ts = datetime.now().strftime("%Y%m%d-%H%M%S")
     # CLI --edit-format overrides the TOML default for all aider jobs.
