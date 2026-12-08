@@ -1,0 +1,22 @@
+==========================================================================================
+RUN SUMMARY  (20261207-133614)
+==========================================================================================
+Endpoint             | Model                               | Benchmark      | rc  | dur(s)   | status
+------------------------------------------------------------------------------------------
+litellm.thing.wg0    | rtx5090:tngtech-Inkling-2-Mini-NVFP | smoke          | 0   | 7.3      | OK
+litellm.thing.wg0    | rtx5090:tngtech-Inkling-2-Mini-NVFP | llama-benchy   | 0   | 247.8    | OK
+litellm.thing.wg0    | rtx5090:tngtech-Inkling-2-Mini-NVFP | tool-eval-bench | 0   | 342.6    | OK
+litellm.thing.wg0    | rtx5090:tngtech-Inkling-2-Mini-NVFP | llmprobe       | 0   | 237.4    | OK
+litellm.thing.wg0    | rtx5090:tngtech-Inkling-2-Mini-NVFP | aider          | 130 | 70799.5  | FAIL (rc!=0)
+litellm.thing.wg0    | rtx5090:tngtech-Inkling-2-Mini-NVFP | smoke          | 130 | -        | FAIL (interrupted)
+litellm.thing.wg0    | rtx5090:tngtech-Inkling-2-Mini-NVFP | llama-benchy   | -   | -        | SKIP (not run)
+litellm.thing.wg0    | rtx5090:tngtech-Inkling-2-Mini-NVFP | tool-eval-bench | -   | -        | SKIP (not run)
+litellm.thing.wg0    | rtx5090:tngtech-Inkling-2-Mini-NVFP | llmprobe       | -   | -        | SKIP (not run)
+litellm.thing.wg0    | rtx5090:tngtech-Inkling-2-Mini-NVFP | aider          | -   | -        | SKIP (not run)
+litellm.thing.wg0    | rtx5090:Inkling-2-Mini-Q8_0         | smoke          | -   | -        | SKIP (not run)
+litellm.thing.wg0    | rtx5090:Inkling-2-Mini-Q8_0         | llama-benchy   | -   | -        | SKIP (not run)
+litellm.thing.wg0    | rtx5090:Inkling-2-Mini-Q8_0         | tool-eval-bench | -   | -        | SKIP (not run)
+litellm.thing.wg0    | rtx5090:Inkling-2-Mini-Q8_0         | llmprobe       | -   | -        | SKIP (not run)
+litellm.thing.wg0    | rtx5090:Inkling-2-Mini-Q8_0         | aider          | -   | -        | SKIP (not run)
+------------------------------------------------------------------------------------------
+Total: 15   OK: 4   FAIL: 2   SKIP: 9
