@@ -45,7 +45,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--budget", type=positive, help="Upstream reported-token budget (not a billing limit)")
     parser.add_argument("--timeout", type=positive, default=60, help="Upstream request timeout, seconds")
     parser.add_argument("--run-timeout", type=positive, default=3600, help="Whole-process deadline, seconds")
-    parser.add_argument("--reasoning", default="medium", help="Upstream reasoning effort")
+    parser.add_argument("--reasoning", "--reasoning-effort", dest="reasoning", default="medium",
+                        help="Upstream reasoning effort (sent as reasoning_effort on chat requests)")
     parser.add_argument("--concurrency", type=positive, default=1)
     parser.add_argument("--llmprobe-bin", help="Use an existing llmprobe executable instead of the pinned npm install")
     return parser.parse_args(argv)
