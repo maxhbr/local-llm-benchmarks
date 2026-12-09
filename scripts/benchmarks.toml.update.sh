@@ -22,6 +22,10 @@ for arg in "$@"; do
 done
 REASONING_INFO_URLS="${REASONING_INFO_URLS-http://localhost:4000/model/info}"
 
+# Benchmark list written into the generated files.  "aider" goes last since it
+# is the heaviest benchmark.
+BENCHMARKS="${BENCHMARKS:-llama-benchy, tool-eval-bench, llmprobe, aider}"
+
 # Define script directory and generate script path
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)"
 GEN="${SCRIPT_DIR}/generate-benchmarks-toml.sh"
@@ -31,6 +35,7 @@ echo "==> litellm (default endpoint)" >&2
 ENABLE_VARIANTS="$ENABLE_VARIANTS" \
 ENABLE_REASONING_EFFORTS="$ENABLE_REASONING_EFFORTS" \
 REASONING_INFO_URLS="$REASONING_INFO_URLS" \
+BENCHMARKS="$BENCHMARKS" \
     "$GEN"
 
 # Direct hosts: host_url | producer | backend_label
@@ -44,6 +49,7 @@ for entry in "${hosts[@]}"; do
     name="$(printf '%s' "$host" | sed -E 's#^https?://##; s#/.*$##')"
     echo "==> direct: ${name} (${producer}/${backend_label})" >&2
     ENABLE_VARIANTS="$ENABLE_VARIANTS" \
+    BENCHMARKS="$BENCHMARKS" \
     ENDPOINT_URL="${host%/}/v1" \
     ENDPOINT_NAME="$name" \
     ENDPOINT_BACKEND="direct" \
