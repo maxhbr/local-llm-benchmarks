@@ -1,0 +1,16 @@
+# Single-model config for MiMo-V2.6-Flash-RL-IQ2_S-dry on AMD (gfx1151 / Vulkan)
+# Endpoint backend: litellm
+# Source: http://localhost:4000/v1/models
+
+output_dir = "./benchmarks"
+
+[[endpoints]]
+name       = "litellm-gfx1151-vulkan"
+url        = "http://localhost:4000/v1"
+api_key    = "EMPTY"
+benchmarks = ["llama-benchy", "tool-eval-bench", "aider"]
+# remaining options: "agent-bench", "terminal-bench"
+
+  [[endpoints.models]]
+  name = "gfx1151:MiMo-V2.6-Flash-RL-IQ2_S-dry"
+  alias = "mimo-v2.6-flash-rl-iq2s-vulkan-dry"

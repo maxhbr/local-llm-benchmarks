@@ -10,26 +10,62 @@ output_dir = "./benchmarks"
 name       = "litellm.thing.wg0"
 url        = "http://litellm.thing.wg0.maxhbr.local/v1"
 api_key    = "EMPTY"
-benchmarks = ["llama-benchy", "tool-eval-bench", "agent-bench"]
-# remaining options: "agent-bench", "aider", "terminal-bench", 
+benchmarks = ["llama-benchy", "tool-eval-bench", "llmprobe", "aider"]
+# remaining options: "agent-bench", "terminal-bench"
 
-  # # [[endpoints.models]]
-  # # name = "localhost:22545:localhost:22545"
-  # # [[endpoints.models]]
-  # # name = "localhost:22546:localhost:22546"
-  # [[endpoints.models]]
-  # name = "trustedtokens/Qwen/Qwen3.5-397B-A17B-FP8"
-  # [[endpoints.models]]
-  # name = "trustedtokens/Qwen/Qwen3.6-35B-A3B-FP8"
-  # # [[endpoints.models]]
-  # # name = "trustedtokens/deepseek-ai/DeepSeek-V4-Flash"
-  # [[endpoints.models]]
-  # name = "trustedtokens/deepseek-ai/DeepSeek-V4-Flash-0731"
-  # [[endpoints.models]]
-  # name = "trustedtokens/google/gemma-4-31B-it"
-  # # [[endpoints.models]]
-  # # name = "trustedtokens/openai/gpt-oss-120b"
-  # # [[endpoints.models]]
-  # # name = "trustedtokens/tngtech/DeepSeek-TNG-R1T2-Chimera"
   [[endpoints.models]]
-  name = "trustedtokens/zai-org/GLM-5.2"
+  name = "localhost:22545:localhost:22545"
+  [[endpoints.models]]
+  name = "localhost:22546:localhost:22546"
+  [[endpoints.models]]
+  name = "trustedtokens/auto"
+  [[endpoints.models]]
+  name = "trustedtokens/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+  [[endpoints.models]]
+  name = "trustedtokens/google/gemma-4-26B-A4B-it"
+  [[endpoints.models]]
+  name = "trustedtokens/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B"
+  [[endpoints.models]]
+  name = "trustedtokens/openai/gpt-oss-120b"
+  [[endpoints.models]]
+  name = "trustedtokens/Qwen/Qwen3.6-35B-A3B-FP8"
+  [[endpoints.models]]
+  name = "trustedtokens/Qwen/Qwen3.8-27B"
+  [[endpoints.models]]
+  name = "trustedtokens/Qwen/Qwen4-35B-A3B-FP8"
+  [[endpoints.models]]
+  name = "trustedtokens/tencent/Hy4-flash-FP8"
+  [[endpoints.models]]
+  name = "trustedtokens/thinkingmachines/Inkling-2-Mini"
+  [[endpoints.models]]
+  name = "trustedtokens/tng-decision/perplexity-ai/pplx-decider-flash-v1.2"
+  [[endpoints.models]]
+  name = "trustedtokens/tng-embedding/Alibaba-NLP/gte-Qwen2-7B-instruct"
+  [[endpoints.models]]
+  name = "trustedtokens/tng-embedding/BAAI/bge-large-en-v1.5"
+  [[endpoints.models]]
+  name = "trustedtokens/tng-embedding/intfloat/e5-large-v2"
+  [[endpoints.models]]
+  name = "trustedtokens/tng-embedding/intfloat/multilingual-e5-large"
+  [[endpoints.models]]
+  name = "trustedtokens/tng-embedding/llmrails/ember-v1"
+  [[endpoints.models]]
+  name = "trustedtokens/tng-embedding/Qwen/Qwen3-Embedding-8B"
+  [[endpoints.models]]
+  name = "trustedtokens/tng-embedding/thenlper/gte-large"
+  [[endpoints.models]]
+  name = "trustedtokens/tng-internal/Amazon-FMR/Ergo"
+  [[endpoints.models]]
+  name = "trustedtokens/tng-internal/mistralai/Mistral-Small-3.2-24B-Instruct-2506"
+  [[endpoints.models]]
+  name = "trustedtokens/tng-internal/Qwen/Qwen3Guard-Gen-8B"
+  [[endpoints.models]]
+  name = "trustedtokens/tng-internal/tngtech/olmocr-7B-faithful"
+  [[endpoints.models]]
+  name = "trustedtokens/tng-internal/zai-org/GLM-5.3-long-context"
+  [[endpoints.models]]
+  name = "trustedtokens/tngtech/DeepSeek-TNG-R1T2-Chimera"
+  [[endpoints.models]]
+  name = "trustedtokens/zai-org/GLM-5.3"
+  [[endpoints.models]]
+  name = "trustedtokens/zai-org/GLM-5.3-Flash"

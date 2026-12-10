@@ -1,0 +1,17 @@
+# EXL3 on localhost:22545 — qwen3.8-27b-exl3-3.5bpw-wm (rtx5090)
+# Source: http://127.0.0.1:22545/v1/models
+# (127.0.0.1 used instead of localhost to avoid IPv6 connection resets
+#  with rootless Podman/passt — same as benchmarks.sglang-22545.toml)
+
+output_dir = "./benchmarks"
+
+[[endpoints]]
+name       = "exl3-22545"
+url        = "http://127.0.0.1:22545/v1"
+api_key    = "EMPTY"
+benchmarks = ["llama-benchy", "tool-eval-bench", "aider"]
+# remaining options: "agent-bench", "aider", "terminal-bench"
+
+  [[endpoints.models]]
+  name  = "qwen3.8-27b-exl3-3.5bpw-wm"
+  alias = "rtx5090:qwen3.8-27b-exl3-3.5bpw-wm"

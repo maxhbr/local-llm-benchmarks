@@ -1,0 +1,18 @@
+# SGLang on localhost:22545 — Qwen3.8-27B-NVFP4 with DFlash2 speculative decoding
+# Source: http://127.0.0.1:22545/v1/models
+# (127.0.0.1 used instead of localhost to avoid IPv6 connection resets
+#  with rootless Podman/passt)
+
+output_dir = "./benchmarks"
+
+[[endpoints]]
+name       = "sglang-22545"
+url        = "http://127.0.0.1:22545/v1"
+api_key    = "EMPTY"
+benchmarks = ["llama-benchy", "tool-eval-bench", "aider"]
+# remaining options: "agent-bench", "terminal-bench"
+
+  [[endpoints.models]]
+  name  = "RadixArk/Qwen3.8-27B-NVFP4"
+  alias = "rtx5090-sglang-Qwen3.8-27B-NVFP4"
+  edit_format = "diff"

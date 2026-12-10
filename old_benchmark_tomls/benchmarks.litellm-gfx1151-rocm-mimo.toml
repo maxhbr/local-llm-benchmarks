@@ -1,0 +1,16 @@
+# Single-model config for MiMo-V2.6-Flash-RL-IQ2_S on AMD (gfx1151 / ROCm)
+# Endpoint backend: litellm
+# Source: http://litellm.thing.wg0.maxhbr.local/v1/models
+
+output_dir = "./benchmarks"
+
+[[endpoints]]
+name       = "litellm-gfx1151-rocm"
+url        = "http://litellm.thing.wg0.maxhbr.local/v1"
+api_key    = "EMPTY"
+benchmarks = ["llama-benchy"]
+# remaining options: "agent-bench", "aider", "terminal-bench", "tool-eval-bench"
+
+  [[endpoints.models]]
+  name = "gfx1151:ROCm0:MiMo-V2.6-Flash-RL-IQ2_S"
+  alias = "mimo-v2.6-flash-rl-iq2s-rocm"

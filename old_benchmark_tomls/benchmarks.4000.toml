@@ -9,8 +9,8 @@
 #       position, case-insensitive)
 #     * dropped bare round-robin aliases: localhost:<port>:localhost:<port>
 #     * dropped *-mmproj vision-projector companions (not standalone chat models)
-#   247 ids reported -> 130 not in existing tomls -> 114
-#   after junk filter -> 28 kept (scope=cloud: cloud-proxied API models (skainet*/, skainet-external/*, trustedtokens/*)).
+#   265 ids reported -> 163 not in existing tomls -> 153
+#   after junk filter -> 32 kept (scope=cloud: cloud-proxied API models (skainet*/, skainet-external/*, trustedtokens/*)).
 #
 # Benchmarks: agent-bench,aider,llama-benchy,terminal-bench,tool-eval-bench. "smoke" runs first implicitly and gates the rest;
 # on smoke failure that model's remaining benchmarks are skipped for the run.
@@ -24,70 +24,75 @@ output_dir = "./benchmarks"
 name       = "litellm-4000"
 url        = "http://localhost:4000/v1"
 api_key    = "EMPTY"
-benchmarks = ["llama-benchy", "tool-eval-bench"]
+benchmarks = ["agent-bench", "aider", "llama-benchy", "terminal-bench", "tool-eval-bench"]
+# remaining options: "llmprobe"
 
 
-  # --- skainet-external (cloud-proxied API models) ---
+  # --- skainet (cloud-proxied API models) ---
   [[endpoints.models]]
-  name = "skainet-external/moonshotai/Kimi-K3"
-  alias = "Kimi-K3"
-
-  # # --- skainet (cloud-proxied API models) ---
-  # [[endpoints.models]]
-  # name = "skainet//tngtech/tng-codepilot-v2"
-  # [[endpoints.models]]
-  # name = "skainet/Qwen/Qwen3.5-397B-A17B-FP8"
-  # [[endpoints.models]]
-  # name = "skainet/Qwen/Qwen3.6-35B-A3B-FP8"
-  # [[endpoints.models]]
-  # name = "skainet/Qwen/Qwen3.8-27B"
-  # [[endpoints.models]]
-  # name = "skainet/Qwen/Qwen3Guard-Gen-8B"
-  # [[endpoints.models]]
-  # name = "skainet/deepseek-ai/DeepSeek-V4-Flash"
-  # [[endpoints.models]]
-  # name = "skainet/deepseek-ai/DeepSeek-V4-Flash-0731"
-  # [[endpoints.models]]
-  # name = "skainet/deepseek-ai/DeepSeek-V4-Pro-0813"
-  # [[endpoints.models]]
-  # name = "skainet/google/gemma-4-31B-it"
-  # [[endpoints.models]]
-  # name = "skainet/mistralai/Mistral-Small-3.2-24B-Instruct-2506"
-  # [[endpoints.models]]
-  # name = "skainet/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B"
-  # [[endpoints.models]]
-  # name = "skainet/openai/gpt-oss-120b"
-  # [[endpoints.models]]
-  # name = "skainet/tngtech/DeepSeek-TNG-R1T2-Chimera"
-  # [[endpoints.models]]
-  # name = "skainet/tngtech/DeepSeek-TNG-R1T2-Chimera-guarded"
-  # [[endpoints.models]]
-  # name = "skainet/tngtech/olmocr-7B-faithful"
+  name = "skainet/Amazon-FMR/Ergo"
   [[endpoints.models]]
-  name = "skainet/zai-org/GLM-5.2"
-  alias = "GLM-5.2"
-  # [[endpoints.models]]
-  # name = "skainet/zai-org/GLM-5.2-long-context"
-
-  # # --- trustedtokens (cloud-proxied API models) ---
-  # [[endpoints.models]]
-  # name = "trustedtokens/Qwen/Qwen3.5-397B-A17B-FP8"
-  # [[endpoints.models]]
-  # name = "trustedtokens/Qwen/Qwen3.6-35B-A3B-FP8"
-  # [[endpoints.models]]
-  # name = "trustedtokens/Qwen/Qwen3.8-27B"
-  # [[endpoints.models]]
-  # name = "trustedtokens/deepseek-ai/DeepSeek-V4-Flash"
+  name = "skainet/auto"
   [[endpoints.models]]
-  name = "trustedtokens/deepseek-ai/DeepSeek-V4-Flash-0731"
-  # [[endpoints.models]]
-  # name = "trustedtokens/deepseek-ai/DeepSeek-V4-Pro-0813"
-  # [[endpoints.models]]
-  # name = "trustedtokens/google/gemma-4-31B-it"
-  # [[endpoints.models]]
-  # name = "trustedtokens/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B"
-  # [[endpoints.models]]
-  # name = "trustedtokens/openai/gpt-oss-120b"
-  # [[endpoints.models]]
-  # name = "trustedtokens/tngtech/DeepSeek-TNG-R1T2-Chimera"
+  name = "skainet/deepseek-ai/DeepSeek-V4.1-Flash"
+  [[endpoints.models]]
+  name = "skainet/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+  [[endpoints.models]]
+  name = "skainet/google/gemma-4-26B-A4B-it"
+  [[endpoints.models]]
+  name = "skainet/mistralai/Mistral-Small-3.2-24B-Instruct-2506"
+  [[endpoints.models]]
+  name = "skainet/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B"
+  [[endpoints.models]]
+  name = "skainet/openai/gpt-oss-120b"
+  [[endpoints.models]]
+  name = "skainet/perplexity-ai/pplx-decider-flash-v1.2"
+  [[endpoints.models]]
+  name = "skainet/Qwen/Qwen3.6-35B-A3B-FP8"
+  [[endpoints.models]]
+  name = "skainet/Qwen/Qwen3.8-27B"
+  [[endpoints.models]]
+  name = "skainet/Qwen/Qwen3Guard-Gen-8B"
+  [[endpoints.models]]
+  name = "skainet/Qwen/Qwen4-35B-A3B-FP8"
+  [[endpoints.models]]
+  name = "skainet/tencent/Hy4-flash-FP8"
+  [[endpoints.models]]
+  name = "skainet/thinkingmachines/Inkling-2-Mini"
+  [[endpoints.models]]
+  name = "skainet/tngtech/DeepSeek-TNG-R1T2-Chimera"
+  [[endpoints.models]]
+  name = "skainet/tngtech/olmocr-7B-faithful"
+  [[endpoints.models]]
+  name = "skainet//tngtech/tng-codepilot-v2"
+  [[endpoints.models]]
+  name = "skainet/zai-org/GLM-5.3"
+  [[endpoints.models]]
+  name = "skainet/zai-org/GLM-5.3-Flash"
+  [[endpoints.models]]
+  name = "skainet/zai-org/GLM-5.3-long-context"
+
+  # --- trustedtokens (cloud-proxied API models) ---
+  [[endpoints.models]]
+  name = "trustedtokens/google/diffusiongemma-26B-A4B-it"
+  [[endpoints.models]]
+  name = "trustedtokens/tng-internal/Alibaba-NLP/gte-Qwen2-7B-instruct"
+  [[endpoints.models]]
+  name = "trustedtokens/tng-internal/auto"
+  [[endpoints.models]]
+  name = "trustedtokens/tng-internal/BAAI/bge-large-en-v1.5"
+  [[endpoints.models]]
+  name = "trustedtokens/tng-internal/intfloat/e5-large-v2"
+  [[endpoints.models]]
+  name = "trustedtokens/tng-internal/intfloat/multilingual-e5-large"
+  [[endpoints.models]]
+  name = "trustedtokens/tng-internal/llmrails/ember-v1"
+  [[endpoints.models]]
+  name = "trustedtokens/tng-internal/Qwen/Qwen3-Embedding-8B"
+  [[endpoints.models]]
+  name = "trustedtokens/tng-internal/thenlper/gte-large"
+  [[endpoints.models]]
+  name = "trustedtokens/tng-internal/zai-org/GLM-5.2-long-context"
+  [[endpoints.models]]
+  name = "trustedtokens/zai-org/GLM-5.2"
 

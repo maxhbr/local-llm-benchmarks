@@ -10,9 +10,14 @@ output_dir = "./benchmarks"
 name       = "litellm.thing.wg0"
 url        = "http://litellm.thing.wg0.maxhbr.local/v1"
 api_key    = "EMPTY"
-benchmarks = ["llama-benchy"]
-# remaining options: "agent-bench", "aider", "terminal-bench", "tool-eval-bench"
+benchmarks = ["llama-benchy", "tool-eval-bench", "llmprobe", "aider"]
+# remaining options: "agent-bench", "terminal-bench"
 
+  [[endpoints.models]]
+  name = "gfx1151:Kolibri-1.1-Q8_0"
+  # name = "gfx1151:Kolibri-1.1-Q8_0-nothink"
+  [[endpoints.models]]
+  name = "gfx1151:Qwen3.8-27B-MTP-ngram-Q4_K_XL"
   [[endpoints.models]]
   name = "gfx1151:ROCm0:gemma-4-26B-A4B-it-qat-q4_0"
   [[endpoints.models]]
@@ -28,27 +33,23 @@ benchmarks = ["llama-benchy"]
   [[endpoints.models]]
   name = "gfx1151:ROCm0:gemma-4-31B-it-UD-Q5_K_XL"
   [[endpoints.models]]
-  name = "gfx1151:ROCm0:Hy3-Q2_K_L"
+  name = "gfx1151:ROCm0:Inkling-2-Mini-Q8_0"
+  # reasoning efforts: low, medium, high, max (default: high) (reasoning always on)
+  # reasoning_effort = ["low", "medium", "high", "max"]
   [[endpoints.models]]
   name = "gfx1151:ROCm0:InternScience-Agents-A1-Q4_K_M"
   [[endpoints.models]]
   name = "gfx1151:ROCm0:InternScience-Agents-A1-Q8_0"
   [[endpoints.models]]
-  name = "gfx1151:ROCm0:MiniMax-M2.7-UD-IQ4_NL"
+  name = "gfx1151:ROCm0:Nex-N2.5-mini-Q4_K_L"
+  # reasoning efforts: none, high (default: high)
+  # reasoning_effort = ["none", "high"]
   [[endpoints.models]]
-  name = "gfx1151:ROCm0:MiniMax-M2.7-UD-IQ4_XS"
-  [[endpoints.models]]
-  name = "gfx1151:ROCm0:MiniMax-M2.7-UD-Q3_K_S"
-  [[endpoints.models]]
-  name = "gfx1151:ROCm0:NVIDIA-Nemotron-3-Nano-Omni-Q8_0"
-  [[endpoints.models]]
-  name = "gfx1151:ROCm0:NVIDIA-Nemotron-3-Super-120B-A12B-Q5_K_M"
-  [[endpoints.models]]
-  name = "gfx1151:ROCm0:Ornith-1.0-35B-Q8_0"
+  name = "gfx1151:ROCm0:Nex-N2.5-mini-Q6_K_L"
+  # reasoning efforts: none, high (default: high)
+  # reasoning_effort = ["none", "high"]
   [[endpoints.models]]
   name = "gfx1151:ROCm0:Qwen3-235B-A22B-Instruct-Q2_K_L"
-  [[endpoints.models]]
-  name = "gfx1151:ROCm0:qwen3.5-122B-A10B-Q5_K_M"
   [[endpoints.models]]
   name = "gfx1151:ROCm0:Qwen3.5-9B-Q5_K_M"
   [[endpoints.models]]
@@ -64,22 +65,42 @@ benchmarks = ["llama-benchy"]
   [[endpoints.models]]
   name = "gfx1151:ROCm0:Qwen3.6-35B-A3B-UD-Q8_K_XL-MTP"
   [[endpoints.models]]
-  name = "gfx1151:ROCm0:Qwen3.8-27B-ABL-Q5_K_M"
-  [[endpoints.models]]
-  name = "gfx1151:ROCm0:Qwen3.8-27B-MTP-Q4_0"
-  [[endpoints.models]]
   name = "gfx1151:ROCm0:Qwen3.8-27B-MTP-Q8_0"
-  [[endpoints.models]]
-  name = "gfx1151:ROCm0:Qwen3.8-27B-Q6_K-MTP"
+  # reasoning efforts: none, low, medium, xhigh (default: xhigh)
+  # reasoning_effort = ["none", "low", "medium", "xhigh"]
   [[endpoints.models]]
   name = "gfx1151:ROCm0:Qwen3.8-27B-Q8_0"
-  [[endpoints.models]]
-  name = "gfx1151:ROCm0:Qwen3.8-27B-UD-Q4_K_XL"
-  [[endpoints.models]]
-  name = "gfx1151:ROCm0:Qwen3.8-27B-UD-Q5_K_XL"
-  [[endpoints.models]]
-  name = "gfx1151:ROCm0:Qwen3.8-27B-UD-Q6_K_XL"
+  # reasoning efforts: none, low, medium, xhigh (default: xhigh)
+  # reasoning_effort = ["none", "low", "medium", "xhigh"]
   [[endpoints.models]]
   name = "gfx1151:ROCm0:Qwen3.8-27B-UD-Q8_K_XL"
+  # reasoning efforts: none, low, medium, xhigh (default: xhigh)
+  # reasoning_effort = ["none", "low", "medium", "xhigh"]
   [[endpoints.models]]
-  name = "gfx1151:ROCm0:TheDrummer_Skyfall-31B-v4.2-Q6_K"
+  name = "gfx1151:ROCm0:Qwen4-35B-A3B-ggml-Q8_0"
+  # reasoning efforts: none, low, high, xhigh (default: high)
+  # reasoning_effort = ["none", "low", "high", "xhigh"]
+  [[endpoints.models]]
+  name = "gfx1151:ROCm0:Qwen4-35B-A3B-Q8_0"
+  # reasoning efforts: none, low, high, xhigh (default: high)
+  # reasoning_effort = ["none", "low", "high", "xhigh"]
+  [[endpoints.models]]
+  name = "gfx1151:ROCm0:Qwen4-35B-A3B-Q8_0-MTP"
+  # reasoning efforts: none, low, high, xhigh (default: high)
+  # reasoning_effort = ["none", "low", "high", "xhigh"]
+  [[endpoints.models]]
+  name = "gfx1151:ROCm0:Qwen4-35B-A3B-UD-IQ4_XS"
+  # reasoning efforts: none, low, high, xhigh (default: high)
+  # reasoning_effort = ["none", "low", "high", "xhigh"]
+  [[endpoints.models]]
+  name = "gfx1151:ROCm0:Qwen4-35B-A3B-UD-IQ4_XS-MTP"
+  # reasoning efforts: none, low, high, xhigh (default: high)
+  # reasoning_effort = ["none", "low", "high", "xhigh"]
+  [[endpoints.models]]
+  name = "gfx1151:ROCm0:Qwen4-35B-A3B-UD-Q5_K_XL"
+  # reasoning efforts: none, low, high, xhigh (default: high)
+  # reasoning_effort = ["none", "low", "high", "xhigh"]
+  [[endpoints.models]]
+  name = "gfx1151:ROCm0:Qwen4-35B-A3B-UD-Q5_K_XL-MTP"
+  # reasoning efforts: none, low, high, xhigh (default: high)
+  # reasoning_effort = ["none", "low", "high", "xhigh"]
