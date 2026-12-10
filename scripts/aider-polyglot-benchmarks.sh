@@ -43,6 +43,17 @@ aider options:
                             when you see 'litellm.Timeout' errors (e.g. 1200).
   --reasoning-effort <lvl>  Send this OpenAI reasoning_effort (e.g. low, high, max)
                             with every request (aider --reasoning-effort).
+  --skip-preflight          Skip the container toolchain preflight (jest/cargo/go/...)
+  --no-watchdog             Disable the mid-run harness-failure watchdog
+
+Harness sanity:
+  Before the benchmark starts, a preflight canary runs inside the container
+  (an end-to-end jest test and an end-to-end cargo test, plus toolchain
+  presence checks). A broken container image would otherwise silently fail
+  every javascript/rust exercise — see benchmarks/*/aider/*/run.log of the
+  2026-12-09 effort runs ('jest: not found', 'failed to join paths from
+  $LD_LIBRARY_PATH'), which poisoned those results. During the run, a
+  watchdog scans the log for those signatures every 60s and aborts early.
 
 Examples:
   $(basename "$0") --endpoint http://localhost:8080/v1 --model my-qwen-model
@@ -67,6 +78,8 @@ REBUILD=false
 SHELL_ONLY=false
 NEW=false
 VERBOSE=false
+SKIP_PREFLIGHT=false
+NO_WATCHDOG=false
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
@@ -82,6 +95,8 @@ while [[ $# -gt 0 ]]; do
         --threads)            THREADS="$2"; shift 2 ;;
         --request-timeout)    REQUEST_TIMEOUT="$2"; shift 2 ;;
         --reasoning-effort)   REASONING_EFFORT="$2"; shift 2 ;;
+        --skip-preflight)     SKIP_PREFLIGHT=true; shift ;;
+        --no-watchdog)        NO_WATCHDOG=true; shift ;;
         --rebuild)            REBUILD=true; shift ;;
         --shell-only)         SHELL_ONLY=true; shift ;;
         --new)                NEW=true; shift ;;
@@ -202,6 +217,120 @@ fi
 NUM_TESTS_FLAG=""
 if [[ -n "$NUM_TESTS" ]]; then
     NUM_TESTS_FLAG="--num-tests $NUM_TESTS"
+fi
+
+# --- Harness sanity: container toolchain preflight -------------------------
+#
+# A broken container image fails silently at the MODEL'S expense: every
+# javascript exercise dies with `sh: 1: jest: not found` (250+ times in the
+# 2026-12-09 effort runs), every rust exercise with
+#   `error: failed to join paths from \`$LD_LIBRARY_PATH\` together`.
+# The model burns both attempts "fixing" an unfixable environment and the
+# run reports 0% for those languages — poisoning multi-hour benchmarks.
+# This canary exercises the real test paths end-to-end BEFORE the benchmark
+# starts, so a broken image aborts in ~1 minute instead of after 6 hours.
+# It uses the same mounts as the real run so it tests what will actually run.
+preflight_check() {
+    echo ">>> Running container toolchain preflight (canary) ..."
+    echo "    (skip with --skip-preflight)"
+
+    local preflight_rc=0
+    local PREFLIGHT_TMP
+    PREFLIGHT_TMP="$(mktemp -d)"
+
+    # Same shape as the real RUN_ARGS below, so the canary exercises the
+    # actual mount situation (e.g. an $AIDER_DIR overlay shadowing tools).
+    $CONTAINER_RUNTIME run --rm \
+        --memory=12g --memory-swap=12g \
+        $HOST_GATEWAY_FLAG \
+        -v "$AIDER_DIR":/aider \
+        -v "$AIDER_DIR/tmp.benchmarks":/benchmarks \
+        -v "$PREFLIGHT_TMP":/run \
+        -w /tmp \
+        aider-benchmark \
+        bash -c '
+            rc=0
+
+            canary_js() {
+                local d; d="$(mktemp -d)"; cd "$d"
+                # Mirror npm-test.sh: symlink the image-global node_modules
+                ln -s /npm-install/node_modules . 2>/dev/null
+                ln -s /npm-install/package-lock.json . 2>/dev/null
+                cat > package.json <<"PKG"
+{"name":"canary","scripts":{"test":"jest"},"devDependencies":{"jest":"^29"}}
+PKG
+                cat > canary.spec.js <<"JS"
+test("canary", () => { expect(1 + 1).toBe(2); });
+JS
+                npm test --silent >/dev/null 2>&1
+            }
+
+            canary_rust() {
+                local d; d="$(mktemp -d)"; cd "$d"
+                cat > Cargo.toml <<"CARGO"
+[package]
+name = "canary"
+version = "0.1.0"
+edition = "2021"
+CARGO
+                mkdir -p src tests
+                echo "pub fn add(a: u32, b: u32) -> u32 { a + b }" > src/lib.rs
+                cat > tests/canary.rs <<"RS"
+#[test]
+fn canary() { assert_eq!(canary::add(1, 1), 2); }
+RS
+                cargo test --quiet >/dev/null 2>&1
+            }
+
+            # 1. toolchain presence (fast, precise error messages)
+            for tool in node npm cargo go python3 cmake; do
+                if ! command -v "$tool" >/dev/null 2>&1; then
+                    echo "PREFLIGHT-FAIL: $tool not found in PATH"
+                    rc=1
+                fi
+            done
+            if [[ ! -d /npm-install/node_modules ]]; then
+                echo "PREFLIGHT-FAIL: /npm-install/node_modules missing — the image lost its jest install (Dockerfile npm install step)"
+                rc=1
+            fi
+
+            # 2. end-to-end canaries (the exact failure modes seen in the wild)
+            if ! canary_js; then
+                echo "PREFLIGHT-FAIL: jest canary failed — every javascript exercise would die with: jest: not found"
+                rc=1
+            else
+                echo "PREFLIGHT-OK:   jest canary passed"
+            fi
+            if ! canary_rust; then
+                echo "PREFLIGHT-FAIL: cargo canary failed — every rust exercise would die with: failed to join paths from LD_LIBRARY_PATH"
+                rc=1
+            else
+                echo "PREFLIGHT-OK:   cargo canary passed"
+            fi
+            exit $rc
+        ' || preflight_rc=$?
+
+    rm -rf "$PREFLIGHT_TMP"
+
+    if [[ "$preflight_rc" != 0 ]]; then
+        echo "" >&2
+        echo "=======================================================================" >&2
+        echo "PREFLIGHT FAILED — the benchmark container's test toolchain is broken." >&2
+        echo "Running now would silently fail every affected exercise and" >&2
+        echo "poison the results (this exact failure corrupted the 2026-12-09" >&2
+        echo "reasoning-effort aider runs: javascript 0%, rust 0% vs ~60% for" >&2
+        echo "the healthy 2026-12-08 baseline)." >&2
+        echo "" >&2
+        echo "Fix: rebuild the image with --rebuild (or 'podman build -t aider-benchmark $AIDER_DIR')," >&2
+        echo "then re-run. Use --skip-preflight to ignore this check." >&2
+        echo "=======================================================================" >&2
+        return 1
+    fi
+    echo ">>> Preflight OK."
+}
+
+if [[ "$SKIP_PREFLIGHT" == false && "$SHELL_ONLY" == false ]]; then
+    preflight_check
 fi
 
 # For --request-timeout, use aider's official config mechanism instead of
@@ -332,13 +461,88 @@ summary_filter() {
     '
 }
 
+# --- Harness sanity: mid-run watchdog --------------------------------------
+#
+# The preflight catches a broken image up front, but a toolchain can also
+# break mid-run (OOM eviction, pruned layers between runs, a volume mount
+# shadowing /npm-install). The watchdog greps the log for the two observed
+# failure signatures every 60s; on the first hit it kills the container so
+# a poisoned run stops burning GPU-hours. The model CANNOT fix these errors
+# (they are environmental), so every further exercise would fail too.
+watchdog_signatures=(
+    'jest: not found'
+    'failed to join paths from `$LD_LIBRARY_PATH`'
+)
+
+watchdog_scan() {
+    local log="$1"
+    local sig
+    for sig in "${watchdog_signatures[@]}"; do
+        if grep -qF "$sig" "$log" 2>/dev/null; then
+            echo "$sig"
+            return 0
+        fi
+    done
+    return 1
+}
+
+start_watchdog() {
+    # $1: log file, $2: container name
+    _WD_LOG="$1" _WD_CONTAINER="$2"
+    (
+        while sleep 60; do
+            hit="$(watchdog_scan "$_WD_LOG")" || continue
+            {
+                echo ""
+                echo "===================================================================" >&2
+                echo "WATCHDOG: harness failure signature detected:" >&2
+                echo "  $hit" >&2
+                echo "The benchmark container is broken; every affected exercise" >&2
+                echo "is failing for ENVIRONMENTAL reasons the model cannot fix." >&2
+                echo "Aborting the run early — rebuild the image (--rebuild) and retry." >&2
+                echo "===================================================================" >&2
+            }
+            # best-effort kill: the attached `podman/docker run` below dies
+            # with the container, the pipeline exits non-zero, and the main
+            # script proceeds to the post-run scan and exits with that code.
+            "$CONTAINER_RUNTIME" rm -f "$_WD_CONTAINER" >/dev/null 2>&1
+            exit 3
+        done
+    ) &
+    WATCHDOG_PID=$!
+}
+
+stop_watchdog() {
+    if [[ -n "${WATCHDOG_PID:-}" ]]; then
+        kill "$WATCHDOG_PID" 2>/dev/null || true
+        wait "$WATCHDOG_PID" 2>/dev/null || true
+        WATCHDOG_PID=""
+    fi
+}
+
+trap stop_watchdog EXIT
+
+# --rm gives no stable name; name the container so the watchdog can kill it.
+_CONTAINER_NAME="aider-benchmark-$(basename "$RUN_DIR")-$$"
+
+RUN_ARGS+=(
+    --name "$_CONTAINER_NAME"
+)
+
+if [[ "$NO_WATCHDOG" == true ]]; then
+    echo ">>> Watchdog disabled (--no-watchdog) — harness failures will only be reported after the run."
+else
+    start_watchdog "$LOG_FILE" "$_CONTAINER_NAME"
+fi
+
+BENCH_RC=0
 if [[ "$VERBOSE" == true ]]; then
     $CONTAINER_RUNTIME run "${RUN_ARGS[@]}" \
         -w /aider \
         -e STATS_FILE=/run/stats.txt \
         aider-benchmark \
         bash -c "$INNER_CMD" \
-        2>&1 | tee "$LOG_FILE"
+        2>&1 | tee "$LOG_FILE" || BENCH_RC=$?
 else
     echo ">>> Showing YAML summaries only (full output: $LOG_FILE, use --verbose to stream it)"
     $CONTAINER_RUNTIME run "${RUN_ARGS[@]}" \
@@ -346,7 +550,35 @@ else
         -e STATS_FILE=/run/stats.txt \
         aider-benchmark \
         bash -c "$INNER_CMD" \
-        2>&1 | tee "$LOG_FILE" | summary_filter
+        2>&1 | tee "$LOG_FILE" | summary_filter || BENCH_RC=$?
+fi
+stop_watchdog
+
+# --- Harness sanity: post-run signature scan -------------------------------
+# Even with the watchdog, a signature can slip in during the last 60s window.
+# Surface it loudly so the results are not trusted blindly (meta.json does
+# NOT record harness health — check this warning before comparing runs).
+post_run_scan() {
+    local hit count
+    for sig in "${watchdog_signatures[@]}"; do
+        count="$(grep -cF "$sig" "$LOG_FILE" 2>/dev/null || true)"
+        if [[ "${count:-0}" != 0 ]]; then
+            echo ""
+            echo "===================================================================" >&2
+            echo "WARNING: harness failure signature in the results:" >&2
+            echo "  '$sig' occurred ${count}x in $LOG_FILE" >&2
+            echo "The affected exercises failed for ENVIRONMENTAL reasons. The" >&2
+            echo "pass rates of those languages are INVALID — do not compare this" >&2
+            echo "run against a healthy run without excluding them." >&2
+            echo "===================================================================" >&2
+        fi
+    done
+}
+post_run_scan
+
+if [[ "$BENCH_RC" != 0 ]]; then
+    echo ">>> Benchmark exited non-zero (rc=$BENCH_RC)." >&2
+    exit "$BENCH_RC"
 fi
 
 # Copy aider's per-run artifact directory into the result dir for archival.
