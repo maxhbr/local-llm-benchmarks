@@ -37,6 +37,13 @@
 #     # reasoning_effort = ["low", "high", "max"]
 # Uncomment the second line to run the model once per effort.  With
 # ENABLE_REASONING_EFFORTS=true it is written active instead.
+#
+# Variants: each base model's variants (models tagged "variant" that also
+# carry a tag naming the base, e.g. tags ["variant", "rtx5090", "cuda",
+# "Qwen4-35B-A3B-UD-IQ4_XS", ...] belong to rtx5090:Qwen4-35B-A3B-UD-IQ4_XS)
+# are written as commented-out "# name = ..." lines directly under the base
+# model, so switching to a variant is a one-line edit.  Skipped in variants
+# mode, where the variants are written as real entries instead.
 # REASONING_INFO_URLS (space-separated LiteLLM /model/info URLs) adds extra
 # sources; they only fill models that the main source has no data for.  An
 # unreachable extra source is skipped with a warning.
@@ -109,6 +116,51 @@ reasoning_tsv() {
     ' "$1"
 }
 
+# ---------------------------------------------------------------------------
+# Variants per base model
+# ---------------------------------------------------------------------------
+# Emits one \x1f-separated line per model: base name, variant name.  A variant
+# is tagged "variant" plus a tag equal to the base model's id without its
+# "<producer>:" prefix (and shares the producer tag with the base).
+declare -A VARIANTS_OF=()
+load_variants() {
+    local base variant sep=$'\x1f'
+    while IFS=$'\t' read -r base variant; do
+        [[ -z "$base" ]] && continue
+        VARIANTS_OF["$base"]+="${VARIANTS_OF["$base"]:+$sep}${variant}"
+    done < <(
+        jq -r '
+            def tags: (.litellm_params.tags // .tags // []);
+            def name: (.model_name // .id);
+            .data as $d
+            | [ $d[] | select((tags | index("base")) != null) | {name: name, tags: tags} ] as $bases
+            | $d[]
+            | select((tags | index("variant")) != null)
+            | . as $v
+            | ($v | tags) as $vt
+            | [ $bases[]
+                | . as $b
+                | select(($vt | index($b.name | sub("^[^:]*:"; ""))) != null)
+                | select(any(["rtx5090", "gfx1151"][];
+                      . as $p
+                      | (($b.tags | index($p)) != null) and (($vt | index($p)) != null)))
+              ] | .[0] as $base
+            | select($base != null)
+            | "\($base.name)\t\($v | name)"
+        ' "$1" | sort -u
+    )
+}
+
+# Print the commented-out "# name = ..." variant lines for $1.
+variant_lines() {
+    local m="$1" v IFS=$'\x1f'
+    [[ -z "${VARIANTS_OF[$m]:-}" ]] && return 0
+    read -r -a v_arr <<<"${VARIANTS_OF[$m]}"
+    for v in "${v_arr[@]}"; do
+        printf '  # name = "%s"\n' "$v"
+    done
+}
+
 declare -A REASONING_EFFORTS=() REASONING_DEFAULT=() REASONING_MANDATORY=()
 load_reasoning() {
     local name efforts default mandatory
@@ -120,6 +172,8 @@ load_reasoning() {
         REASONING_MANDATORY[$name]="$mandatory"
     done < <(reasoning_tsv "$1")
 }
+
+load_variants "$tmpjson"
 
 if [[ "$ENDPOINT_BACKEND" == "litellm" ]]; then
     load_reasoning "$tmpjson"
@@ -276,6 +330,9 @@ write_toml() {
             # litellm/vllm routes, which name models "<producer>:<id>".
             if [[ "$ENDPOINT_BACKEND" == "direct" ]]; then
                 printf '  alias = "%s:%s"\n' "$producer" "$m"
+            fi
+            if ! $ENABLE_VARIANTS; then
+                variant_lines "$m"
             fi
             reasoning_lines "$m"
         done
