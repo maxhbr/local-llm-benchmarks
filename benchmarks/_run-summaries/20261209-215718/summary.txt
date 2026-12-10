@@ -1,0 +1,27 @@
+==========================================================================================
+RUN SUMMARY  (20261209-215718)
+==========================================================================================
+Endpoint             | Model                               | Benchmark      | rc  | dur(s)   | status
+------------------------------------------------------------------------------------------
+litellm-4000         | trustedtokens/Qwen/Qwen4-35B-A3B-FP | smoke          | 0   | 1.3      | OK
+litellm-4000         | trustedtokens/Qwen/Qwen4-35B-A3B-FP | llama-benchy   | 0   | 52.1     | OK
+litellm-4000         | trustedtokens/Qwen/Qwen4-35B-A3B-FP | tool-eval-bench | 0   | 105.4    | OK
+litellm-4000         | trustedtokens/Qwen/Qwen4-35B-A3B-FP | llmprobe       | 2   | 0.3      | FAIL (rc!=0)
+litellm-4000         | trustedtokens/Qwen/Qwen4-35B-A3B-FP | aider          | 125 | 0.1      | FAIL (rc!=0)
+litellm-4000         | trustedtokens/Qwen/Qwen4-35B-A3B-FP | smoke          | 0   | 0.2      | OK
+litellm-4000         | trustedtokens/Qwen/Qwen4-35B-A3B-FP | llama-benchy   | 0   | 59.4     | OK
+litellm-4000         | trustedtokens/Qwen/Qwen4-35B-A3B-FP | tool-eval-bench | 0   | 132.8    | OK
+litellm-4000         | trustedtokens/Qwen/Qwen4-35B-A3B-FP | llmprobe       | 0   | 85.2     | OK
+litellm-4000         | trustedtokens/Qwen/Qwen4-35B-A3B-FP | aider          | 125 | 0.1      | FAIL (rc!=0)
+litellm-4000         | trustedtokens/Qwen/Qwen4-35B-A3B-FP | smoke          | 1   | 0.0      | FAIL (HTTP 429: Too Many Requests — {"error":{"message":"No deployments available for selected model, Try again in 5 seconds. All deployments for selected model are in cooldown. Passed model=trustedtokens/Qwen/Qwen4-35B-A3B-FP8. pre-call-checks=False, cooldown_list=['601202b033469b383026b7e43024341cfa758995440d2629443c6097b776ed67']",)
+litellm-4000         | trustedtokens/Qwen/Qwen4-35B-A3B-FP | llama-benchy   | -   | -        | SKIP (skipped: smoke failed)
+litellm-4000         | trustedtokens/Qwen/Qwen4-35B-A3B-FP | tool-eval-bench | -   | -        | SKIP (skipped: smoke failed)
+litellm-4000         | trustedtokens/Qwen/Qwen4-35B-A3B-FP | llmprobe       | -   | -        | SKIP (skipped: smoke failed)
+litellm-4000         | trustedtokens/Qwen/Qwen4-35B-A3B-FP | aider          | -   | -        | SKIP (skipped: smoke failed)
+litellm-4000         | trustedtokens/Qwen/Qwen4-35B-A3B-FP | smoke          | 1   | 0.0      | FAIL (HTTP 429: Too Many Requests — {"error":{"message":"No deployments available for selected model, Try again in 5 seconds. All deployments for selected model are in cooldown. Passed model=trustedtokens/Qwen/Qwen4-35B-A3B-FP8. pre-call-checks=False, cooldown_list=['601202b033469b383026b7e43024341cfa758995440d2629443c6097b776ed67']",)
+litellm-4000         | trustedtokens/Qwen/Qwen4-35B-A3B-FP | llama-benchy   | -   | -        | SKIP (skipped: smoke failed)
+litellm-4000         | trustedtokens/Qwen/Qwen4-35B-A3B-FP | tool-eval-bench | -   | -        | SKIP (skipped: smoke failed)
+litellm-4000         | trustedtokens/Qwen/Qwen4-35B-A3B-FP | llmprobe       | -   | -        | SKIP (skipped: smoke failed)
+litellm-4000         | trustedtokens/Qwen/Qwen4-35B-A3B-FP | aider          | -   | -        | SKIP (skipped: smoke failed)
+------------------------------------------------------------------------------------------
+Total: 20   OK: 7   FAIL: 5   SKIP: 8

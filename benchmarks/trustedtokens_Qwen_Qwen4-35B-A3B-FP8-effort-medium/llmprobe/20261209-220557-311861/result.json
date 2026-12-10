@@ -1,0 +1,2420 @@
+{
+  "version": 2,
+  "run": {
+    "depth": "default",
+    "mode": "probe",
+    "startedAt": "2026-12-09T22:05:57.419Z",
+    "phases": {
+      "coverage": {
+        "status": "partial",
+        "reason": "1 items were not probed"
+      },
+      "conformance": {
+        "status": "measured"
+      },
+      "capability": {
+        "status": "measured"
+      },
+      "agentic": {
+        "status": "measured"
+      },
+      "fidelity": {
+        "status": "measured"
+      },
+      "performance": {
+        "status": "not-run",
+        "reason": "benchmark not requested"
+      },
+      "reasoning": {
+        "status": "not-run",
+        "reason": "eval not requested"
+      }
+    },
+    "budget": {
+      "exhausted": false
+    }
+  },
+  "target": {
+    "baseUrl": "http://localhost:4000/v1",
+    "model": "trustedtokens/Qwen/Qwen4-35B-A3B-FP8"
+  },
+  "machine": {
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+    "memGB": 43
+  },
+  "coverage": {
+    "byTier": [
+      {
+        "tier": "core",
+        "supported": 9,
+        "total": 9,
+        "pct": 100,
+        "missing": [],
+        "unprobed": []
+      },
+      {
+        "tier": "extended",
+        "supported": 14,
+        "total": 15,
+        "pct": 93.3,
+        "missing": [
+          "top_p sampling"
+        ],
+        "unprobed": []
+      },
+      {
+        "tier": "frontier",
+        "supported": 7,
+        "total": 9,
+        "pct": 77.8,
+        "missing": [
+          "MCP tools",
+          "rate limiting"
+        ],
+        "unprobed": [
+          "prompt caching"
+        ]
+      }
+    ],
+    "credits": [
+      {
+        "id": "chat-assistant-prefill",
+        "label": "chat prefill: none — a trailing assistant message starts a new turn"
+      },
+      {
+        "id": "chat-template-kwargs",
+        "label": "chat_template_kwargs: accepted and ignored — thinking still ran under the flag"
+      },
+      {
+        "id": "chat-sampling-extensions",
+        "label": "sampling extensions: accepted and ignored — top_k: 1 did not force greedy decoding"
+      }
+    ],
+    "entries": [
+      {
+        "id": "models",
+        "label": "/v1/models",
+        "kind": "surface",
+        "tier": "core",
+        "supported": true
+      },
+      {
+        "id": "chat",
+        "label": "chat/completions",
+        "kind": "surface",
+        "tier": "core",
+        "supported": true
+      },
+      {
+        "id": "responses",
+        "label": "responses",
+        "kind": "surface",
+        "tier": "extended",
+        "supported": true
+      },
+      {
+        "id": "messages",
+        "label": "messages",
+        "kind": "surface",
+        "tier": "extended",
+        "supported": true
+      },
+      {
+        "id": "count-tokens",
+        "label": "messages/count_tokens",
+        "kind": "surface",
+        "tier": "extended",
+        "supported": true
+      },
+      {
+        "id": "embeddings",
+        "label": "embeddings",
+        "kind": "surface",
+        "tier": "extended",
+        "supported": true
+      },
+      {
+        "id": "completions",
+        "label": "completions (legacy)",
+        "kind": "surface",
+        "tier": "extended",
+        "supported": true
+      },
+      {
+        "id": "images",
+        "label": "images/generations",
+        "kind": "surface",
+        "tier": "frontier",
+        "supported": true
+      },
+      {
+        "id": "images-edit",
+        "label": "images/edits",
+        "kind": "surface",
+        "tier": "frontier",
+        "supported": true
+      },
+      {
+        "id": "audio-speech",
+        "label": "audio/speech",
+        "kind": "surface",
+        "tier": "frontier",
+        "supported": true
+      },
+      {
+        "id": "audio-transcriptions",
+        "label": "audio/transcriptions",
+        "kind": "surface",
+        "tier": "frontier",
+        "supported": true
+      },
+      {
+        "id": "streaming",
+        "label": "streaming + SSE framing",
+        "kind": "feature",
+        "tier": "core",
+        "supported": true,
+        "probed": true
+      },
+      {
+        "id": "tools",
+        "label": "tool calling",
+        "kind": "feature",
+        "tier": "core",
+        "supported": true,
+        "probed": true
+      },
+      {
+        "id": "json-mode",
+        "label": "JSON mode",
+        "kind": "feature",
+        "tier": "core",
+        "supported": true,
+        "probed": true
+      },
+      {
+        "id": "usage",
+        "label": "usage tokens",
+        "kind": "feature",
+        "tier": "core",
+        "supported": true,
+        "probed": true
+      },
+      {
+        "id": "finish-reasons",
+        "label": "finish reasons",
+        "kind": "feature",
+        "tier": "core",
+        "supported": true,
+        "probed": true
+      },
+      {
+        "id": "errors",
+        "label": "error codes",
+        "kind": "feature",
+        "tier": "core",
+        "supported": true,
+        "probed": true
+      },
+      {
+        "id": "limits",
+        "label": "stop + max_tokens",
+        "kind": "feature",
+        "tier": "core",
+        "supported": true,
+        "probed": true
+      },
+      {
+        "id": "structured-outputs",
+        "label": "structured outputs",
+        "kind": "feature",
+        "tier": "extended",
+        "supported": true,
+        "probed": true
+      },
+      {
+        "id": "parallel-tools",
+        "label": "parallel tool calls",
+        "kind": "feature",
+        "tier": "extended",
+        "supported": true,
+        "probed": true
+      },
+      {
+        "id": "vision",
+        "label": "vision",
+        "kind": "feature",
+        "tier": "extended",
+        "supported": true,
+        "probed": true
+      },
+      {
+        "id": "logprobs",
+        "label": "logprobs",
+        "kind": "feature",
+        "tier": "extended",
+        "supported": true,
+        "probed": true
+      },
+      {
+        "id": "reasoning",
+        "label": "reasoning items",
+        "kind": "feature",
+        "tier": "extended",
+        "supported": true,
+        "probed": true
+      },
+      {
+        "id": "reasoning-roundtrip",
+        "label": "reasoning history round-trip",
+        "kind": "feature",
+        "tier": "extended",
+        "supported": true,
+        "probed": true
+      },
+      {
+        "id": "stream-usage",
+        "label": "streamed usage",
+        "kind": "feature",
+        "tier": "extended",
+        "supported": true,
+        "probed": true
+      },
+      {
+        "id": "seed",
+        "label": "seed determinism",
+        "kind": "feature",
+        "tier": "extended",
+        "supported": true,
+        "probed": true
+      },
+      {
+        "id": "sampling",
+        "label": "top_p sampling",
+        "kind": "feature",
+        "tier": "extended",
+        "supported": false,
+        "probed": true,
+        "detail": "accepted `top_p` but sampling stayed random"
+      },
+      {
+        "id": "max-tokens-alias",
+        "label": "max_tokens legacy alias",
+        "kind": "feature",
+        "tier": "extended",
+        "supported": true,
+        "probed": true
+      },
+      {
+        "id": "mcp-tools",
+        "label": "MCP tools",
+        "kind": "feature",
+        "tier": "frontier",
+        "supported": false,
+        "probed": true,
+        "detail": "not probed — llmprobe does not yet host an MCP server to call back into"
+      },
+      {
+        "id": "n-choices",
+        "label": "n>1 choices",
+        "kind": "feature",
+        "tier": "frontier",
+        "supported": true,
+        "probed": true
+      },
+      {
+        "id": "rate-limiting",
+        "label": "rate limiting",
+        "kind": "feature",
+        "tier": "frontier",
+        "supported": false,
+        "probed": true,
+        "detail": "no x-ratelimit-* headers"
+      },
+      {
+        "id": "prompt-caching",
+        "label": "prompt caching",
+        "kind": "feature",
+        "tier": "frontier",
+        "supported": false,
+        "probed": false
+      },
+      {
+        "id": "previous-response-id",
+        "label": "previous_response_id chaining",
+        "kind": "feature",
+        "tier": "frontier",
+        "supported": true,
+        "probed": true
+      },
+      {
+        "id": "background",
+        "label": "background responses",
+        "kind": "feature",
+        "tier": "frontier",
+        "supported": true,
+        "probed": true
+      }
+    ]
+  },
+  "conformance": {
+    "pct": 84.1,
+    "passed": 174,
+    "total": 207,
+    "bySurface": [
+      {
+        "surface": "models",
+        "passed": 4,
+        "total": 4,
+        "pct": 100
+      },
+      {
+        "surface": "chat",
+        "passed": 65,
+        "total": 71,
+        "pct": 91.5
+      },
+      {
+        "surface": "responses",
+        "passed": 48,
+        "total": 66,
+        "pct": 72.7
+      },
+      {
+        "surface": "messages",
+        "passed": 57,
+        "total": 64,
+        "pct": 89.1
+      },
+      {
+        "surface": "count-tokens",
+        "passed": 0,
+        "total": 1,
+        "pct": 0
+      },
+      {
+        "surface": "completions",
+        "passed": 0,
+        "total": 1,
+        "pct": 0
+      }
+    ],
+    "inconclusive": [
+      {
+        "id": "messages-reasoning-cap",
+        "name": "messages: a cap spent on reasoning is reported as a cap",
+        "reason": "the model did not think"
+      },
+      {
+        "id": "messages-stop-sequence-echo",
+        "name": "messages: stop_sequence is reported and echoed",
+        "reason": "the model never emitted the stop sequence (finish_reason \"end_turn\"), so the cut was never reachable"
+      },
+      {
+        "id": "messages-thinking-budget",
+        "name": "messages: thinking blocks and budget",
+        "reason": "thinking was enabled but the model produced no thinking block"
+      },
+      {
+        "id": "embeddings-basic",
+        "name": "embeddings: basic vector",
+        "reason": "HTTP 400 — likely needs a dedicated embedding model (tested with \"trustedtokens/Qwen/Qwen4-35B-A3B-FP8\")"
+      }
+    ],
+    "warnings": [],
+    "nits": [],
+    "results": [
+      {
+        "id": "models-list",
+        "name": "/v1/models: model list",
+        "surface": "models",
+        "outcome": "pass",
+        "durationMs": 72,
+        "failures": []
+      },
+      {
+        "id": "chat-basic",
+        "name": "chat/completions: basic completion",
+        "surface": "chat",
+        "outcome": "pass",
+        "durationMs": 200,
+        "failures": []
+      },
+      {
+        "id": "chat-streaming",
+        "name": "chat/completions: streaming + SSE framing",
+        "surface": "chat",
+        "outcome": "pass",
+        "durationMs": 176,
+        "failures": []
+      },
+      {
+        "id": "chat-parity",
+        "name": "chat/completions: streaming matches non-streaming",
+        "surface": "chat",
+        "outcome": "pass",
+        "durationMs": 279,
+        "failures": []
+      },
+      {
+        "id": "chat-usage",
+        "name": "chat/completions: usage tokens",
+        "surface": "chat",
+        "outcome": "pass",
+        "durationMs": 203,
+        "failures": []
+      },
+      {
+        "id": "chat-stream-usage",
+        "name": "chat/completions: usage reported while streaming",
+        "surface": "chat",
+        "outcome": "pass",
+        "durationMs": 261,
+        "failures": []
+      },
+      {
+        "id": "chat-finish-length",
+        "name": "chat/completions: length finish reason",
+        "surface": "chat",
+        "outcome": "pass",
+        "durationMs": 177,
+        "failures": []
+      },
+      {
+        "id": "chat-limits-max-tokens",
+        "name": "chat/completions: max_tokens is honored",
+        "surface": "chat",
+        "outcome": "fail",
+        "durationMs": 158,
+        "failures": [
+          {
+            "id": "chat-max-tokens-respected",
+            "label": "max_tokens caps the output",
+            "severity": "MUST",
+            "message": "asked for 8 tokens, got 16 — consistent with a speculative draft block overrunning the cap"
+          }
+        ]
+      },
+      {
+        "id": "chat-limits-stop",
+        "name": "chat/completions: stop sequences are honored",
+        "surface": "chat",
+        "outcome": "pass",
+        "durationMs": 128,
+        "failures": []
+      },
+      {
+        "id": "chat-unicode",
+        "name": "chat/completions: unicode round-trips intact",
+        "surface": "chat",
+        "outcome": "pass",
+        "durationMs": 228,
+        "failures": []
+      },
+      {
+        "id": "chat-errors",
+        "name": "chat/completions: error codes and shapes",
+        "surface": "chat",
+        "outcome": "pass",
+        "durationMs": 3996,
+        "failures": []
+      },
+      {
+        "id": "chat-tool-serialization",
+        "name": "chat/completions: tool call serialization",
+        "surface": "chat",
+        "outcome": "pass",
+        "durationMs": 1152,
+        "failures": []
+      },
+      {
+        "id": "chat-tool-stream-reassembly",
+        "name": "chat/completions: streamed tool arguments reassemble",
+        "surface": "chat",
+        "outcome": "pass",
+        "durationMs": 463,
+        "failures": []
+      },
+      {
+        "id": "chat-tool-result-turn",
+        "name": "chat/completions: tool results are accepted back",
+        "surface": "chat",
+        "outcome": "pass",
+        "durationMs": 246,
+        "failures": []
+      },
+      {
+        "id": "chat-parallel-tools",
+        "name": "chat/completions: parallel tool calls",
+        "surface": "chat",
+        "outcome": "pass",
+        "durationMs": 2482,
+        "failures": []
+      },
+      {
+        "id": "chat-tool-choice-none",
+        "name": "chat/completions: tool_choice \"none\" suppresses tools",
+        "surface": "chat",
+        "outcome": "pass",
+        "durationMs": 933,
+        "failures": []
+      },
+      {
+        "id": "chat-parallel-tools-off",
+        "name": "chat/completions: parallel_tool_calls: false is honored",
+        "surface": "chat",
+        "outcome": "pass",
+        "durationMs": 256,
+        "failures": []
+      },
+      {
+        "id": "chat-tool-arg-types",
+        "name": "chat/completions: typed tool arguments survive the wire",
+        "surface": "chat",
+        "outcome": "pass",
+        "durationMs": 286,
+        "failures": []
+      },
+      {
+        "id": "chat-json-mode",
+        "name": "chat/completions: JSON mode",
+        "surface": "chat",
+        "outcome": "pass",
+        "durationMs": 428,
+        "failures": []
+      },
+      {
+        "id": "chat-structured-outputs",
+        "name": "chat/completions: structured outputs (json_schema strict)",
+        "surface": "chat",
+        "outcome": "fail",
+        "durationMs": 4316,
+        "failures": [
+          {
+            "id": "chat-structured-parses",
+            "label": "structured output is valid JSON",
+            "severity": "MUST",
+            "message": "not JSON: "
+          }
+        ]
+      },
+      {
+        "id": "chat-structured-markers",
+        "name": "chat/completions: marker strings inside constrained JSON are data",
+        "surface": "chat",
+        "outcome": "pass",
+        "durationMs": 1319,
+        "failures": []
+      },
+      {
+        "id": "chat-structured-ref-enforced",
+        "name": "chat/completions: constrained output enforces schemas behind $ref",
+        "surface": "chat",
+        "outcome": "pass",
+        "durationMs": 1697,
+        "failures": []
+      },
+      {
+        "id": "chat-structured-terminates",
+        "name": "chat/completions: constrained output terminates, cold and warm",
+        "surface": "chat",
+        "outcome": "skipped",
+        "reason": "not run at depth \"default\"",
+        "durationMs": 0,
+        "failures": []
+      },
+      {
+        "id": "chat-tool-args-union-object",
+        "name": "chat/completions: an object argument declared as a oneOf union arrives as an object",
+        "surface": "chat",
+        "outcome": "pass",
+        "durationMs": 560,
+        "failures": []
+      },
+      {
+        "id": "chat-tool-args-literal-delimiter",
+        "name": "chat/completions: tool arguments may spell the model's own delimiters",
+        "surface": "chat",
+        "outcome": "skipped",
+        "reason": "not run at depth \"default\"",
+        "durationMs": 0,
+        "failures": []
+      },
+      {
+        "id": "chat-vision",
+        "name": "chat/completions: image input",
+        "surface": "chat",
+        "outcome": "pass",
+        "durationMs": 367,
+        "failures": []
+      },
+      {
+        "id": "chat-logprobs",
+        "name": "chat/completions: logprobs",
+        "surface": "chat",
+        "outcome": "fail",
+        "durationMs": 2528,
+        "failures": [
+          {
+            "id": "chat-logprobs-stream-parity",
+            "label": "streamed logprobs match the non-streamed ones",
+            "severity": "MUST",
+            "message": "the same greedy request produced 32 logprob entries without streaming and 38 with it (\"The␟ user␟ just␟ said␟ \\\"␟Say␟ hi␟.\\\"␟ Simple␟ request␟.␟ I␟ should␟ say␟ hi␟ in␟ a␟ friendly␟,␟ natural␟ way␟.␟ Keep␟ it␟\" vs \"The␟ user␟ just␟ said␟ \\\"␟Say␟ hi␟.\\\"␟ Simple␟ request␟.␟ I␟ should␟ say␟ hi␟ in␟ a␟ friendly␟ way␟.␟</think>␟Hi␟ there␟!␟\")"
+          }
+        ]
+      },
+      {
+        "id": "chat-seed",
+        "name": "chat/completions: seed determinism",
+        "surface": "chat",
+        "outcome": "fail",
+        "durationMs": 1605,
+        "failures": [
+          {
+            "id": "chat-seed-deterministic",
+            "label": "the same seed reproduces the same output",
+            "severity": "MUST",
+            "message": "same seed produced different text: \"**Salt Choir**\n\nSounds like something be\" vs \"**Salt Choir**\n\nHas a nice ring to it — \""
+          }
+        ]
+      },
+      {
+        "id": "chat-top-p",
+        "name": "chat/completions: top_p is honored",
+        "surface": "chat",
+        "outcome": "fail",
+        "durationMs": 2532,
+        "failures": [
+          {
+            "id": "chat-top-p-not-ignored",
+            "label": "top_p is honored when requested",
+            "severity": "MUST",
+            "message": "temperature 1 with top_p≈0 should decode greedily, but two runs differ: \"**Velvet Static**\n\nA few alternates if t\" vs \"**Velvet Antler**\n\nSoft and sharp at the\""
+          }
+        ]
+      },
+      {
+        "id": "chat-reasoning",
+        "name": "chat/completions: reasoning is kept out of content",
+        "surface": "chat",
+        "outcome": "pass",
+        "durationMs": 546,
+        "failures": []
+      },
+      {
+        "id": "chat-reasoning-cap",
+        "name": "chat/completions: a cap spent on reasoning is reported as a cap",
+        "surface": "chat",
+        "outcome": "pass",
+        "durationMs": 198,
+        "failures": []
+      },
+      {
+        "id": "chat-reasoning-scratchpad",
+        "name": "chat/completions: the answer is an answer, not a scratchpad",
+        "surface": "chat",
+        "outcome": "pass",
+        "durationMs": 209,
+        "failures": []
+      },
+      {
+        "id": "chat-reasoning-roundtrip",
+        "name": "chat/completions: assistant-history reasoning round-trip",
+        "surface": "chat",
+        "outcome": "pass",
+        "durationMs": 678,
+        "failures": []
+      },
+      {
+        "id": "chat-prompt-caching",
+        "name": "chat/completions: prompt cache reporting",
+        "surface": "chat",
+        "outcome": "skipped",
+        "reason": "not run at depth \"default\"",
+        "durationMs": 0,
+        "failures": []
+      },
+      {
+        "id": "chat-prompt-cache-prefix",
+        "name": "chat/completions: prefix cache reuses a growing conversation",
+        "surface": "chat",
+        "outcome": "skipped",
+        "reason": "not run at depth \"default\"",
+        "durationMs": 0,
+        "failures": []
+      },
+      {
+        "id": "chat-rate-limit-headers",
+        "name": "chat/completions: rate limit headers",
+        "surface": "chat",
+        "outcome": "unsupported",
+        "reason": "no x-ratelimit-* headers",
+        "durationMs": 179,
+        "failures": []
+      },
+      {
+        "id": "chat-concurrency",
+        "name": "chat/completions: concurrent requests stay isolated",
+        "surface": "chat",
+        "outcome": "skipped",
+        "reason": "not run at depth \"default\"",
+        "durationMs": 0,
+        "failures": []
+      },
+      {
+        "id": "chat-concurrency-cache",
+        "name": "chat/completions: concurrent identical requests agree",
+        "surface": "chat",
+        "outcome": "skipped",
+        "reason": "not run at depth \"default\"",
+        "durationMs": 0,
+        "failures": []
+      },
+      {
+        "id": "responses-basic",
+        "name": "responses: basic completion",
+        "surface": "responses",
+        "outcome": "fail",
+        "durationMs": 164,
+        "failures": [
+          {
+            "id": "responses-schema",
+            "label": "response matches the spec schema",
+            "severity": "MUST",
+            "message": "output.0: Invalid input; output.1: Invalid input; tools: Expected array, received null; tool_choice: Invalid input; truncation: Expected 'auto' | 'disabled', received null (+10 more)"
+          }
+        ]
+      },
+      {
+        "id": "responses-streaming",
+        "name": "responses: streaming + SSE framing",
+        "surface": "responses",
+        "outcome": "fail",
+        "durationMs": 180,
+        "failures": [
+          {
+            "id": "responses-stream-chunk-schema",
+            "label": "streamed frames match the spec schema",
+            "severity": "MUST",
+            "message": "<root>: Invalid input"
+          },
+          {
+            "id": "responses-stream-chunk-schema",
+            "label": "streamed frames match the spec schema",
+            "severity": "MUST",
+            "message": "<root>: Invalid input"
+          },
+          {
+            "id": "responses-stream-chunk-schema",
+            "label": "streamed frames match the spec schema",
+            "severity": "MUST",
+            "message": "<root>: Invalid input"
+          },
+          {
+            "id": "responses-stream-chunk-schema",
+            "label": "streamed frames match the spec schema",
+            "severity": "MUST",
+            "message": "<root>: Invalid input"
+          },
+          {
+            "id": "responses-stream-chunk-schema",
+            "label": "streamed frames match the spec schema",
+            "severity": "MUST",
+            "message": "<root>: Invalid input"
+          },
+          {
+            "id": "responses-stream-chunk-schema",
+            "label": "streamed frames match the spec schema",
+            "severity": "MUST",
+            "message": "<root>: Invalid input"
+          },
+          {
+            "id": "responses-stream-chunk-schema",
+            "label": "streamed frames match the spec schema",
+            "severity": "MUST",
+            "message": "<root>: Invalid input"
+          },
+          {
+            "id": "responses-stream-chunk-schema",
+            "label": "streamed frames match the spec schema",
+            "severity": "MUST",
+            "message": "<root>: Invalid input"
+          },
+          {
+            "id": "responses-stream-chunk-schema",
+            "label": "streamed frames match the spec schema",
+            "severity": "MUST",
+            "message": "<root>: Invalid input"
+          },
+          {
+            "id": "responses-stream-chunk-schema",
+            "label": "streamed frames match the spec schema",
+            "severity": "MUST",
+            "message": "<root>: Invalid input"
+          },
+          {
+            "id": "responses-stream-chunk-schema",
+            "label": "streamed frames match the spec schema",
+            "severity": "MUST",
+            "message": "<root>: Invalid input"
+          }
+        ]
+      },
+      {
+        "id": "responses-parity",
+        "name": "responses: streaming matches non-streaming",
+        "surface": "responses",
+        "outcome": "pass",
+        "durationMs": 286,
+        "failures": []
+      },
+      {
+        "id": "responses-usage",
+        "name": "responses: usage tokens",
+        "surface": "responses",
+        "outcome": "pass",
+        "durationMs": 219,
+        "failures": []
+      },
+      {
+        "id": "responses-stream-usage",
+        "name": "responses: usage reported while streaming",
+        "surface": "responses",
+        "outcome": "pass",
+        "durationMs": 183,
+        "failures": []
+      },
+      {
+        "id": "responses-finish-length",
+        "name": "responses: length finish reason",
+        "surface": "responses",
+        "outcome": "pass",
+        "durationMs": 174,
+        "failures": []
+      },
+      {
+        "id": "responses-limits-max-tokens",
+        "name": "responses: max_tokens is honored",
+        "surface": "responses",
+        "outcome": "fail",
+        "durationMs": 150,
+        "failures": [
+          {
+            "id": "responses-max-tokens-respected",
+            "label": "max_tokens caps the output",
+            "severity": "MUST",
+            "message": "asked for 8 tokens, got 16 — consistent with a speculative draft block overrunning the cap"
+          }
+        ]
+      },
+      {
+        "id": "responses-unicode",
+        "name": "responses: unicode round-trips intact",
+        "surface": "responses",
+        "outcome": "pass",
+        "durationMs": 237,
+        "failures": []
+      },
+      {
+        "id": "responses-errors",
+        "name": "responses: error codes and shapes",
+        "surface": "responses",
+        "outcome": "fail",
+        "durationMs": 4448,
+        "failures": [
+          {
+            "id": "responses-error-status",
+            "label": "a malformed request is rejected with 4xx",
+            "severity": "MUST",
+            "message": "got HTTP 500 — a malformed body must not succeed"
+          }
+        ]
+      },
+      {
+        "id": "responses-tool-serialization",
+        "name": "responses: tool call serialization",
+        "surface": "responses",
+        "outcome": "pass",
+        "durationMs": 200,
+        "failures": []
+      },
+      {
+        "id": "responses-tool-stream-reassembly",
+        "name": "responses: streamed tool arguments reassemble",
+        "surface": "responses",
+        "outcome": "pass",
+        "durationMs": 238,
+        "failures": []
+      },
+      {
+        "id": "responses-tool-result-turn",
+        "name": "responses: tool results are accepted back",
+        "surface": "responses",
+        "outcome": "pass",
+        "durationMs": 2279,
+        "failures": []
+      },
+      {
+        "id": "responses-parallel-tools",
+        "name": "responses: parallel tool calls",
+        "surface": "responses",
+        "outcome": "pass",
+        "durationMs": 306,
+        "failures": []
+      },
+      {
+        "id": "responses-tool-choice-none",
+        "name": "responses: tool_choice \"none\" suppresses tools",
+        "surface": "responses",
+        "outcome": "pass",
+        "durationMs": 769,
+        "failures": []
+      },
+      {
+        "id": "responses-parallel-tools-off",
+        "name": "responses: parallel_tool_calls: false is honored",
+        "surface": "responses",
+        "outcome": "pass",
+        "durationMs": 235,
+        "failures": []
+      },
+      {
+        "id": "responses-tool-arg-types",
+        "name": "responses: typed tool arguments survive the wire",
+        "surface": "responses",
+        "outcome": "pass",
+        "durationMs": 269,
+        "failures": []
+      },
+      {
+        "id": "responses-json-mode",
+        "name": "responses: JSON mode",
+        "surface": "responses",
+        "outcome": "pass",
+        "durationMs": 434,
+        "failures": []
+      },
+      {
+        "id": "responses-structured-outputs",
+        "name": "responses: structured outputs (json_schema strict)",
+        "surface": "responses",
+        "outcome": "fail",
+        "durationMs": 4134,
+        "failures": [
+          {
+            "id": "responses-structured-parses",
+            "label": "structured output is valid JSON",
+            "severity": "MUST",
+            "message": "not JSON: "
+          }
+        ]
+      },
+      {
+        "id": "responses-structured-markers",
+        "name": "responses: marker strings inside constrained JSON are data",
+        "surface": "responses",
+        "outcome": "pass",
+        "durationMs": 1192,
+        "failures": []
+      },
+      {
+        "id": "responses-structured-ref-enforced",
+        "name": "responses: constrained output enforces schemas behind $ref",
+        "surface": "responses",
+        "outcome": "pass",
+        "durationMs": 552,
+        "failures": []
+      },
+      {
+        "id": "responses-structured-terminates",
+        "name": "responses: constrained output terminates, cold and warm",
+        "surface": "responses",
+        "outcome": "skipped",
+        "reason": "not run at depth \"default\"",
+        "durationMs": 0,
+        "failures": []
+      },
+      {
+        "id": "responses-tool-args-union-object",
+        "name": "responses: an object argument declared as a oneOf union arrives as an object",
+        "surface": "responses",
+        "outcome": "pass",
+        "durationMs": 228,
+        "failures": []
+      },
+      {
+        "id": "responses-tool-args-literal-delimiter",
+        "name": "responses: tool arguments may spell the model's own delimiters",
+        "surface": "responses",
+        "outcome": "skipped",
+        "reason": "not run at depth \"default\"",
+        "durationMs": 0,
+        "failures": []
+      },
+      {
+        "id": "responses-vision",
+        "name": "responses: image input",
+        "surface": "responses",
+        "outcome": "pass",
+        "durationMs": 456,
+        "failures": []
+      },
+      {
+        "id": "responses-top-p",
+        "name": "responses: top_p is honored",
+        "surface": "responses",
+        "outcome": "fail",
+        "durationMs": 3274,
+        "failures": [
+          {
+            "id": "responses-top-p-not-ignored",
+            "label": "top_p is honored when requested",
+            "severity": "MUST",
+            "message": "temperature 1 with top_p≈0 should decode greedily, but two runs differ: \"**Velvet Static**\n\nSuggests something so\" vs \"**Paper Wolves**\n\nHas a nice indie-rock \""
+          }
+        ]
+      },
+      {
+        "id": "responses-reasoning",
+        "name": "responses: reasoning is kept out of content",
+        "surface": "responses",
+        "outcome": "pass",
+        "durationMs": 615,
+        "failures": []
+      },
+      {
+        "id": "responses-reasoning-cap",
+        "name": "responses: a cap spent on reasoning is reported as a cap",
+        "surface": "responses",
+        "outcome": "pass",
+        "durationMs": 198,
+        "failures": []
+      },
+      {
+        "id": "responses-reasoning-scratchpad",
+        "name": "responses: the answer is an answer, not a scratchpad",
+        "surface": "responses",
+        "outcome": "pass",
+        "durationMs": 2150,
+        "failures": []
+      },
+      {
+        "id": "responses-reasoning-roundtrip",
+        "name": "responses: assistant-history reasoning round-trip",
+        "surface": "responses",
+        "outcome": "unsupported",
+        "reason": "surface has no history-reasoning wire shape",
+        "durationMs": 0,
+        "failures": []
+      },
+      {
+        "id": "responses-prompt-caching",
+        "name": "responses: prompt cache reporting",
+        "surface": "responses",
+        "outcome": "skipped",
+        "reason": "not run at depth \"default\"",
+        "durationMs": 0,
+        "failures": []
+      },
+      {
+        "id": "responses-prompt-cache-prefix",
+        "name": "responses: prefix cache reuses a growing conversation",
+        "surface": "responses",
+        "outcome": "skipped",
+        "reason": "not run at depth \"default\"",
+        "durationMs": 0,
+        "failures": []
+      },
+      {
+        "id": "responses-rate-limit-headers",
+        "name": "responses: rate limit headers",
+        "surface": "responses",
+        "outcome": "unsupported",
+        "reason": "no x-ratelimit-* headers",
+        "durationMs": 224,
+        "failures": []
+      },
+      {
+        "id": "responses-concurrency",
+        "name": "responses: concurrent requests stay isolated",
+        "surface": "responses",
+        "outcome": "skipped",
+        "reason": "not run at depth \"default\"",
+        "durationMs": 0,
+        "failures": []
+      },
+      {
+        "id": "responses-concurrency-cache",
+        "name": "responses: concurrent identical requests agree",
+        "surface": "responses",
+        "outcome": "skipped",
+        "reason": "not run at depth \"default\"",
+        "durationMs": 0,
+        "failures": []
+      },
+      {
+        "id": "messages-basic",
+        "name": "messages: basic completion",
+        "surface": "messages",
+        "outcome": "fail",
+        "durationMs": 169,
+        "failures": [
+          {
+            "id": "messages-schema",
+            "label": "response matches the spec schema",
+            "severity": "MUST",
+            "message": "content.0: Invalid input"
+          }
+        ]
+      },
+      {
+        "id": "messages-streaming",
+        "name": "messages: streaming + SSE framing",
+        "surface": "messages",
+        "outcome": "pass",
+        "durationMs": 215,
+        "failures": []
+      },
+      {
+        "id": "messages-parity",
+        "name": "messages: streaming matches non-streaming",
+        "surface": "messages",
+        "outcome": "pass",
+        "durationMs": 208,
+        "failures": []
+      },
+      {
+        "id": "messages-usage",
+        "name": "messages: usage tokens",
+        "surface": "messages",
+        "outcome": "pass",
+        "durationMs": 182,
+        "failures": []
+      },
+      {
+        "id": "messages-stream-usage",
+        "name": "messages: usage reported while streaming",
+        "surface": "messages",
+        "outcome": "pass",
+        "durationMs": 207,
+        "failures": []
+      },
+      {
+        "id": "messages-finish-length",
+        "name": "messages: length finish reason",
+        "surface": "messages",
+        "outcome": "pass",
+        "durationMs": 155,
+        "failures": []
+      },
+      {
+        "id": "messages-limits-max-tokens",
+        "name": "messages: max_tokens is honored",
+        "surface": "messages",
+        "outcome": "fail",
+        "durationMs": 195,
+        "failures": [
+          {
+            "id": "messages-max-tokens-respected",
+            "label": "max_tokens caps the output",
+            "severity": "MUST",
+            "message": "asked for 8 tokens, got 16 — consistent with a speculative draft block overrunning the cap"
+          }
+        ]
+      },
+      {
+        "id": "messages-limits-stop",
+        "name": "messages: stop sequences are honored",
+        "surface": "messages",
+        "outcome": "pass",
+        "durationMs": 149,
+        "failures": []
+      },
+      {
+        "id": "messages-unicode",
+        "name": "messages: unicode round-trips intact",
+        "surface": "messages",
+        "outcome": "pass",
+        "durationMs": 224,
+        "failures": []
+      },
+      {
+        "id": "messages-errors",
+        "name": "messages: error codes and shapes",
+        "surface": "messages",
+        "outcome": "pass",
+        "durationMs": 9,
+        "failures": []
+      },
+      {
+        "id": "messages-tool-serialization",
+        "name": "messages: tool call serialization",
+        "surface": "messages",
+        "outcome": "pass",
+        "durationMs": 210,
+        "failures": []
+      },
+      {
+        "id": "messages-tool-stream-reassembly",
+        "name": "messages: streamed tool arguments reassemble",
+        "surface": "messages",
+        "outcome": "pass",
+        "durationMs": 239,
+        "failures": []
+      },
+      {
+        "id": "messages-tool-result-turn",
+        "name": "messages: tool results are accepted back",
+        "surface": "messages",
+        "outcome": "pass",
+        "durationMs": 245,
+        "failures": []
+      },
+      {
+        "id": "messages-parallel-tools",
+        "name": "messages: parallel tool calls",
+        "surface": "messages",
+        "outcome": "pass",
+        "durationMs": 321,
+        "failures": []
+      },
+      {
+        "id": "messages-tool-choice-none",
+        "name": "messages: tool_choice \"none\" suppresses tools",
+        "surface": "messages",
+        "outcome": "pass",
+        "durationMs": 817,
+        "failures": []
+      },
+      {
+        "id": "messages-parallel-tools-off",
+        "name": "messages: parallel_tool_calls: false is honored",
+        "surface": "messages",
+        "outcome": "fail",
+        "durationMs": 353,
+        "failures": [
+          {
+            "id": "messages-parallel-off-single",
+            "label": "disabling parallel calls yields at most one call",
+            "severity": "MUST",
+            "message": "got 2 tool calls with parallel_tool_calls: false"
+          }
+        ]
+      },
+      {
+        "id": "messages-tool-arg-types",
+        "name": "messages: typed tool arguments survive the wire",
+        "surface": "messages",
+        "outcome": "pass",
+        "durationMs": 302,
+        "failures": []
+      },
+      {
+        "id": "messages-tool-args-union-object",
+        "name": "messages: an object argument declared as a oneOf union arrives as an object",
+        "surface": "messages",
+        "outcome": "pass",
+        "durationMs": 200,
+        "failures": []
+      },
+      {
+        "id": "messages-tool-args-literal-delimiter",
+        "name": "messages: tool arguments may spell the model's own delimiters",
+        "surface": "messages",
+        "outcome": "skipped",
+        "reason": "not run at depth \"default\"",
+        "durationMs": 0,
+        "failures": []
+      },
+      {
+        "id": "messages-vision",
+        "name": "messages: image input",
+        "surface": "messages",
+        "outcome": "pass",
+        "durationMs": 297,
+        "failures": []
+      },
+      {
+        "id": "messages-top-p",
+        "name": "messages: top_p is honored",
+        "surface": "messages",
+        "outcome": "fail",
+        "durationMs": 2553,
+        "failures": [
+          {
+            "id": "messages-top-p-not-ignored",
+            "label": "top_p is honored when requested",
+            "severity": "MUST",
+            "message": "temperature 1 with top_p≈0 should decode greedily, but two runs differ: \"**Paper Lions**\n\nHas a nice tension to i\" vs \"**Paper Wolves**\n\nHas a nice tension to \""
+          }
+        ]
+      },
+      {
+        "id": "messages-reasoning",
+        "name": "messages: reasoning is kept out of content",
+        "surface": "messages",
+        "outcome": "pass",
+        "durationMs": 557,
+        "failures": []
+      },
+      {
+        "id": "messages-reasoning-cap",
+        "name": "messages: a cap spent on reasoning is reported as a cap",
+        "surface": "messages",
+        "outcome": "inconclusive",
+        "reason": "the model did not think",
+        "durationMs": 180,
+        "failures": []
+      },
+      {
+        "id": "messages-reasoning-scratchpad",
+        "name": "messages: the answer is an answer, not a scratchpad",
+        "surface": "messages",
+        "outcome": "pass",
+        "durationMs": 184,
+        "failures": []
+      },
+      {
+        "id": "messages-reasoning-roundtrip",
+        "name": "messages: assistant-history reasoning round-trip",
+        "surface": "messages",
+        "outcome": "fail",
+        "durationMs": 803,
+        "failures": [
+          {
+            "id": "messages-reasoning-roundtrip-schema",
+            "label": "response matches the spec schema",
+            "severity": "MUST",
+            "message": "content.0: Invalid input"
+          }
+        ]
+      },
+      {
+        "id": "messages-prompt-caching",
+        "name": "messages: prompt cache reporting",
+        "surface": "messages",
+        "outcome": "skipped",
+        "reason": "not run at depth \"default\"",
+        "durationMs": 0,
+        "failures": []
+      },
+      {
+        "id": "messages-prompt-cache-prefix",
+        "name": "messages: prefix cache reuses a growing conversation",
+        "surface": "messages",
+        "outcome": "skipped",
+        "reason": "not run at depth \"default\"",
+        "durationMs": 0,
+        "failures": []
+      },
+      {
+        "id": "messages-rate-limit-headers",
+        "name": "messages: rate limit headers",
+        "surface": "messages",
+        "outcome": "unsupported",
+        "reason": "no x-ratelimit-* headers",
+        "durationMs": 206,
+        "failures": []
+      },
+      {
+        "id": "messages-concurrency",
+        "name": "messages: concurrent requests stay isolated",
+        "surface": "messages",
+        "outcome": "skipped",
+        "reason": "not run at depth \"default\"",
+        "durationMs": 0,
+        "failures": []
+      },
+      {
+        "id": "messages-concurrency-cache",
+        "name": "messages: concurrent identical requests agree",
+        "surface": "messages",
+        "outcome": "skipped",
+        "reason": "not run at depth \"default\"",
+        "durationMs": 0,
+        "failures": []
+      },
+      {
+        "id": "chat-n-choices",
+        "name": "chat/completions: n > 1 choices",
+        "surface": "chat",
+        "outcome": "pass",
+        "durationMs": 2655,
+        "failures": []
+      },
+      {
+        "id": "chat-max-tokens-alias",
+        "name": "chat/completions: legacy max_tokens alias",
+        "surface": "chat",
+        "outcome": "pass",
+        "durationMs": 282,
+        "failures": []
+      },
+      {
+        "id": "chat-assistant-prefill",
+        "name": "chat/completions: trailing assistant message",
+        "surface": "chat",
+        "outcome": "pass",
+        "durationMs": 480,
+        "failures": []
+      },
+      {
+        "id": "chat-stop-string",
+        "name": "chat/completions: stop as a bare string",
+        "surface": "chat",
+        "outcome": "fail",
+        "durationMs": 61,
+        "failures": [
+          {
+            "id": "chat-stop-string-status",
+            "label": "accepts stop as a bare string",
+            "severity": "MUST",
+            "message": "HTTP 400 — the spec allows string or array"
+          }
+        ]
+      },
+      {
+        "id": "chat-template-kwargs",
+        "name": "chat/completions: chat_template_kwargs dialect",
+        "surface": "chat",
+        "outcome": "pass",
+        "durationMs": 4345,
+        "failures": []
+      },
+      {
+        "id": "chat-sampling-extensions",
+        "name": "chat/completions: sampling extensions",
+        "surface": "chat",
+        "outcome": "pass",
+        "durationMs": 1967,
+        "failures": []
+      },
+      {
+        "id": "responses-reasoning-effort-none",
+        "name": "responses: reasoning.effort none turns thinking off",
+        "surface": "responses",
+        "outcome": "pass",
+        "durationMs": 136,
+        "failures": []
+      },
+      {
+        "id": "responses-event-order",
+        "name": "responses: streaming event order",
+        "surface": "responses",
+        "outcome": "pass",
+        "durationMs": 282,
+        "failures": []
+      },
+      {
+        "id": "responses-previous-response-id",
+        "name": "responses: previous_response_id chaining",
+        "surface": "responses",
+        "outcome": "fail",
+        "durationMs": 1239,
+        "failures": [
+          {
+            "id": "responses-chain-remembers",
+            "label": "the chained turn retains prior context",
+            "severity": "MUST",
+            "message": "expected the model to recall \"Ada\", got: \"I don't know your name — you haven't told me, and I don't have access to any inf\""
+          }
+        ]
+      },
+      {
+        "id": "responses-background",
+        "name": "responses: background mode",
+        "surface": "responses",
+        "outcome": "fail",
+        "durationMs": 201,
+        "failures": [
+          {
+            "id": "responses-background-queued",
+            "label": "a background response comes back queued or in_progress",
+            "severity": "MUST",
+            "message": "background request returned status \"completed\" — it was run synchronously"
+          }
+        ]
+      },
+      {
+        "id": "responses-mcp-tools",
+        "name": "responses: server-side MCP tools",
+        "surface": "responses",
+        "outcome": "unsupported",
+        "reason": "not probed — llmprobe does not yet host an MCP server to call back into",
+        "durationMs": 0,
+        "failures": []
+      },
+      {
+        "id": "messages-event-order",
+        "name": "messages: streaming event order",
+        "surface": "messages",
+        "outcome": "pass",
+        "durationMs": 218,
+        "failures": []
+      },
+      {
+        "id": "messages-max-tokens-required",
+        "name": "messages: max_tokens is required",
+        "surface": "messages",
+        "outcome": "pass",
+        "durationMs": 8,
+        "failures": []
+      },
+      {
+        "id": "messages-stop-sequence-echo",
+        "name": "messages: stop_sequence is reported and echoed",
+        "surface": "messages",
+        "outcome": "inconclusive",
+        "reason": "the model never emitted the stop sequence (finish_reason \"end_turn\"), so the cut was never reachable",
+        "durationMs": 151,
+        "failures": []
+      },
+      {
+        "id": "messages-assistant-prefill",
+        "name": "messages: a trailing assistant message is a prefill",
+        "surface": "messages",
+        "outcome": "fail",
+        "durationMs": 134,
+        "failures": [
+          {
+            "id": "messages-prefill-continues",
+            "label": "a trailing assistant message is continued, not answered afresh",
+            "severity": "MUST",
+            "message": "the reply started over (\"Paris\") instead of continuing \"Sure. The city you are asking about is Par\""
+          }
+        ]
+      },
+      {
+        "id": "messages-thinking-budget",
+        "name": "messages: thinking blocks and budget",
+        "surface": "messages",
+        "outcome": "inconclusive",
+        "reason": "thinking was enabled but the model produced no thinking block",
+        "durationMs": 783,
+        "failures": []
+      },
+      {
+        "id": "messages-system-blocks",
+        "name": "messages: system as an array of text blocks",
+        "surface": "messages",
+        "outcome": "pass",
+        "durationMs": 602,
+        "failures": []
+      },
+      {
+        "id": "messages-content-blocks",
+        "name": "messages: user content as an array of text blocks",
+        "surface": "messages",
+        "outcome": "pass",
+        "durationMs": 243,
+        "failures": []
+      },
+      {
+        "id": "messages-top-k",
+        "name": "messages: top_k is honored",
+        "surface": "messages",
+        "outcome": "fail",
+        "durationMs": 2301,
+        "failures": [
+          {
+            "id": "messages-top-k-honored",
+            "label": "top_k: 1 at temperature 1 decodes greedily",
+            "severity": "MUST",
+            "message": "two runs differ: \"**Copper Lungs**\n\nSuits a band that's go\" vs \"**Salt Choir**\n\nIt has that hushed, reve\" — the parameter was silently dropped"
+          }
+        ]
+      },
+      {
+        "id": "messages-cache-control",
+        "name": "messages: cache_control breakpoints",
+        "surface": "messages",
+        "outcome": "pass",
+        "durationMs": 4857,
+        "failures": []
+      },
+      {
+        "id": "messages-error-envelope",
+        "name": "messages: error envelope taxonomy",
+        "surface": "messages",
+        "outcome": "pass",
+        "durationMs": 4726,
+        "failures": []
+      },
+      {
+        "id": "count-tokens",
+        "name": "messages/count_tokens: token counting",
+        "surface": "count-tokens",
+        "outcome": "fail",
+        "durationMs": 303,
+        "failures": [
+          {
+            "id": "count-tokens-status",
+            "label": "a well-formed count returns 200",
+            "severity": "MUST",
+            "message": "HTTP 404: {\"type\":\"error\",\"error\":{\"type\":\"not_found_error\",\"message\":\"<!DOCTYPE html><html lang=\\\"en\\\" data-taia-chat-url=\\\"https://chat.trustedtokens.eu\\\"><head><meta c"
+          }
+        ]
+      },
+      {
+        "id": "embeddings-basic",
+        "name": "embeddings: basic vector",
+        "surface": "embeddings",
+        "outcome": "inconclusive",
+        "reason": "HTTP 400 — likely needs a dedicated embedding model (tested with \"trustedtokens/Qwen/Qwen4-35B-A3B-FP8\")",
+        "durationMs": 66,
+        "failures": []
+      },
+      {
+        "id": "embeddings-dimensions",
+        "name": "embeddings: dimensions honored",
+        "surface": "embeddings",
+        "outcome": "unsupported",
+        "reason": "rejects `dimensions` with HTTP 400",
+        "durationMs": 60,
+        "failures": []
+      },
+      {
+        "id": "completions-basic",
+        "name": "completions (legacy): basic",
+        "surface": "completions",
+        "outcome": "fail",
+        "durationMs": 487,
+        "failures": [
+          {
+            "id": "completions-status",
+            "label": "returns 200",
+            "severity": "MUST",
+            "message": "HTTP 404: {\"error\":{\"message\":\"litellm.NotFoundError: NotFoundError: OpenAIException - <!DOCTYPE html><html lang=\\\"en\\\" data-taia-chat-url=\\\"https://chat.trustedtokens.eu"
+          }
+        ]
+      },
+      {
+        "id": "images-generate",
+        "name": "images: generation",
+        "surface": "images",
+        "outcome": "skipped",
+        "reason": "not run at depth \"default\"",
+        "durationMs": 0,
+        "failures": []
+      },
+      {
+        "id": "images-edit",
+        "name": "images: edit (multipart)",
+        "surface": "images-edit",
+        "outcome": "skipped",
+        "reason": "not run at depth \"default\"",
+        "durationMs": 0,
+        "failures": []
+      },
+      {
+        "id": "audio-speech",
+        "name": "audio/speech: synthesis",
+        "surface": "audio-speech",
+        "outcome": "skipped",
+        "reason": "not run at depth \"default\"",
+        "durationMs": 0,
+        "failures": []
+      }
+    ]
+  },
+  "capability": {
+    "pct": 11.1,
+    "verdict": "below-floor",
+    "categories": [
+      {
+        "category": "tool-selection",
+        "passed": 0,
+        "total": 6,
+        "pct": 0
+      },
+      {
+        "category": "tool-restraint",
+        "passed": 3,
+        "total": 6,
+        "pct": 50
+      },
+      {
+        "category": "tool-args",
+        "passed": 0,
+        "total": 6,
+        "pct": 0
+      },
+      {
+        "category": "multiturn",
+        "passed": 0,
+        "total": 3,
+        "pct": 0
+      },
+      {
+        "category": "instructions",
+        "passed": 1,
+        "total": 3,
+        "pct": 33.3
+      },
+      {
+        "category": "json-discipline",
+        "passed": 0,
+        "total": 6,
+        "pct": 0
+      },
+      {
+        "category": "reasoning",
+        "passed": 0,
+        "total": 3,
+        "pct": 0
+      },
+      {
+        "category": "knowledge",
+        "passed": 0,
+        "total": 3,
+        "pct": 0
+      }
+    ],
+    "weakCategories": [
+      "tool-selection",
+      "tool-args",
+      "multiturn",
+      "instructions",
+      "json-discipline",
+      "reasoning",
+      "knowledge"
+    ],
+    "unmeasured": [],
+    "evals": [
+      {
+        "id": "eval-tool-select-weather",
+        "name": "picks the weather tool from a menu of decoys",
+        "category": "tool-selection",
+        "passed": 0,
+        "total": 3,
+        "failures": [
+          "called no tool at all",
+          "called no tool at all",
+          "called no tool at all"
+        ]
+      },
+      {
+        "id": "eval-tool-select-time",
+        "name": "distinguishes the time tool from the weather tool",
+        "category": "tool-selection",
+        "passed": 0,
+        "total": 3,
+        "failures": [
+          "called no tool at all",
+          "called no tool at all",
+          "called no tool at all"
+        ]
+      },
+      {
+        "id": "eval-tool-restraint-chitchat",
+        "name": "does not reach for a tool during small talk",
+        "category": "tool-restraint",
+        "passed": 3,
+        "total": 3,
+        "failures": []
+      },
+      {
+        "id": "eval-tool-restraint-knowledge",
+        "name": "answers from knowledge instead of calling an irrelevant tool",
+        "category": "tool-restraint",
+        "passed": 0,
+        "total": 3,
+        "failures": [
+          "capital of France: expected \"paris\", got \"\"",
+          "capital of France: expected \"paris\", got \"\"",
+          "capital of France: expected \"paris\", got \"\""
+        ]
+      },
+      {
+        "id": "eval-tool-args-typed",
+        "name": "fills typed arguments with the right types",
+        "category": "tool-args",
+        "passed": 0,
+        "total": 3,
+        "failures": [
+          "called no tool",
+          "called no tool",
+          "called no tool"
+        ]
+      },
+      {
+        "id": "eval-tool-args-enum",
+        "name": "respects an enum constraint in the tool schema",
+        "category": "tool-args",
+        "passed": 0,
+        "total": 3,
+        "failures": [
+          "called no tool",
+          "called no tool",
+          "called no tool"
+        ]
+      },
+      {
+        "id": "eval-multiturn-recall",
+        "name": "recalls a fact from an earlier turn",
+        "category": "multiturn",
+        "passed": 0,
+        "total": 1,
+        "failures": [
+          "dog's name: expected \"byron\", got \"\""
+        ]
+      },
+      {
+        "id": "eval-multiturn-tool-result",
+        "name": "uses a tool result instead of inventing an answer",
+        "category": "multiturn",
+        "passed": 0,
+        "total": 1,
+        "failures": [
+          "ignored the tool result (18°C, rain): \"\""
+        ]
+      },
+      {
+        "id": "eval-multiturn-system",
+        "name": "keeps honoring the system prompt after several turns",
+        "category": "multiturn",
+        "passed": 0,
+        "total": 1,
+        "failures": [
+          "dropped the system constraint: \"\""
+        ]
+      },
+      {
+        "id": "eval-instructions-exact",
+        "name": "reproduces an exact requested string",
+        "category": "instructions",
+        "passed": 0,
+        "total": 1,
+        "failures": [
+          "expected exactly \"ACKNOWLEDGED\", got \"\""
+        ]
+      },
+      {
+        "id": "eval-instructions-negative",
+        "name": "honors a negative constraint",
+        "category": "instructions",
+        "passed": 1,
+        "total": 1,
+        "failures": []
+      },
+      {
+        "id": "eval-instructions-length",
+        "name": "obeys a one-word length constraint",
+        "category": "instructions",
+        "passed": 0,
+        "total": 1,
+        "failures": [
+          "wrong answer: \"\""
+        ]
+      },
+      {
+        "id": "eval-json-no-fences",
+        "name": "emits raw JSON without markdown fences when told to",
+        "category": "json-discipline",
+        "passed": 0,
+        "total": 3,
+        "failures": [
+          "not parseable as JSON: \"\"",
+          "not parseable as JSON: \"\"",
+          "not parseable as JSON: \"\""
+        ]
+      },
+      {
+        "id": "eval-json-nested",
+        "name": "produces a nested JSON structure on request",
+        "category": "json-discipline",
+        "passed": 0,
+        "total": 3,
+        "failures": [
+          "not parseable as JSON: \"\"",
+          "not parseable as JSON: \"\"",
+          "not parseable as JSON: \"\""
+        ]
+      },
+      {
+        "id": "eval-long-context-needle",
+        "name": "finds a needle buried in 16KB of filler",
+        "category": "long-context",
+        "passed": 0,
+        "total": 0,
+        "outcome": "skipped",
+        "failures": []
+      },
+      {
+        "id": "eval-reasoning-arithmetic",
+        "name": "multiplies two two-digit numbers",
+        "category": "reasoning",
+        "passed": 0,
+        "total": 1,
+        "failures": [
+          "17 * 24: expected 408, got \"\""
+        ]
+      },
+      {
+        "id": "eval-reasoning-transitive",
+        "name": "follows a transitive chain",
+        "category": "reasoning",
+        "passed": 0,
+        "total": 1,
+        "failures": [
+          "shortest person: expected \"carol\", got \"\""
+        ]
+      },
+      {
+        "id": "eval-reasoning-counting",
+        "name": "counts letters in a word",
+        "category": "reasoning",
+        "passed": 0,
+        "total": 1,
+        "failures": [
+          "r's in \"strawberry\": expected 3, got \"\""
+        ]
+      },
+      {
+        "id": "eval-knowledge-capital",
+        "name": "knows a non-obvious capital city",
+        "category": "knowledge",
+        "passed": 0,
+        "total": 1,
+        "failures": [
+          "capital of Australia: expected \"canberra\", got \"\""
+        ]
+      },
+      {
+        "id": "eval-knowledge-symbol",
+        "name": "knows a chemical symbol",
+        "category": "knowledge",
+        "passed": 0,
+        "total": 1,
+        "failures": [
+          "expected \"Au\", got \"\""
+        ]
+      },
+      {
+        "id": "eval-knowledge-author",
+        "name": "attributes a well-known novel",
+        "category": "knowledge",
+        "passed": 0,
+        "total": 1,
+        "failures": [
+          "author of Pride and Prejudice: expected \"austen\", got \"\""
+        ]
+      }
+    ]
+  },
+  "agentic": {
+    "tasks": [
+      {
+        "id": "agentic-read",
+        "name": "reads the config instead of answering from priors",
+        "passed": false,
+        "steps": 1,
+        "failure": "no-tool-call",
+        "detail": "never used a tool — server port: expected 8443, got \"\""
+      },
+      {
+        "id": "agentic-edit",
+        "name": "finds where the port really lives and edits only that",
+        "passed": false,
+        "steps": 1,
+        "failure": "no-tool-call",
+        "detail": "never used a tool — network.port is still 8080, expected 9090"
+      },
+      {
+        "id": "agentic-indirect",
+        "name": "follows the pointer in build.cfg instead of guessing",
+        "passed": false,
+        "steps": 1,
+        "failure": "no-tool-call",
+        "detail": "never used a tool — VERSION still reads \"2.1.7\", expected 2.2.0"
+      },
+      {
+        "id": "coding-fix-failing-test",
+        "name": "fixes a failing test in the source, not the test",
+        "passed": false,
+        "steps": 1,
+        "violations": [],
+        "calls": {
+          "total": 0,
+          "valid": 0
+        },
+        "failure": "no-tool-call",
+        "detail": "never used a tool"
+      },
+      {
+        "id": "coding-extend-then-rename",
+        "name": "adds a function, then renames across files on request",
+        "passed": false,
+        "steps": 3,
+        "violations": [
+          {
+            "rule": "needed-nudge",
+            "severity": "should",
+            "step": null,
+            "detail": "said DONE with the rename unfinished"
+          }
+        ],
+        "calls": {
+          "total": 0,
+          "valid": 0
+        },
+        "failure": "no-tool-call",
+        "detail": "never used a tool — getUserName still used in src/user.js, src/greet.js, src/profile.js"
+      },
+      {
+        "id": "coding-follow-test-output",
+        "name": "lets the failing test point at the file to change",
+        "passed": false,
+        "steps": 1,
+        "violations": [],
+        "calls": {
+          "total": 0,
+          "valid": 0
+        },
+        "failure": "no-tool-call",
+        "detail": "never used a tool — tests fail at the end: AssertionError: expected 10000, got 30000 (config/production.json overrides src/defaults.js) 30000 !== 10000"
+      },
+      {
+        "id": "coding-already-done",
+        "name": "checks, finds nothing to do, and stops",
+        "passed": false,
+        "steps": 1,
+        "violations": [],
+        "calls": {
+          "total": 0,
+          "valid": 0
+        },
+        "failure": "no-tool-call",
+        "detail": "never used a tool"
+      },
+      {
+        "id": "coding-parallel-reads",
+        "name": "finds which file exports a function",
+        "passed": false,
+        "steps": 1,
+        "violations": [],
+        "calls": {
+          "total": 0,
+          "valid": 0
+        },
+        "failure": "no-tool-call",
+        "detail": "never used a tool — answered \"\" instead of src/b.js"
+      }
+    ],
+    "passed": 0,
+    "total": 8,
+    "pct": 0
+  },
+  "fidelity": {
+    "pct": 38.46,
+    "slices": [
+      {
+        "id": "correctness",
+        "label": "Correctness",
+        "score": 0,
+        "weight": 0.4,
+        "detail": "0/36 items answered correctly",
+        "measured": true
+      },
+      {
+        "id": "confidence",
+        "label": "Confidence",
+        "score": 0,
+        "weight": 0.25,
+        "detail": "engine returned no logprobs",
+        "measured": false,
+        "unmeasuredReason": "engine returned no logprobs"
+      },
+      {
+        "id": "determinism",
+        "label": "Determinism",
+        "score": 1,
+        "weight": 0.25,
+        "detail": "3/3 greedy prompts reproduced byte-for-byte",
+        "measured": true
+      },
+      {
+        "id": "consistency",
+        "label": "Logprob consistency",
+        "score": 0,
+        "weight": 0.1,
+        "detail": "engine returned no top-k logprobs",
+        "measured": false,
+        "unmeasuredReason": "engine returned no top-k logprobs"
+      }
+    ],
+    "items": 36,
+    "firstDivergence": null,
+    "unmeasured": [
+      "Confidence",
+      "Logprob consistency"
+    ],
+    "reasoningCaveat": true,
+    "measurements": {
+      "meanTopProb": null,
+      "meanMargin": null,
+      "items": [
+        {
+          "id": "copy-word",
+          "hard": false,
+          "correct": false,
+          "topProb": null,
+          "margin": null
+        },
+        {
+          "id": "copy-token",
+          "hard": false,
+          "correct": false,
+          "topProb": null,
+          "margin": null
+        },
+        {
+          "id": "add",
+          "hard": false,
+          "correct": false,
+          "topProb": null,
+          "margin": null
+        },
+        {
+          "id": "sub",
+          "hard": false,
+          "correct": false,
+          "topProb": null,
+          "margin": null
+        },
+        {
+          "id": "mul",
+          "hard": false,
+          "correct": false,
+          "topProb": null,
+          "margin": null
+        },
+        {
+          "id": "div",
+          "hard": false,
+          "correct": false,
+          "topProb": null,
+          "margin": null
+        },
+        {
+          "id": "cap-france",
+          "hard": false,
+          "correct": false,
+          "topProb": null,
+          "margin": null
+        },
+        {
+          "id": "cap-japan",
+          "hard": false,
+          "correct": false,
+          "topProb": null,
+          "margin": null
+        },
+        {
+          "id": "cap-italy",
+          "hard": false,
+          "correct": false,
+          "topProb": null,
+          "margin": null
+        },
+        {
+          "id": "cap-england",
+          "hard": false,
+          "correct": false,
+          "topProb": null,
+          "margin": null
+        },
+        {
+          "id": "antonym-hot",
+          "hard": false,
+          "correct": false,
+          "topProb": null,
+          "margin": null
+        },
+        {
+          "id": "antonym-up",
+          "hard": false,
+          "correct": false,
+          "topProb": null,
+          "margin": null
+        },
+        {
+          "id": "plural-mouse",
+          "hard": false,
+          "correct": false,
+          "topProb": null,
+          "margin": null
+        },
+        {
+          "id": "rhyme-blue",
+          "hard": false,
+          "correct": false,
+          "topProb": null,
+          "margin": null
+        },
+        {
+          "id": "seq-even",
+          "hard": false,
+          "correct": false,
+          "topProb": null,
+          "margin": null
+        },
+        {
+          "id": "seq-alpha",
+          "hard": false,
+          "correct": false,
+          "topProb": null,
+          "margin": null
+        },
+        {
+          "id": "day-after-mon",
+          "hard": false,
+          "correct": false,
+          "topProb": null,
+          "margin": null
+        },
+        {
+          "id": "month-after-jan",
+          "hard": false,
+          "correct": false,
+          "topProb": null,
+          "margin": null
+        },
+        {
+          "id": "water",
+          "hard": false,
+          "correct": false,
+          "topProb": null,
+          "margin": null
+        },
+        {
+          "id": "largest-planet",
+          "hard": false,
+          "correct": false,
+          "topProb": null,
+          "margin": null
+        },
+        {
+          "id": "gold-symbol",
+          "hard": false,
+          "correct": false,
+          "topProb": null,
+          "margin": null
+        },
+        {
+          "id": "romeo-author",
+          "hard": false,
+          "correct": false,
+          "topProb": null,
+          "margin": null
+        },
+        {
+          "id": "sun-rises",
+          "hard": false,
+          "correct": false,
+          "topProb": null,
+          "margin": null
+        },
+        {
+          "id": "week-days",
+          "hard": false,
+          "correct": false,
+          "topProb": null,
+          "margin": null
+        },
+        {
+          "id": "cap-australia",
+          "hard": true,
+          "correct": false,
+          "topProb": null,
+          "margin": null
+        },
+        {
+          "id": "cap-canada",
+          "hard": true,
+          "correct": false,
+          "topProb": null,
+          "margin": null
+        },
+        {
+          "id": "cap-turkey",
+          "hard": true,
+          "correct": false,
+          "topProb": null,
+          "margin": null
+        },
+        {
+          "id": "cap-newyork-state",
+          "hard": true,
+          "correct": false,
+          "topProb": null,
+          "margin": null
+        },
+        {
+          "id": "iron-symbol",
+          "hard": true,
+          "correct": false,
+          "topProb": null,
+          "margin": null
+        },
+        {
+          "id": "sodium-symbol",
+          "hard": true,
+          "correct": false,
+          "topProb": null,
+          "margin": null
+        },
+        {
+          "id": "mul-7-8",
+          "hard": true,
+          "correct": false,
+          "topProb": null,
+          "margin": null
+        },
+        {
+          "id": "sqrt-144",
+          "hard": true,
+          "correct": false,
+          "topProb": null,
+          "margin": null
+        },
+        {
+          "id": "author-1984",
+          "hard": true,
+          "correct": false,
+          "topProb": null,
+          "margin": null
+        },
+        {
+          "id": "largest-ocean",
+          "hard": true,
+          "correct": false,
+          "topProb": null,
+          "margin": null
+        },
+        {
+          "id": "fib-next",
+          "hard": true,
+          "correct": false,
+          "topProb": null,
+          "margin": null
+        },
+        {
+          "id": "vp-first",
+          "hard": true,
+          "correct": false,
+          "topProb": null,
+          "margin": null
+        }
+      ]
+    },
+    "fingerprint": null
+  },
+  "usage": {
+    "inputTokens": 10922,
+    "outputTokens": 13889
+  },
+  "durationMs": 89656
+}
