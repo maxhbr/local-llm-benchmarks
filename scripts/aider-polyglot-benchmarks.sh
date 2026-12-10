@@ -8,6 +8,21 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 AIDER_REPO="https://github.com/Aider-AI/aider.git"
 POLYGLOT_REPO="https://github.com/Aider-AI/polyglot-benchmark.git"
 
+# Pinned revisions so benchmark results stay comparable across runs.
+# Without these, a fresh clone (or a re-run after 'rm -rf work/') silently
+# benchmarks a DIFFERENT aider: different prompts, model settings, and
+# harness code — invalidating any comparison with earlier results.
+# Bump deliberately with a commit that says why.
+AIDER_REV="5dc9490bb35f9729ef2c95d00a19ccd30c26339c"   # v0.86.3.dev-53 (2026-05-22); state of the 2026-12-08..10 runs
+POLYGLOT_REV="7e0611e77b54e2dea774cdc0aa00cf9f7ed6144f" # (2024-12-22) upstream head; exercises must never drift
+
+# pip/uv pins, mirroring requirements/requirements-dev.txt at AIDER_REV.
+# The upstream Dockerfile installs the LATEST pip, then the next layer lets
+# uv reinstall pip==26.0.1 — a fresh build can yield a half-replaced pip
+# tree (ImportError: get_runnable_pip) that kills every run at startup.
+PIP_PIN="pip==26.0.1"
+UV_PIN="uv==0.10.11"
+
 usage() {
     cat <<EOF
 Usage: $(basename "$0") --endpoint <url> --model <name> [options]
@@ -149,29 +164,76 @@ WORK_DIR="$(cd "$WORK_DIR" && pwd)"
 AIDER_DIR="$WORK_DIR/aider"
 POLYGLOT_DIR="$AIDER_DIR/tmp.benchmarks/polyglot-benchmark"
 
-if [[ ! -d "$AIDER_DIR" ]]; then
+if [[ ! -d "$AIDER_DIR/.git" ]]; then
     echo ">>> Cloning aider repository..."
     git clone "$AIDER_REPO" "$AIDER_DIR"
 fi
 
+# Idempotent pin: a clone landing on a different rev (new clone, upstream
+# reset, ...) is checked out to AIDER_REV so every run uses the same aider.
+_aider_cur_rev="$(git -C "$AIDER_DIR" rev-parse HEAD 2>/dev/null || true)"
+if [[ "$_aider_cur_rev" != "$AIDER_REV" ]]; then
+    echo ">>> Checking out pinned aider rev ${AIDER_REV:0:10} (was ${_aider_cur_rev:0:10})..."
+    git -C "$AIDER_DIR" fetch --all --tags >/dev/null 2>&1 || true
+    git -C "$AIDER_DIR" checkout --detach "$AIDER_REV"
+fi
+
 mkdir -p "$AIDER_DIR/tmp.benchmarks"
 
-if [[ ! -d "$POLYGLOT_DIR" ]]; then
+if [[ ! -d "$POLYGLOT_DIR/.git" ]]; then
     echo ">>> Cloning polyglot-benchmark repository..."
     git clone "$POLYGLOT_REPO" "$POLYGLOT_DIR"
 fi
-
-IMAGE_EXISTS=false
-if $CONTAINER_RUNTIME image inspect aider-benchmark &>/dev/null; then
-    IMAGE_EXISTS=true
+_polyglot_cur_rev="$(git -C "$POLYGLOT_DIR" rev-parse HEAD 2>/dev/null || true)"
+if [[ "$_polyglot_cur_rev" != "$POLYGLOT_REV" ]]; then
+    echo ">>> Checking out pinned polyglot rev ${POLYGLOT_REV:0:10} (was ${_polyglot_cur_rev:0:10})..."
+    git -C "$POLYGLOT_DIR" fetch --all --tags >/dev/null 2>&1 || true
+    git -C "$POLYGLOT_DIR" checkout --detach "$POLYGLOT_REV"
 fi
 
-if [[ "$IMAGE_EXISTS" == false || "$REBUILD" == true ]]; then
-    echo ">>> Building container image..."
+# Same pin inside the Dockerfile: replace the unpinned 'pip3 install
+# --upgrade pip uv' with the requirements-dev versions (no-op if already
+# pinned). Applied to the working tree every run, so it survives re-clones.
+if grep -q -- '--upgrade pip uv' "$AIDER_DIR/benchmark/Dockerfile" 2>/dev/null; then
+    echo ">>> Pinning pip/uv in benchmark/Dockerfile to requirements-dev.txt versions ($PIP_PIN / $UV_PIN)..."
+    sed -i "s|pip3 install --no-cache-dir --upgrade pip uv|pip3 install --no-cache-dir \"$PIP_PIN\" \"$UV_PIN\"|" \
+        "$AIDER_DIR/benchmark/Dockerfile"
+fi
+
+# --- Stale image detection -------------------------------------------
+# The image bakes 'COPY . /aider' at build time, so it must be rebuilt
+# whenever the pinned rev (or the pip/uv pins) changes. Record both in an
+# OCI label at build time and compare on every run: a mismatched image is
+# rebuilt automatically instead of failing the benchmark run with a broken
+# toolchain (a stale, broken image is exactly what poisoned the 2026-12-10
+# 16:18-16:36 runs: pip crashed at startup with its stderr discarded).
+IMAGE_PIN="aider-rev=$AIDER_REV;pip-uv=$PIP_PIN,$UV_PIN"
+IMAGE_STALE=false
+if $CONTAINER_RUNTIME image inspect aider-benchmark >/dev/null 2>&1; then
+    _image_pins="$("$CONTAINER_RUNTIME" image inspect aider-benchmark --format '{{ index .Config.Labels "org.local-llm-benchmarks.pins" }}' 2>/dev/null || true)"
+    if [[ "$_image_pins" != "$IMAGE_PIN" ]]; then
+        echo ">>> Image is stale (pins differ):"
+        echo "      image:  ${_image_pins:-<no pin label — image predates pinning>}"
+        echo "      wanted: $IMAGE_PIN"
+        IMAGE_STALE=true
+    fi
+else
+    IMAGE_STALE=true
+fi
+
+if [[ "$IMAGE_STALE" == true || "$REBUILD" == true ]]; then
+    if [[ "$REBUILD" == true && "$IMAGE_STALE" != true ]]; then
+        echo ">>> Building container image (--rebuild requested)..."
+    else
+        echo ">>> Building container image..."
+    fi
     $CONTAINER_RUNTIME build \
+        --label "org.local-llm-benchmarks.pins=$IMAGE_PIN" \
         --file "$AIDER_DIR/benchmark/Dockerfile" \
         -t aider-benchmark \
         "$AIDER_DIR"
+else
+    echo ">>> Container image up to date (pins match)."
 fi
 
 CONTAINER_ENDPOINT="$ENDPOINT"
@@ -292,6 +354,12 @@ RS
             if [[ ! -d /npm-install/node_modules ]]; then
                 echo "PREFLIGHT-FAIL: /npm-install/node_modules missing — the image lost its jest install (Dockerfile npm install step)"
                 rc=1
+            fi
+            if ! pip --version >/dev/null 2>&1; then
+                echo "PREFLIGHT-FAIL: pip is broken — the runtime 'pip install -e .[dev]' would crash (observed: half-replaced pip tree, ImportError: get_runnable_pip)"
+                rc=1
+            else
+                echo "PREFLIGHT-OK:   pip is functional"
             fi
 
             # 2. end-to-end canaries (the exact failure modes seen in the wild)
@@ -429,7 +497,7 @@ echo ""
 
 # Use || true for the curl connectivity check so a dead host-gateway doesn't
 # kill the entire benchmark (it's just a diagnostic step anyway).
-INNER_CMD="pip install -e '.[dev]' 2>/dev/null && echo '--- Verifying API connectivity ---' && (curl -sf ${CONTAINER_ENDPOINT%/v1}/v1/models || echo '[WARN] API connectivity check failed; benchmark will proceed if the host is reachable') && echo '' && echo '--- Starting benchmark ---' && python3 $BENCHMARK_CMD && echo '' && echo '--- Generating report ---' && python3 benchmark/benchmark.py \$RUN_NAME --new --stats --exercises-dir polyglot-benchmark 2>&1 | tee /run/stats.txt"
+INNER_CMD="pip install -e '.[dev]' >/tmp/pip-install.log 2>&1 || { echo '--- pip install -e .[dev] FAILED ---'; tail -40 /tmp/pip-install.log; exit 1; } && echo '--- Verifying API connectivity ---' && (curl -sf ${CONTAINER_ENDPOINT%/v1}/v1/models || echo '[WARN] API connectivity check failed; benchmark will proceed if the host is reachable') && echo '' && echo '--- Starting benchmark ---' && python3 $BENCHMARK_CMD && echo '' && echo '--- Generating report ---' && python3 benchmark/benchmark.py \$RUN_NAME --new --stats --exercises-dir polyglot-benchmark 2>&1 | tee /run/stats.txt"
 
 write_cmd "$CONTAINER_RUNTIME" run "${RUN_ARGS[@]}" \
     -w /aider \
