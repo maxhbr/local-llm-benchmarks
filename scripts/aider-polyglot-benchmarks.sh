@@ -300,6 +300,27 @@ preflight_check() {
     local PREFLIGHT_TMP
     PREFLIGHT_TMP="$(mktemp -d)"
 
+    # Self-check: the canary body below is passed as a single-quoted
+    # 'bash -c' argument, so any single quote inside it terminates the
+    # string early and podman re-splits the rest as container args (a past
+    # revision shipped exactly that bug: an error message quoting
+    # "pip install -e .[dev]" produced
+    #   "install: -c: line 47: unexpected EOF while looking for matching `\"'").
+    # Guard against both failure modes before starting the container.
+    local _canary_body _canary_start _canary_end
+    _canary_start="$(grep -n "^        bash -c '" "$0" | head -1 | cut -d: -f1)"
+    _canary_end="$(grep -n "^        ' || preflight_rc=\$?" "$0" | head -1 | cut -d: -f1)"
+    _canary_body="$(sed -n "$(($_canary_start + 1)),$(($_canary_end - 1))p" "$0")"
+    if grep -q -- "'" <<<"$_canary_body"; then
+        echo "PREFLIGHT-SELFTEST-FAIL: the canary body in $0 contains a single quote —" >&2
+        echo "it would terminate the outer 'bash -c' quoting and re-split as container args." >&2
+        return 1
+    fi
+    if ! bash -n <<<"$_canary_body" 2>/dev/null; then
+        echo "PREFLIGHT-SELFTEST-FAIL: the canary body in $0 does not parse as bash." >&2
+        return 1
+    fi
+
     # Same shape as the real RUN_ARGS below, so the canary exercises the
     # actual mount situation (e.g. an $AIDER_DIR overlay shadowing tools).
     $CONTAINER_RUNTIME run --rm \
@@ -356,7 +377,7 @@ RS
                 rc=1
             fi
             if ! pip --version >/dev/null 2>&1; then
-                echo "PREFLIGHT-FAIL: pip is broken — the runtime 'pip install -e .[dev]' would crash (observed: half-replaced pip tree, ImportError: get_runnable_pip)"
+                echo "PREFLIGHT-FAIL: pip is broken — the runtime pip install -e .[dev] would crash (observed: half-replaced pip tree, ImportError: get_runnable_pip)"
                 rc=1
             else
                 echo "PREFLIGHT-OK:   pip is functional"
