@@ -111,8 +111,13 @@
       const c = row.cells, tools = row.tools;
       if (tools.aider) {
         const { last: r, format, when, href } = tools.aider;
-        const tip = `Aider ${format} · ${r.test_cases ?? "unknown"} cases · ${when || "date unknown"}`;
-        c.aider = cell(r.pass_rate_2, tip, { href });
+        let tip = `Aider ${format} · ${r.test_cases ?? "unknown"} cases · ${when || "date unknown"}`;
+        const poisoned = Number(r.harness_poisoned_tests);
+        const poison = Number.isFinite(poisoned) && poisoned > 0;
+        if (poison) {
+          tip += ` · ⚠ BROKEN HARNESS: ${poisoned} test(s) failed because the container's toolchain was broken — pass rates NOT comparable`;
+        }
+        c.aider = cell(r.pass_rate_2, tip, { href, poison });
         c.aiderFirst = cell(r.pass_rate_1, tip, { href });
         c.aiderCases = cell(r.test_cases, tip, { href });
         c.aiderSeconds = cell(r.seconds_per_case, tip, { href });
@@ -204,6 +209,7 @@
       if (c?.value == null) return `<span class="overview-missing" title="${esc(c?.tip || "No result for the selected settings")}">—</span>`;
       let text = col.text ? esc(c.value) : fmt(c.value, col.digits ?? 1) + (col.percent ? "%" : "");
       if (c.partial) text += '<span class="overview-partial" aria-label="partial result">*</span>';
+      if (c.poison) text += '<span class="overview-poison" aria-label="harness poisoned">⚠</span>';
       return c.href ? `<a href="./${esc(c.href)}" target="_blank" rel="noopener" title="${esc(c.tip)}">${text}</a>`
         : `<span title="${esc(c.tip)}">${text}</span>`;
     }

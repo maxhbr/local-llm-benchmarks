@@ -44,31 +44,55 @@ def strip_ansi(text: str) -> str:
     return ANSI_RE.sub('', text)
 
 
-def classify_test(obj: dict) -> tuple[bool, bool]:
-    """Classify one ``results:`` block into ``(passed, infra_recoverable)``.
+# Harness-failure signatures: real toolchain-failure lines printed by the
+# benchmark container while executing a test (broken jest install, broken
+# rust linker env). They mean the exercise could never pass regardless of
+# the model's code — such FAILs are poisoned and must not be read as model
+# capability. Observed in the 2026-12-09 runs (javascript 0%, rust 0%
+# despite ~60% in the healthy 2026-12-08 baseline).
+HARNESS_SIGNATURES = (
+    'sh: 1: jest: not found',
+    'error: failed to join paths from `$LD_LIBRARY_PATH`',
+)
+
+
+def classify_test(obj: dict, harness_hit: bool = False) -> tuple[bool, bool, bool]:
+    """Classify one ``results:`` block into ``(passed, infra_recoverable, poisoned)``.
 
     * ``passed`` — the test passed on any try (``True in tests_outcomes``),
       matching aider's ``pass_num_2`` and the per-test manifest's ``p2``.
     * ``infra_recoverable`` — the test did NOT pass AND it never got a fair
-      shot: either it had an execution-error signal (see ``ERR_SIGNAL_KEYS``)
-      or ``tests_outcomes`` was absent (an exception case, ``status='error'``
-      in the per-test manifest). Such a test is counted as a pass for the
+      shot: either it had an execution-error signal (see ``ERR_SIGNAL_KEYS``),
+      ``tests_outcomes`` was absent (an exception case, ``status='error'``
+      in the per-test manifest), or the container's toolchain was broken
+      (``harness_hit`` — a harness-failure signature line appeared in this
+      test's execution span). Such a test is counted as a pass for the
       *theoretical* rate — the upper bound if no infrastructure error had
       occurred — but never as a genuine coding failure.
+    * ``poisoned`` — the test failed AND the container toolchain was broken
+      (an explicit harness-failure signature). A strict subset of
+      ``infra_recoverable``; reported separately so the front end can show
+      how much of the pass-rate gap is attributable to a broken harness
+      rather than recoverable model-side errors.
     """
     outcomes = obj.get('tests_outcomes')
     has_outcomes = isinstance(outcomes, list)
     passed = bool(has_outcomes and outcomes and True in outcomes)
     status_error = not has_outcomes
     has_err_signal = any((obj.get(k) or 0) > 0 for k in ERR_SIGNAL_KEYS)
-    infra_recoverable = (not passed) and (has_err_signal or status_error)
-    return passed, infra_recoverable
+    poisoned = (not passed) and harness_hit
+    infra_recoverable = (not passed) and (has_err_signal or status_error or poisoned)
+    return passed, infra_recoverable, poisoned
 
 
-def parse_results_outcomes(content: str) -> list[tuple[bool, bool]]:
+def parse_results_outcomes(content: str) -> list[tuple[bool, bool, bool]]:
     """Parse every ``results:`` JSON block (in file order) into a list of
-    ``(passed, infra_recoverable)`` tuples — one entry per test case, in the
-    order the run executed them.
+    ``(passed, infra_recoverable, poisoned)`` tuples — one entry per test
+    case, in the order the run executed them.
+
+    ``poisoned`` is set when a harness-failure signature line appears in the
+    span between the previous block and this block — that span holds this
+    test's execution output, so the line belongs to this test.
 
     A genuine ``results:`` line is immediately followed by its JSON object (the
     first non-whitespace character after the colon is ``{``). A bare
@@ -77,8 +101,15 @@ def parse_results_outcomes(content: str) -> list[tuple[bool, bool]]:
     skipped, otherwise ``raw_decode`` would grab a *later* block's JSON and
     desynchronise the per-test pairing."""
     decoder = json.JSONDecoder()
-    outcomes: list[tuple[bool, bool]] = []
-    for m in RESULTS_RE.finditer(content):
+    outcomes: list[tuple[bool, bool, bool]] = []
+    markers = list(RESULTS_RE.finditer(content))
+    for idx, m in enumerate(markers):
+        span_start = 0 if idx == 0 else markers[idx - 1].end()
+        span = content[span_start:m.start()]
+        harness_hit = any(
+            re.search(r'(?m)^' + re.escape(sig), span)
+            for sig in HARNESS_SIGNATURES)
+
         brace = content.find('{', m.end())
         if brace < 0:
             continue
@@ -92,17 +123,18 @@ def parse_results_outcomes(content: str) -> list[tuple[bool, bool]]:
             continue
         if not isinstance(obj, dict):
             continue
-        outcomes.append(classify_test(obj))
+        outcomes.append(classify_test(obj, harness_hit))
     return outcomes
 
 
 def build_theoretical_snapshots(
     yaml_blocks: list[list[str]],
-    outcomes: list[tuple[bool, bool]],
-) -> dict[int, tuple[int, int, int]]:
+    outcomes: list[tuple[bool, bool, bool]],
+) -> dict[int, tuple[int, int, int, int]]:
     """Walk the run in order, pairing each YAML cumulative snapshot with the
     per-test outcome that produced it, and return ``{test_cases:
-    (pass_num_2, theoretical_pass_num_2, infra_recoverable_num)}``.
+    (pass_num_2, theoretical_pass_num_2, infra_recoverable_num,
+    harness_poisoned_num)}``.
 
     The run.log interleaves one ``results:`` block then one ``- dirname:`` YAML
     summary per test, so the *k*-th YAML block reflects the cumulative totals
@@ -110,19 +142,22 @@ def build_theoretical_snapshots(
     and snapshot the running counts at that block's ``test_cases`` value. The
     map keeps the last snapshot per ``test_cases`` (matching
     ``deduplicate_blocks``, which keeps the last block per count)."""
-    snapshots: dict[int, tuple[int, int, int]] = {}
+    snapshots: dict[int, tuple[int, int, int, int]] = {}
     pass_num = 0
     infra_num = 0
+    poison_num = 0
     for k, block in enumerate(yaml_blocks):
         if k < len(outcomes):
-            passed, infra = outcomes[k]
+            passed, infra, poisoned = outcomes[k]
             if passed:
                 pass_num += 1
             if infra:
                 infra_num += 1
+            if poisoned:
+                poison_num += 1
         tc = get_test_cases_count(block)
         if tc is not None:
-            snapshots[tc] = (pass_num, pass_num + infra_num, infra_num)
+            snapshots[tc] = (pass_num, pass_num + infra_num, infra_num, poison_num)
     return snapshots
 
 
@@ -219,14 +254,20 @@ def deduplicate_blocks(blocks: list[list[str]]) -> list[list[str]]:
 
 def inject_theoretical(
     blocks: list[list[str]],
-    snapshots: dict[int, tuple[int, int, int]],
+    snapshots: dict[int, tuple[int, int, int, int]],
 ) -> list[list[str]]:
     """Add ``theoretical_pass_num_2``, ``theoretical_pass_rate_2``,
-    ``completed_test_cases`` and ``effective_pass_rate_2`` lines to each block
+    ``completed_test_cases``, ``effective_pass_rate_2``,
+    ``harness_poisoned_tests`` and ``harness_healthy`` lines to each block
     that has a snapshot. Inserted right after ``pass_num_2:`` to keep the
     related pass-rate fields together. Blocks without a snapshot (e.g. a
     run.log with no ``results:`` blocks) are left unchanged; the front end then
-    falls back to a flat band at ``pass_rate_2``."""
+    falls back to a flat band at ``pass_rate_2``.
+
+    ``harness_poisoned_tests`` counts tests whose FAIL was caused by a broken
+    benchmark container (harness-failure signature in the test's span), and
+    ``harness_healthy`` is false iff any test was poisoned — a per-run verdict
+    the front end uses to flag unreliable results at a glance."""
     out: list[list[str]] = []
     for block in blocks:
         tc = get_test_cases_count(block)
@@ -234,7 +275,7 @@ def inject_theoretical(
         if snap is None:
             out.append(block)
             continue
-        _pass_num, theo_num, infra_num = snap
+        _pass_num, theo_num, infra_num, poison_num = snap
         theo_rate = f'{100 * theo_num / tc:.1f}' if tc else '0.0'
         # effective: passes relative to the *completed* tasks only — drop the
         # infra-recoverable failures (errors, timeouts, ctx exhaustion…) from
@@ -252,6 +293,8 @@ def inject_theoretical(
             f'  theoretical_pass_rate_2: {theo_rate}',
             f'  completed_test_cases: {completed}',
             f'  effective_pass_rate_2: {eff_rate}',
+            f'  harness_poisoned_tests: {poison_num}',
+            f'  harness_healthy: {str(poison_num == 0).lower()}',
         ]
         out.append(new_block)
     return out
