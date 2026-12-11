@@ -1,0 +1,17 @@
+==========================================================================================
+RUN SUMMARY  (20261210-171633)
+==========================================================================================
+Endpoint             | Model                               | Benchmark      | rc  | dur(s)   | status
+------------------------------------------------------------------------------------------
+litellm.thing.wg0    | rtx5090:Qwen4-35B-A3B-UD-Q5_K_XL-th | smoke          | 0   | 0.0      | OK
+litellm.thing.wg0    | rtx5090:Qwen4-35B-A3B-UD-Q5_K_XL-th | aider          | 0   | 28113.5  | OK
+litellm.thing.wg0    | rtx5090:Qwen4-35B-A3B-UD-Q5_K_XL-th | smoke          | 0   | 0.0      | OK
+litellm.thing.wg0    | rtx5090:Qwen4-35B-A3B-UD-Q5_K_XL-th | aider          | 137 | 311.8    | FAIL (rc!=0)
+litellm.thing.wg0    | rtx5090:Qwen4-35B-A3B-UD-Q5_K_XL-th | smoke          | 0   | 0.0      | OK
+litellm.thing.wg0    | rtx5090:Qwen4-35B-A3B-UD-Q5_K_XL-th | aider          | 137 | 131.7    | FAIL (rc!=0)
+litellm.thing.wg0    | rtx5090:Qwen4-35B-A3B-UD-Q5_K_XL-MT | smoke          | 1   | 60.0     | FAIL (TimeoutError: timed out)
+litellm.thing.wg0    | rtx5090:Qwen4-35B-A3B-UD-Q5_K_XL-MT | aider          | -   | -        | SKIP (skipped: smoke failed)
+litellm.thing.wg0    | rtx5090:Qwen4-35B-A3B-UD-Q5_K_XL-th | smoke          | 0   | 23.1     | OK
+litellm.thing.wg0    | rtx5090:Qwen4-35B-A3B-UD-Q5_K_XL-th | aider          | 0   | 23792.7  | OK
+------------------------------------------------------------------------------------------
+Total: 10   OK: 6   FAIL: 3   SKIP: 1
