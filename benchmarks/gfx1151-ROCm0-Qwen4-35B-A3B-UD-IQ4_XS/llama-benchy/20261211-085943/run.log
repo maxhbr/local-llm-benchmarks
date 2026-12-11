@@ -1,0 +1,155 @@
+>>> Creating venv at /home/mhuber/MINE/REPOS/local-llm-benchmarks/work/llama-benchy/.venv (via uv)
+Using CPython 3.13.13 interpreter at: /nix/store/60m4rxhg2fldqaak400c0lry96ijrzqn-python3-3.13.13/bin/python3
+Creating virtual environment at: .venv
+Activate with: source .venv/bin/activate.fish
+>>> Installing llama-benchy into venv (editable, via uv)...
+Resolved 51 packages in 878ms
+   Building llama-benchy @ file:///home/mhuber/MINE/REPOS/local-llm-benchmarks/work/llama-benchy
+Downloading pygments (1.2MiB)
+Downloading tokenizers (3.2MiB)
+Downloading pydantic-core (2.2MiB)
+Downloading openai (2.4MiB)
+Downloading hf-xet (4.2MiB)
+Downloading numpy (15.0MiB)
+Downloading kernels (2.5MiB)
+Downloading transformers (13.4MiB)
+Downloading aiohttp (1.8MiB)
+      Built llama-benchy @ file:///home/mhuber/MINE/REPOS/local-llm-benchmarks/work/llama-benchy
+ Downloaded pygments
+ Downloaded pydantic-core
+ Downloaded aiohttp
+ Downloaded openai
+ Downloaded kernels
+ Downloaded tokenizers
+ Downloaded hf-xet
+ Downloaded transformers
+ Downloaded numpy
+Prepared 49 packages in 659ms
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 51 packages in 210ms
+ + aiohappyeyeballs==2.7.1
+ + aiohttp==3.14.5
+ + aiosignal==1.4.0
+ + annotated-doc==0.0.7
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + asyncio==4.0.0
+ + attrs==26.1.0
+ + certifi==2026.11.20
+ + charset-normalizer==3.5.3
+ + click==8.5.1
+ + filelock==4.5.0
+ + frozenlist==1.8.0
+ + fsspec==2026.9.0
+ + h11==0.16.0
+ + hf-xet==1.8.2
+ + httpcore2==2.18.1
+ + httpx2==2.18.1
+ + huggingface-hub==2.7.0
+ + idna==3.22
+ + jiter==0.19.0
+ + kernels==0.19.1
+ + llama-benchy==0.4.1.dev1+ge9be34457 (from file:///home/mhuber/MINE/REPOS/local-llm-benchmarks/work/llama-benchy)
+ + markdown-it-py==4.3.0
+ + mdurl==0.1.2
+ + multidict==7.2.1
+ + numpy==2.5.5
+ + openai==3.66.0
+ + packaging==26.4
+ + propcache==0.5.4
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pygments==2.21.0
+ + pyyaml==6.0.4
+ + regex==2026.12.10
+ + requests==2.34.2
+ + rich==15.0.0
+ + safetensors==0.8.0
+ + shellingham==1.5.4
+ + sniffio==1.3.1
+ + tabulate==0.10.0
+ + tokenizers==0.23.3
+ + tomlkit==0.15.3
+ + tqdm==4.70.1
+ + transformers==5.27.0
+ + truststore==0.10.5
+ + typer==0.29.3
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + urllib3==2.8.0
+ + yarl==1.25.1
+--- Verifying API connectivity ---
+OK
+
+--- Starting benchmark ---
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+llama-benchy (0.4.1.dev1+ge9be34457)
+Date: 2026-12-11 08:59:45
+Benchmarking model: gfx1151:ROCm0:Qwen4-35B-A3B-UD-IQ4_XS at http://litellm.thing.wg0.maxhbr.local/v1
+Concurrency levels: [1, 2, 4]
+Error loading tokenizer 'gfx1151:ROCm0:Qwen4-35B-A3B-UD-IQ4_XS': Repo id must use alphanumeric chars, '-', '_' or '.'. The name cannot start or end with '-' or '.' and the maximum length is 96: 'gfx1151:ROCm0:Qwen4-35B-A3B-UD-IQ4_XS'. (lightweight tokenizer error: Repo id must use alphanumeric chars, '-', '_' or '.'. The name cannot start or end with '-' or '.' and the maximum length is 96: 'gfx1151:ROCm0:Qwen4-35B-A3B-UD-IQ4_XS'.)
+Falling back to 'gpt2' tokenizer as approximation.
+Loading text from cache: /home/mhuber/.cache/llama-benchy/cc6a0b5782734ee3b9069aa3b64cc62c.txt
+Total tokens available in text corpus: 159385
+Warming up...
+Warmup (User only) complete. Delta: 21 tokens (Server: 43, Local: 22)
+Warmup (System+Probe) complete. Delta: 26 tokens (Server: 49, Local context: 22, Probe: 1)
+
+Running coherence test...
+Coherence test PASSED.
+Measuring latency using mode: generation (1 warmup + 3 measured probes)...
+Average latency (generation): 62.47 ms
+Running test: pp=2048, tg=128, depth=0, concurrency=1
+  Warmup 1/1 (batch size 1)...
+  No complete token_ids in response, using stream usage token count
+  Run 1/3 (batch size 1)...
+  Run 2/3 (batch size 1)...
+  Run 3/3 (batch size 1)...
+Running test: pp=2048, tg=128, depth=0, concurrency=2
+  Warmup 1/1 (batch size 2)...
+  Run 1/3 (batch size 2)...
+  Run 2/3 (batch size 2)...
+  Run 3/3 (batch size 2)...
+Running test: pp=2048, tg=128, depth=0, concurrency=4
+  Warmup 1/1 (batch size 4)...
+  Run 1/3 (batch size 4)...
+  Run 2/3 (batch size 4)...
+  Run 3/3 (batch size 4)...
+Running test: pp=2048, tg=128, depth=8192, concurrency=1
+  Warmup 1/1 (batch size 1)...
+  Run 1/3 (batch size 1)...
+  Run 2/3 (batch size 1)...
+  Run 3/3 (batch size 1)...
+Running test: pp=2048, tg=128, depth=8192, concurrency=2
+  Warmup 1/1 (batch size 2)...
+  Run 1/3 (batch size 2)...
+  Run 2/3 (batch size 2)...
+  Run 3/3 (batch size 2)...
+Running test: pp=2048, tg=128, depth=8192, concurrency=4
+  Warmup 1/1 (batch size 4)...
+  Run 1/3 (batch size 4)...
+  Run 2/3 (batch size 4)...
+  Run 3/3 (batch size 4)...
+Running test: pp=2048, tg=128, depth=16384, concurrency=1
+  Warmup 1/1 (batch size 1)...
+  Run 1/3 (batch size 1)...
+  Run 2/3 (batch size 1)...
+  Run 3/3 (batch size 1)...
+Running test: pp=2048, tg=128, depth=16384, concurrency=2
+  Warmup 1/1 (batch size 2)...
+  Run 1/3 (batch size 2)...
+  Run 2/3 (batch size 2)...
+  Run 3/3 (batch size 2)...
+Running test: pp=2048, tg=128, depth=16384, concurrency=4
+  Warmup 1/1 (batch size 4)...
+  Run 1/3 (batch size 4)...
+  Run 2/3 (batch size 4)...
+  Run 3/3 (batch size 4)...
+Saving results to /home/mhuber/MINE/REPOS/local-llm-benchmarks/benchmarks/gfx1151-ROCm0-Qwen4-35B-A3B-UD-IQ4_XS/llama-benchy/20261211-085943/result.md in MD format...
+
+
+
+llama-benchy (0.4.1.dev1+ge9be34457)
+date: 2026-12-11 08:59:45 | latency mode: generation

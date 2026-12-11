@@ -1,0 +1,31 @@
+==========================================================================================
+RUN SUMMARY  (20261211-090648)
+==========================================================================================
+Endpoint             | Model                               | Benchmark      | rc  | dur(s)   | status
+------------------------------------------------------------------------------------------
+litellm.thing.wg0    | rtx5090:Qwen4-35B-A3B-UD-IQ4_XS     | smoke          | 0   | 0.0      | OK
+litellm.thing.wg0    | rtx5090:Qwen4-35B-A3B-UD-IQ4_XS     | llama-benchy   | 0   | 0.0      | OK
+litellm.thing.wg0    | rtx5090:Qwen4-35B-A3B-UD-IQ4_XS     | tool-eval-bench | 0   | 0.0      | OK
+litellm.thing.wg0    | rtx5090:Qwen4-35B-A3B-UD-IQ4_XS     | llmprobe       | 0   | 0.1      | OK
+litellm.thing.wg0    | rtx5090:Qwen4-35B-A3B-UD-IQ4_XS-MTP | smoke          | 0   | 0.0      | OK
+litellm.thing.wg0    | rtx5090:Qwen4-35B-A3B-UD-IQ4_XS-MTP | llama-benchy   | 0   | 0.0      | OK
+litellm.thing.wg0    | rtx5090:Qwen4-35B-A3B-UD-IQ4_XS-MTP | tool-eval-bench | 0   | 0.0      | OK
+litellm.thing.wg0    | rtx5090:Qwen4-35B-A3B-UD-IQ4_XS-MTP | llmprobe       | 0   | 0.1      | OK
+litellm.thing.wg0    | rtx5090:Qwen4-35B-A3B-UD-Q5_K_XL-th | smoke          | 0   | 0.0      | OK
+litellm.thing.wg0    | rtx5090:Qwen4-35B-A3B-UD-Q5_K_XL-th | llama-benchy   | 0   | 167.9    | OK
+litellm.thing.wg0    | rtx5090:Qwen4-35B-A3B-UD-Q5_K_XL-th | tool-eval-bench | 0   | 358.3    | OK
+litellm.thing.wg0    | rtx5090:Qwen4-35B-A3B-UD-Q5_K_XL-th | llmprobe       | 0   | 220.9    | OK
+litellm.thing.wg0    | rtx5090:Qwen4-35B-A3B-UD-Q5_K_XL-th | smoke          | 0   | 0.0      | OK
+litellm.thing.wg0    | rtx5090:Qwen4-35B-A3B-UD-Q5_K_XL-th | llama-benchy   | 0   | 0.0      | OK
+litellm.thing.wg0    | rtx5090:Qwen4-35B-A3B-UD-Q5_K_XL-th | tool-eval-bench | 0   | 0.0      | OK
+litellm.thing.wg0    | rtx5090:Qwen4-35B-A3B-UD-Q5_K_XL-th | llmprobe       | 0   | 0.1      | OK
+litellm.thing.wg0    | rtx5090:Qwen4-35B-A3B-UD-Q5_K_XL-th | smoke          | 0   | 0.0      | OK
+litellm.thing.wg0    | rtx5090:Qwen4-35B-A3B-UD-Q5_K_XL-th | llama-benchy   | 0   | 163.8    | OK
+litellm.thing.wg0    | rtx5090:Qwen4-35B-A3B-UD-Q5_K_XL-th | tool-eval-bench | 0   | 205.3    | OK
+litellm.thing.wg0    | rtx5090:Qwen4-35B-A3B-UD-Q5_K_XL-th | llmprobe       | 0   | 187.6    | OK
+litellm.thing.wg0    | rtx5090:Qwen4-35B-A3B-UD-Q5_K_XL-MT | smoke          | 1   | 43.9     | FAIL (HTTP 500: Internal Server Error — {"error":{"message":"litellm.InternalServerError: InternalServerError: OpenAIException - model name=Qwen4-35B-A3B-UD-Q5_K_XL-MTP-instruct-general failed to load\n\nLiteLLM: model group 'rtx5090:Qwen4-35B-A3B-UD-Q5_K_XL-MTP-instruct-general' failed with the error above. No fallback was attempted.","t)
+litellm.thing.wg0    | rtx5090:Qwen4-35B-A3B-UD-Q5_K_XL-MT | llama-benchy   | -   | -        | SKIP (skipped: smoke failed)
+litellm.thing.wg0    | rtx5090:Qwen4-35B-A3B-UD-Q5_K_XL-MT | tool-eval-bench | -   | -        | SKIP (skipped: smoke failed)
+litellm.thing.wg0    | rtx5090:Qwen4-35B-A3B-UD-Q5_K_XL-MT | llmprobe       | -   | -        | SKIP (skipped: smoke failed)
+------------------------------------------------------------------------------------------
+Total: 24   OK: 20   FAIL: 1   SKIP: 3
