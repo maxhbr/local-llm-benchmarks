@@ -120,6 +120,13 @@
     .badge.good { color: #052e1a; background: var(--good); }
     .badge.warn { color: #3b2705; background: var(--warn); }
     .badge.bad  { color: #3b0a0a; background: var(--bad); }
+    /* Harness-poisoned: the benchmark container's own toolchain was broken
+       (e.g. jest/rust missing), so this FAIL is invalid — not model capability.
+       Magenta to read as "measurement error", not red "the model failed". */
+    .badge.poison { color: #3b0716; background: #e879f9; }
+    .pill.poison { color: #f0abfc; border-color: #701a75; }
+    th.harness-poisoned .colname::after { content: " ⚠︎poisoned";
+      color: #e879f9; font-size: 10px; white-space: nowrap; }
     .badge.zero { color: var(--muted); background: var(--panel-2); border: 1px solid var(--border); }
     /* Per-test matrix: model pass-rate as a second header line, and the
        per-test pass-rate in the sticky row label. */
@@ -146,6 +153,7 @@
     .overview-note { color: var(--muted); font-size: 13px; line-height: 1.5; }
     .overview-missing { color: var(--muted); }
     .overview-partial { color: var(--warn); margin-left: 2px; }
+    .overview-poison { color: #e879f9; margin-left: 2px; font-weight: bold; }
     #overviewTable .overview-groups th { position: static; text-align: center;
       color: var(--accent); border-left: 1px solid var(--border); font-size: 12px; }
     #overviewTable th button { background: none; border: 0; color: inherit;
@@ -485,6 +493,11 @@
         the same run the per-test matrix shows. “Affected tests” counts test cases with at least one
         signal; a test that still passed counts as unaffected in the impact column. Signals are
         per-try counts (a test gets 2 tries), so they can exceed the number of affected tests.
+        <strong>“broken toolchain”</strong> is different in kind: the benchmark <em>container itself</em>
+        was broken (e.g. <code>jest: not found</code>, a broken rust linker env), so those FAILs
+        are invalid measurements — the 2026-12-09 effort runs lost every javascript and rust
+        exercise this way. Runs carrying it are flagged ⚠harness everywhere and must not be
+        compared to healthy runs.
         Uses only the most complete run per model folder — re-run “benchmarks.update.sh” after new runs.</p>
       <div class="kpis" id="aeKpis"></div>
       <div class="controls">
@@ -1655,13 +1668,32 @@
       return typeof last.test_cases === "number" ? last.test_cases : d.rows.length;
     }
 
+    // Harness-health info for one benchmark dataset (its rows are the
+    // cumulative snapshots of one run; the LAST row carries the final counts).
+    // Returns null for healthy runs or older computed.yaml without the fields.
+    // `poisoned` counts tests whose FAIL was caused by a broken benchmark
+    // container — e.g. the 2026-12-09 runs where every javascript exercise died
+    // with "sh: 1: jest: not found" and every rust one with a broken toolchain:
+    // the model could never pass those, so the run's pass rates are invalid.
+    function harnessInfoOf(d) {
+      const last = d.rows[d.rows.length - 1];
+      if (!last) return null;
+      const n = Number(last.harness_poisoned_tests);
+      if (!Number.isFinite(n) || n <= 0) return null;
+      return { poisoned: n };
+    }
+    function harnessLabel(d) {
+      const h = harnessInfoOf(d);
+      return h ? ` ⚠harness(${h.poisoned})` : "";
+    }
+
     function buildPassDatasets(metric, minTasks) {
       return filteredDatasets()
         .filter(d => tasksOf(d) >= minTasks)
         .map(d => {
           const tasks = tasksOf(d);
           const base = `${d.folder} / ${d.baseName}`;
-          const label = `${base}  [${tasks}]`;
+          const label = `${base}  [${tasks}]${harnessLabel(d)}`;
           const color = dimC(colorFor(base), dimmedDataset(d));
           return {
             label,
@@ -1683,7 +1715,7 @@
       filteredDatasets().filter(d => tasksOf(d) >= minTasks).forEach(d => {
         const tasks = tasksOf(d);
         const base = `${d.folder} / ${d.baseName}`;
-        const label = `${base}  [${tasks}]`;
+        const label = `${base}  [${tasks}]${harnessLabel(d)}`;
         const dim = dimmedDataset(d);
         const stroke = dimC(colorFor(base), dim);
         // translucent fill: hsl -> hsla
@@ -1746,7 +1778,7 @@
       filteredDatasets().filter(d => tasksOf(d) >= minTasks).forEach(d => {
         const tasks = tasksOf(d);
         const base = `${d.folder} / ${d.baseName}`;
-        const label = `${base}  [${tasks}]`;
+        const label = `${base}  [${tasks}]${harnessLabel(d)}`;
         const dim = dimmedDataset(d);
         const stroke = dimC(colorFor(base), dim);
         // translucent fill: hsl -> hsla
@@ -2667,6 +2699,7 @@
           meta.data.forEach((bar, i) => {
             const theo = ds.theoretical[i];
             const eff = ds.effective ? ds.effective[i] : null;
+            const poison = ds.harnessPoisoned ? ds.harnessPoisoned[i] : null;
             const val = ds.data[i];
             if (val == null) return;
             const y = bar.y;
@@ -2702,6 +2735,17 @@
                 ctx.stroke();
               }
             }
+            // harness-poisoned run: magenta strip drawn ACROSS the whole bar
+            // — the measurement itself is invalid, so the entire value (not
+            // just a gap) is flagged, matching the ⚠harness(N) label suffix.
+            if (poison != null && poison > 0 && Number.isFinite(h) && h > 2) {
+              ctx.strokeStyle = "rgba(232,121,249,0.95)";
+              ctx.lineWidth = 1;
+              ctx.setLineDash([3, 3]);
+              ctx.strokeRect(bar.x + 0.5, y - h / 2 + 0.5,
+                Math.max(2, bar.width - 1), Math.max(2, h - 1));
+              ctx.setLineDash([]);
+            }
           });
           ctx.restore();
         });
@@ -2715,9 +2759,10 @@
       const allItems = filteredDatasets().map(d => {
         const last = d.rows[d.rows.length - 1] || {};
         const tasks = typeof last.test_cases === "number" ? last.test_cases : d.rows.length;
+        const harness = harnessInfoOf(d);
         return {
           baseName: `${d.folder} / ${d.baseName}`,
-          name: `${d.folder} / ${d.baseName}  [${tasks}]`,
+          name: `${d.folder} / ${d.baseName}  [${tasks}]${harness ? ` ⚠harness(${harness.poisoned})` : ""}`,
           dim: dimmedDataset(d),
           tasks,
           pass_rate_1: typeof last.pass_rate_1 === "number" ? last.pass_rate_1 : 0,
@@ -2726,6 +2771,7 @@
             ? last.theoretical_pass_rate_2 : null,
           effective_pass_rate_2: typeof last.effective_pass_rate_2 === "number"
             ? last.effective_pass_rate_2 : null,
+          harness_poisoned: harness ? harness.poisoned : null,
         };
       });
       const items = allItems.filter(i => i.tasks >= minTasks);
@@ -2748,6 +2794,7 @@
       const data2 = items.map(i => i.pass_rate_2);
       const theoretical = items.map(i => i.theoretical_pass_rate_2);
       const effective = items.map(i => i.effective_pass_rate_2);
+      const harnessPoisoned = items.map(i => i.harness_poisoned);
 
       if (chartPtable) chartPtable.destroy();
       chartPtable = new Chart(document.getElementById("chartPtable"), {
@@ -2765,6 +2812,7 @@
               data: data2,
               theoretical,
               effective,
+              harnessPoisoned,
               backgroundColor: items.map(i => dimC("rgba(94,196,143,0.7)", i.dim)),
               borderColor: items.map(i => dimC("rgba(94,196,143,1)", i.dim)),
               borderWidth: 1 },
@@ -2793,6 +2841,10 @@
                     }
                     if (typeof e === "number" && e > ctx.parsed.x) {
                       extra.push(`effective (completed runs): ${e.toFixed(1)}%`);
+                    }
+                    const hp = items[ctx.dataIndex]?.harness_poisoned;
+                    if (typeof hp === "number" && hp > 0) {
+                      extra.push(`⚠ ${hp} test(s) failed due to a BROKEN HARNESS (container toolchain) — results not comparable`);
                     }
                     return extra.length ? `${v}  (${extra.join(", ")})` : v;
                   }
@@ -3520,8 +3572,14 @@
             const sm = shortModel(c);
             const pill = c.bench === "aider-diff"
               ? ` <span class="pill">diff</span>` : "";
-            const tip = `${c.folder} / ${c.bench} · edit ${c.edit_format || "?"} · run ${c.run_dir} · ${c.num_tests_run} tests · ${Math.round(colRate[c.column_id] * 100)}% pass`;
-            return `<th class="${colDim(c) ? "dim" : ""}" title="${esc(tip)}"><span class="colname">${esc(sm)}${pill}</span><span class="colrate">${Math.round(colRate[c.column_id] * 100)}%</span></th>`;
+            const poisoned = (c.harness_poisoned_tests || 0) > 0;
+            const poisonPill = poisoned
+              ? ` <span class="pill poison" title="${
+                  esc("BROKEN HARNESS: " + c.harness_poisoned_tests
+                    + " test(s) in this run failed because the benchmark container's toolchain was broken — their FAILs are invalid, not model capability.")
+                }">⚠harness</span>` : "";
+            const tip = `${c.folder} / ${c.bench} · edit ${c.edit_format || "?"} · run ${c.run_dir} · ${c.num_tests_run} tests · ${Math.round(colRate[c.column_id] * 100)}% pass${poisoned ? ` · ⚠ ${c.harness_poisoned_tests} tests poisoned by broken container toolchain` : ""}`;
+            return `<th class="${colDim(c) ? "dim" : ""}${poisoned ? " harness-poisoned" : ""}" title="${esc(tip)}"><span class="colname">${esc(sm)}${pill}${poisonPill}</span><span class="colrate">${Math.round(colRate[c.column_id] * 100)}%</span></th>`;
           }),
           "</tr></thead>"].join("");
 
@@ -3555,6 +3613,12 @@
             const v = cell[metric];
             const tip = `${v ? "PASS" : "FAIL"} (try ${cell.n ?? "?"}: p1=${cell.p1} p2=${cell.p2})`;
             if (v) return `<td${dc}><span class="badge good" title="${tip}">✓</span></td>`;
+            if (cell.harness) {
+              const names = Object.entries(cell.harness)
+                .map(([s, n]) => `${s} ×${n}`).join(", ");
+              const htip = `POISONED FAIL — the container's toolchain was broken while running this test (${esc(names)}), so the model never got a fair shot. NOT a model-capability signal.`;
+              return `<td${dc}><span class="badge poison" title="${htip}">☣</span></td>`;
+            }
             if (cell.err) return `<td${dc}><span class="badge warn" title="${esc(tip + " · exec errors: " + (cell.errd || "yes"))}">⚠</span></td>`;
             return `<td${dc}><span class="badge bad" title="${tip}">✗</span></td>`;
           }).join("");
@@ -3580,8 +3644,14 @@
             const cell = r.results[c.column_id];
             return m + (cell && cell.err && cell[metric] !== true ? 1 : 0);
           }, 0), 0);
+        const poisoned = rows.reduce((n, r) =>
+          n + cols.reduce((m, c) => {
+            const cell = r.results[c.column_id];
+            return m + (cell && cell.harness && cell[metric] !== true ? 1 : 0);
+          }, 0), 0);
         document.getElementById("aptStatus").textContent =
           `${rows.length} rows · ${cols.length} models · ${passing}/${ran} cells passing · ${execErr} exec errors`
+          + (poisoned ? ` · ⚠ ${poisoned} POISONED cells (broken container toolchain — FAILs are invalid, not model capability)` : "")
           + hlSuffix(cols.filter(c => !colDim(c)).length);
       }
 
@@ -3602,6 +3672,8 @@
           tip: "The applied edit produced code with syntax errors. The model wrote broken code that still counted as a valid edit." },
         { key: "timeout",       label: "test timeouts",
           tip: "The exercise test suite timed out (hang, infinite loop, or a too-slow server)." },
+        { key: "toolchain",     label: "broken toolchain",
+          tip: "The benchmark container's own toolchain was broken while running this test (e.g. 'jest: not found' or a broken rust linker env). The FAIL is INVALID — the model could never pass it; not a model-capability signal. Runs with this signal are not comparable to healthy runs." },
       ];
       // Columns visible under the current global GPU + quant + text filter,
       // narrowed by this tab's own controls (min tasks + free-text filter).
@@ -3650,7 +3722,14 @@
           for (const c of cols) {
             const cell = r.results[c.column_id];
             if (!cell) continue;
-            const errs = cell.errs || {};
+            const errs = { ...(cell.errs || {}) };
+            // Harness-poisoned cells carry their own per-signature map —
+            // surface it as a distinct "toolchain" signal so these invalid
+            // FAILs show up in the KPIs/tables like any other error signal.
+            if (cell.harness) {
+              const n = Object.values(cell.harness).reduce((a, b) => a + b, 0);
+              errs.toolchain = (errs.toolchain || 0) + n;
+            }
             if (Object.keys(errs).length || cell.status === "error") {
               out.push({ r, c, cell, errs });
             }
@@ -3729,6 +3808,7 @@
           ["malformed responses", total.malformed || 0],
           ["syntax errors", total.syntax_error || 0],
           ["test timeouts", total.timeout || 0],
+          ["broken toolchain", (total.toolchain || 0) + (total.toolchain ? " (POISONED FAILs — invalid results)" : "")],
           ["no-result blocks", blockErr],
           ["passed anyway", passAfter + (cells.length ? " (" + Math.round(passAfter / cells.length * 100) + "%)" : "")],
         ];
@@ -3758,11 +3838,14 @@
               s.blocks++;
             }
             const keys = Object.keys(cell.errs || {});
-            if (cell.status === "error" || keys.length) {
+            const harnessN = cell.harness
+              ? Object.values(cell.harness).reduce((a, b) => a + b, 0) : 0;
+            if (cell.status === "error" || keys.length || harnessN) {
               s.affected++;
               if (cell.status === "error" || cell[metric] !== true) s.affectedFail++;
-              const total = keys.reduce((n, k) => n + cell.errs[k], 0);
+              const total = keys.reduce((n, k) => n + cell.errs[k], 0) + harnessN;
               for (const k of keys) s.signals[k] = (s.signals[k] || 0) + cell.errs[k];
+              if (harnessN) s.signals.toolchain = (s.signals.toolchain || 0) + harnessN;
               if (cell.status === "error") s.signals.no_result = (s.signals.no_result || 0) + 1;
               s.topTests.push({ rid: r.row_id, total });
             }
@@ -3896,12 +3979,19 @@
             const cell = r.results[c.column_id];
             if (!cell) continue;
             const keys = Object.keys(cell.errs || {});
-            if (cell.status === "error" || keys.length) {
+            const harnessN = cell.harness
+              ? Object.values(cell.harness).reduce((a, b) => a + b, 0) : 0;
+            if (cell.status === "error" || keys.length || harnessN) {
               facts.models++;
               for (const [k, v] of Object.entries(cell.errs || {})) {
                 facts.sig[k] = (facts.sig[k] || 0) + v;
                 facts.total += v;
                 (facts.sigModels[k] = facts.sigModels[k] || []).push(shortModel(c));
+              }
+              if (harnessN) {
+                facts.sig.toolchain = (facts.sig.toolchain || 0) + harnessN;
+                facts.total += harnessN;
+                (facts.sigModels.toolchain = facts.sigModels.toolchain || []).push(shortModel(c));
               }
               if (cell.status === "error") facts.total += 1;
               const n = keys.reduce((m, k) => m + cell.errs[k], 0);
@@ -3947,7 +4037,14 @@
       // ---- optional appended matrix: test × model signal counts ----
       function aeCellMatrix(cols, rows) {
         const head = `<thead><tr><th class="rowkey">test case</th>` +
-          cols.map(c => `<th class="${colDim(c) ? "dim" : ""}" title="${esc(c.folder + " / " + c.bench + " · run " + c.run_dir)}">${esc(shortModel(c))}</th>`).join("") +
+          cols.map(c => {
+            const poisoned = (c.harness_poisoned_tests || 0) > 0;
+            const cls = (colDim(c) ? "dim" : "") + (poisoned ? " harness-poisoned" : "");
+            const tip = c.folder + " / " + c.bench + " · run " + c.run_dir
+              + (poisoned ? ` · ⚠ ${c.harness_poisoned_tests} tests poisoned by broken container toolchain` : "");
+            return `<th class="${cls}" title="${esc(tip)}">${esc(shortModel(c))}`
+              + (poisoned ? ` <span class="pill poison">⚠harness</span>` : "") + `</th>`;
+          }).join("") +
           `</tr></thead>`;
         const body = "<tbody>" + rows.map(r => {
           const tds = cols.map(c => {
@@ -3956,6 +4053,11 @@
             if (!cell) return `<td${cls}></td>`;
             if (cell.status === "error") {
               return `<td${cls}><span class="badge zero" title="test block produced no outcome">E</span></td>`;
+            }
+            if (cell.harness && cell.p2 !== true) {
+              const names = Object.entries(cell.harness)
+                .map(([s, n]) => `${s} ×${n}`).join(", ");
+              return `<td${cls}><span class="badge poison" title="${esc("BROKEN HARNESS: " + names + " — FAIL is invalid, not model capability")}">☣</span></td>`;
             }
             const keys = Object.keys(cell.errs || {});
             if (!keys.length) return `<td${cls}></td>`;
@@ -3966,7 +4068,7 @@
           }).join("");
           return `<tr><td class="rowkey">${esc(r.row_id)}</td>${tds}</tr>`;
         }).join("") + "</tbody>";
-        const cap = `<p class="llmp-note" style="margin-top: 24px;">test case × model — cell = total error-signal count on that test; E = no outcome at all. Hover a cell for the breakdown and outcome.</p>`;
+        const cap = `<p class="llmp-note" style="margin-top: 24px;">test case × model — cell = total error-signal count on that test; E = no outcome at all; ☣ magenta = the container's toolchain was broken for that test (poisoned FAIL — invalid, not model capability). Hover a cell for the breakdown and outcome.</p>`;
         return cap + `<table class="grid">${head}${body}</table>`;
       }
 

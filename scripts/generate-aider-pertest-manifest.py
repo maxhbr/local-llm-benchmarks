@@ -56,7 +56,9 @@ Output (two files):
         java/satellite,java,satellite,FAIL,PASS,,ERR,...
     Cell values: ``PASS`` (passed on any try), ``FAIL`` (ran, never passed),
     ``EXEC`` (ran, never passed, but the execution had errors / malformed
-    responses / timeouts / exhausted context), ``ERR`` (error/no outcomes),
+    responses / timeouts / exhausted context), ``POISONED`` (ran, never
+    passed, and the container's own toolchain was broken — the FAIL is
+    invalid, not a model capability), ``ERR`` (error/no outcomes),
     empty (not run by that model).
 
 Usage:
@@ -79,6 +81,30 @@ from typing import Any
 ANSI_RE = re.compile(r'\x1b\[[0-9;]*m')
 RESULTS_RE = re.compile(r'^results:\s*$', re.MULTILINE)
 TESTDIR_RE = re.compile(r'/(\w+)/exercises/practice/([^/]+)')
+
+# Harness-failure signatures: lines the *benchmark container's own toolchain*
+# printed while executing a test — not the model's chatter about them (the
+# model often quotes the error while trying to "fix" it). Such lines mean the
+# exercise could never pass regardless of the code the model wrote, so the
+# cell is poisoned: its FAIL must not be counted as a model capability.
+# Observed in the wild (2026-12-09 effort runs): broken jest install and a
+# broken rust toolchain inside the container.
+HARNESS_SIGNATURES = (
+    'sh: 1: jest: not found',
+    'error: failed to join paths from `$LD_LIBRARY_PATH`',
+)
+
+
+def count_harness_signatures(content: str, sigs: tuple[str, ...] = HARNESS_SIGNATURES) -> dict[str, int]:
+    """Count real toolchain-failure lines (anchored at line start) per
+    signature. The anchor skips the model quoting the error message in its
+    reply, which is indented or prose-wrapped and so never matches at column
+    zero. The line may continue past the signature (e.g. '... together'), so
+    only the start is anchored."""
+    counts: dict[str, int] = {}
+    for sig in sigs:
+        counts[sig] = len(re.findall(r'(?m)^' + re.escape(sig), content))
+    return counts
 
 BENCH_TYPES = ('aider', 'aider-diff')
 
@@ -149,16 +175,23 @@ def list_run_dirs(benchmark_dir: str, bench_type: str) -> list[str]:
     return [os.path.join(bench_dir, d) for d in subdirs]
 
 
-def parse_run_log(path: str) -> tuple[dict[str, dict[str, Any]], str | None, str | None]:
-    """Parse one ``run.log`` into ``{row_id: cell}`` plus the run's model/edit_format.
+def parse_run_log(path: str) -> tuple[dict[str, dict[str, Any]], str | None, str | None, dict[str, int]]:
+    """Parse one ``run.log`` into ``{row_id: cell}`` plus the run's
+    model/edit_format and whole-run harness-signature counts.
 
     A *cell* is ``{"p1": bool|None, "p2": bool|None, "n": int|None, "status": str}``.
     ``status`` is ``"ran"`` or ``"error"``. Rows are keyed on ``<lang>/<exercise>``;
     when ``testdir`` does not match the practice-exercise path the row falls back
     to the bare ``testcase`` (and is flagged by the caller via ``fallback_keys``).
 
-    Returns ``(rows, model, edit_format)`` where ``model``/``edit_format`` come
-    from the first parseable block (the run's ground truth).
+    Harness-failure attribution: each ``results:`` block is preceded by that
+    test's execution output, so harness-signature lines between the previous
+    block and this block belong to THIS test. Such a cell gets
+    ``"harness": {signature: count}``, marking its FAIL as invalid (the
+    container's toolchain was broken — the model could never pass it).
+
+    Returns ``(rows, model, edit_format, harness_total)`` where ``model``/
+    ``edit_format`` come from the first parseable block (the run's ground truth).
     """
     with open(path, 'r', encoding='utf-8', errors='replace') as f:
         content = strip_ansi(f.read())
@@ -167,8 +200,18 @@ def parse_run_log(path: str) -> tuple[dict[str, dict[str, Any]], str | None, str
     rows: dict[str, dict[str, Any]] = {}
     model: str | None = None
     edit_format: str | None = None
+    harness_total: dict[str, int] = {}
 
-    for m in RESULTS_RE.finditer(content):
+    # Signature hits between two consecutive results: markers belong to the
+    # test case of the LATER marker (its execution output precedes it).
+    markers = list(RESULTS_RE.finditer(content))
+    for idx, m in enumerate(markers):
+        span_start = 0 if idx == 0 else markers[idx - 1].end()
+        span = content[span_start:m.start()]
+        span_counts = {s: len(re.findall(r'(?m)^' + re.escape(s), span))
+                       for s in HARNESS_SIGNATURES}
+        span_hits = {s: n for s, n in span_counts.items() if n > 0}
+
         brace = content.find('{', m.end())
         if brace < 0:
             continue
@@ -212,6 +255,10 @@ def parse_run_log(path: str) -> tuple[dict[str, dict[str, Any]], str | None, str
                 cell['errd'] = ', '.join(problem)
                 # per-signal counts for the error analysis tab
                 cell['errs'] = exec_signals(obj)
+        if span_hits:
+            cell['harness'] = span_hits
+            for s, n2 in span_hits.items():
+                harness_total[s] = harness_total.get(s, 0) + n2
         rows[row_id] = cell
 
         if model is None:
@@ -219,37 +266,37 @@ def parse_run_log(path: str) -> tuple[dict[str, dict[str, Any]], str | None, str
         if edit_format is None:
             edit_format = obj.get('edit_format')
 
-    return rows, model, edit_format
+    return rows, model, edit_format, harness_total
 
 
 def choose_best_run(run_dirs: list[str], skipped: list[str], label: str
-                    ) -> tuple[str, dict[str, dict[str, Any]], str, str, str] | None:
+                    ) -> tuple[str, dict[str, dict[str, Any]], str, str, str, dict[str, int]] | None:
     """Parse every run dir and pick the one with the most parsed test-case
     blocks (most complete); ties break to the newest (lexicographically largest
     timestamp dir name). Returns ``(run_dir, rows, run_dir_name, model,
-    edit_format)`` or ``None`` when no run parsed any block."""
-    candidates: list[tuple[int, str, dict[str, dict[str, Any]], str, str, str]] = []
+    edit_format, harness_total)`` or ``None`` when no run parsed any block."""
+    candidates = []
     for rd in run_dirs:
         log = os.path.join(rd, 'run.log')
         if not os.path.isfile(log):
             skipped.append(f"{label}: missing run.log in {os.path.basename(rd)}")
             continue
         try:
-            rows, model, edit_format = parse_run_log(log)
+            rows, model, edit_format, harness_total = parse_run_log(log)
         except Exception as e:  # noqa: BLE001
             skipped.append(f"{label}/{os.path.basename(rd)}: {e}")
             continue
         if not rows:
             skipped.append(f"{label}/{os.path.basename(rd)}: no per-test blocks")
             continue
-        candidates.append((len(rows), os.path.basename(rd), rows, rd, model or '', edit_format or ''))
+        candidates.append((len(rows), os.path.basename(rd), rows, rd, model or '', edit_format or '', harness_total))
 
     if not candidates:
         return None
     # most blocks first, then newest timestamp
     candidates.sort(key=lambda c: (c[0], c[1]), reverse=True)
-    _count, name, rows, run_dir, model, edit_format = candidates[0]
-    return run_dir, rows, name, model, edit_format
+    _count, name, rows, run_dir, model, edit_format, harness_total = candidates[0]
+    return run_dir, rows, name, model, edit_format, harness_total
 
 
 def build_manifest(root: str) -> dict[str, Any]:
@@ -269,7 +316,7 @@ def build_manifest(root: str) -> dict[str, Any]:
         best = choose_best_run(run_dirs, skipped, label)
         if best is None:
             continue
-        run_dir, rows, run_dir_name, model, edit_format = best
+        run_dir, rows, run_dir_name, model, edit_format, harness_total = best
         column_id = f"{folder}|{bench_type}"
 
         # detect fallback-keyed rows (no lang/ prefix)
@@ -285,6 +332,10 @@ def build_manifest(root: str) -> dict[str, Any]:
             'model': model,
             'run_dir': run_dir_name,
             'num_tests_run': len(rows),
+            # harness-failure signals for the run as a whole: per-signature
+            # counts, and how many test cells carry a poisoned (invalid) FAIL
+            'harness_total': harness_total,
+            'harness_poisoned_tests': sum(1 for c in rows.values() if c.get('harness')),
         })
         column_cells.append((column_id, rows))
 
@@ -342,6 +393,8 @@ def write_csv(manifest: dict[str, Any], path: str) -> None:
                     line.append('')
                 elif cell['status'] == 'error':
                     line.append('ERR')
+                elif cell.get('harness') and cell['p2'] is not True:
+                    line.append('POISONED')
                 elif cell['p2']:
                     line.append('PASS')
                 elif cell.get('err'):
