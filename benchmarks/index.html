@@ -2694,8 +2694,6 @@
           if (!ds.theoretical) return;
           const meta = chart.getDatasetMeta(dsIdx);
           ctx.save();
-          ctx.strokeStyle = "rgba(230,230,230,0.85)";
-          ctx.lineWidth = 1;
           meta.data.forEach((bar, i) => {
             const theo = ds.theoretical[i];
             const eff = ds.effective ? ds.effective[i] : null;
@@ -2708,6 +2706,9 @@
             const x1 = xScale.getPixelForValue(val);     // end of the pass_rate_2 bar
             if (theo != null && theo > val) {
               const x2 = xScale.getPixelForValue(theo);  // theoretical value
+              ctx.strokeStyle = "rgba(230,230,230,0.85)";
+              ctx.lineWidth = 1;
+              ctx.setLineDash([]);
               ctx.beginPath();
               ctx.moveTo(x1, y); ctx.lineTo(x2, y);        // whisker stem
               if (cap > 0) {
@@ -2722,14 +2723,15 @@
               const x3 = xScale.getPixelForValue(eff);
               const cap2 = Math.min(2 * cap + 1, h / 2 - 0.5);
               if (cap2 > 0) {
-                ctx.strokeStyle = "rgba(255,179,71,0.95)";
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.moveTo(x3, y - cap2); ctx.lineTo(x3, y + cap2);
-                ctx.stroke();
-                // glow halo: short translucent segments extending past the core tick
+                // glow halo first (under the core tick), extending past it
                 ctx.strokeStyle = "rgba(255,179,71,0.30)";
                 ctx.lineWidth = 6;
+                ctx.setLineDash([]);
+                ctx.beginPath();
+                ctx.moveTo(x3, y - cap2 - 2); ctx.lineTo(x3, y + cap2 + 2);
+                ctx.stroke();
+                ctx.strokeStyle = "rgba(255,179,71,0.95)";
+                ctx.lineWidth = 2;
                 ctx.beginPath();
                 ctx.moveTo(x3, y - cap2); ctx.lineTo(x3, y + cap2);
                 ctx.stroke();
