@@ -1,0 +1,21 @@
+==========================================================================================
+RUN SUMMARY  (20261211-085809)
+==========================================================================================
+Endpoint             | Model                               | Benchmark      | rc  | dur(s)   | status
+------------------------------------------------------------------------------------------
+litellm.thing.wg0    | gfx1151:ROCm0:Qwen4-35B-A3B-ggml-Q8 | smoke          | 0   | 0.0      | OK
+litellm.thing.wg0    | gfx1151:ROCm0:Qwen4-35B-A3B-ggml-Q8 | llama-benchy   | 0   | 0.0      | OK
+litellm.thing.wg0    | gfx1151:ROCm0:Qwen4-35B-A3B-Q8_0    | smoke          | 0   | 0.0      | OK
+litellm.thing.wg0    | gfx1151:ROCm0:Qwen4-35B-A3B-Q8_0    | llama-benchy   | 0   | 0.0      | OK
+litellm.thing.wg0    | gfx1151:ROCm0:Qwen4-35B-A3B-Q8_0-MT | smoke          | 1   | 60.1     | FAIL (TimeoutError: timed out)
+litellm.thing.wg0    | gfx1151:ROCm0:Qwen4-35B-A3B-Q8_0-MT | llama-benchy   | -   | -        | SKIP (skipped: smoke failed)
+litellm.thing.wg0    | gfx1151:ROCm0:Qwen4-35B-A3B-UD-IQ4_ | smoke          | 0   | 32.7     | OK
+litellm.thing.wg0    | gfx1151:ROCm0:Qwen4-35B-A3B-UD-IQ4_ | llama-benchy   | 0   | 1072.7   | OK
+litellm.thing.wg0    | gfx1151:ROCm0:Qwen4-35B-A3B-UD-IQ4_ | smoke          | 0   | 14.5     | OK
+litellm.thing.wg0    | gfx1151:ROCm0:Qwen4-35B-A3B-UD-IQ4_ | llama-benchy   | 0   | 942.3    | OK
+litellm.thing.wg0    | gfx1151:ROCm0:Qwen4-35B-A3B-UD-Q5_K | smoke          | 0   | 24.1     | OK
+litellm.thing.wg0    | gfx1151:ROCm0:Qwen4-35B-A3B-UD-Q5_K | llama-benchy   | 0   | 1098.3   | OK
+litellm.thing.wg0    | gfx1151:ROCm0:Qwen4-35B-A3B-UD-Q5_K | smoke          | 0   | 14.7     | OK
+litellm.thing.wg0    | gfx1151:ROCm0:Qwen4-35B-A3B-UD-Q5_K | llama-benchy   | 0   | 981.5    | OK
+------------------------------------------------------------------------------------------
+Total: 14   OK: 12   FAIL: 1   SKIP: 1
