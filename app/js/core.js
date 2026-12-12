@@ -82,6 +82,15 @@ document.querySelectorAll(".tab-section .tab-group").forEach(hdr => {
   if (group) setGroupOpen(group);
 }
 
+// Escape a string for interpolation into HTML text or a quoted attribute.
+// Escapes the five characters that can break out of either context; panels must
+// use this rather than rolling their own (they had four subtly different copies).
+function esc(value) {
+  if (value === null || value === undefined) return "";
+  return String(value).replace(/[&<>"']/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
 // --- Deterministic color from string ---
 function colorFor(name) {
   let h = 0;

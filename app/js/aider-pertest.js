@@ -25,23 +25,14 @@ window.AiderPerTest = (function () {
 
   // GPU/quant for a column, mirroring the aider-dataset helpers: model field
   // first (has the "openai/<host>:" prefix), folder dash-prefix as fallback.
-  function gpuOf(c) {
-    const m = gpuFromModel(c.model);
-    if (m !== "other") return m;
-    const seg = String(c.folder || "").split("-")[0];
-    return KNOWN_GPUS.includes(seg) ? seg : "other";
-  }
-  function bitsOf(c) {
-    return bitsFromName(c.model) ?? bitsFromName(c.folder);
-  }
   // Columns visible under the current global GPU + quant + text filter.
   function viewColumns() {
     return COLS.filter(c =>
-      gpuMatches(gpuOf(c)) && bitsMatch(bitsOf(c))
+      gpuMatches(gpuFromDataset(c)) && bitsMatch(bitsFromDataset(c))
       && textMatches(c.model, c.folder, c.bench));
   }
   // Columns outside the highlight selection are greyed out, not hidden.
-  const colDim = (c) => dimmed(gpuOf(c), bitsOf(c), c.model, c.folder, c.bench);
+  const colDim = (c) => dimmed(gpuFromDataset(c), bitsFromDataset(c), c.model, c.folder, c.bench);
 
   // Pretty short model label: strip openai/<host>: prefix (same as loadAll).
   function shortModel(c) {
@@ -602,11 +593,6 @@ window.AiderPerTest = (function () {
     return cap + `<table class="grid">${head}${body}</table>`;
   }
 
-  function esc(s) {
-    return String(s == null ? "" : s)
-      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
 
   function wireListeners() {
     ["aptMetric", "aptMinTasks", "aptMinPass", "aptLang", "aptHideFull", "aptHideEmpty", "aptFilter"]

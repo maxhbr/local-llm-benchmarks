@@ -47,18 +47,13 @@ window.AgentBench = (function () {
     if (!host) return "";
     return `<span class="pill host-${host}">${host}</span>`;
   }
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, c => (
-      { "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]
-    ));
-  }
   function errCell(errs) {
     if (!errs || !errs.length) return "—";
     const counts = new Map();
     for (const e of errs) counts.set(e, (counts.get(e) ?? 0) + 1);
     const summary = `${errs.length} error${errs.length === 1 ? "" : "s"}`;
     const items = [...counts.entries()]
-      .map(([e, n]) => `<li>${n > 1 ? `<b>×${n}</b> ` : ""}${escapeHtml(e)}</li>`)
+      .map(([e, n]) => `<li>${n > 1 ? `<b>×${n}</b> ` : ""}${esc(e)}</li>`)
       .join("");
     return `<details class="errcell"><summary>${summary}</summary><ul>${items}</ul></details>`;
   }
@@ -102,7 +97,7 @@ window.AgentBench = (function () {
   const LB_COLS = [
     { key: "ts",    label: "when",  render: r => r.ts ? r.ts.replace("T", " ") : r.run },
     { key: "host",  label: "host",  render: r => hostPill(r.host) },
-    { key: "model", label: "model", render: r => escapeHtml(r.model) },
+    { key: "model", label: "model", render: r => esc(r.model) },
     { key: "final_success_rate",   label: "final%", num: true, render: r => rateBadge(r.final_success_rate) },
     { key: "json_valid_rate",      label: "json%",  num: true, render: r => rateBadge(r.json_valid_rate) },
     { key: "tool_name_ok_rate",    label: "tool%",  num: true, render: r => rateBadge(r.tool_name_ok_rate) },
@@ -168,7 +163,7 @@ window.AgentBench = (function () {
   // ---------- BEST PER MODEL ----------
   const BM_COLS = [
     { key: "host",  label: "host",  render: r => hostPill(r.host) },
-    { key: "model", label: "model", render: r => escapeHtml(r.model) },
+    { key: "model", label: "model", render: r => esc(r.model) },
     { key: "metric", label: "metric value", num: true, render: r => {
         const m = document.getElementById("abBmMetric").value;
         return m.endsWith("_rate") ? rateBadge(r[m]) : fmtNum(r[m], 1);
@@ -428,7 +423,7 @@ window.AgentBench = (function () {
   const RAW_COLS = [
     { label: "run",    render: r => `<a href="${RUN_BASE}${r.run}/scoreboard.txt">${r.run}</a>` },
     { label: "host",   render: r => hostPill(r.host) },
-    { label: "model",  render: r => escapeHtml(r.model) },
+    { label: "model",  render: r => esc(r.model) },
     { label: "schema", render: r => `<span class="pill">${r.schema}</span>` },
     { label: "n",      num: true, render: r => r.runs_n ?? "—" },
     { label: "final",  num: true, render: r => rateBadge(r.final_success_rate) },

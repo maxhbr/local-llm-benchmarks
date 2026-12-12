@@ -26,27 +26,18 @@ window.ToolEvalBench = (function () {
   // GPU comes from the run folder (e.g. rtx5090-vllm-dockerized-… or
   // gfx1151-Qwen3.8-…) — the reliable source — with the model field (which
   // carries a "<gpu>:" prefix for some backends) as a fallback.
-  function gpuOf(r) {
-    const m = gpuFromModel(r.model);
-    if (m !== "other") return m;
-    const seg = String(r.folder || "").split("-")[0];
-    return KNOWN_GPUS.includes(seg) ? seg : "other";
-  }
-  function bitsOf(r) {
-    return bitsFromName(r.model) ?? bitsFromName(r.folder);
-  }
   // Runs visible under the current global GPU + quant + text filter.
   function viewRuns() {
     return RUNS.filter(r =>
-      gpuMatches(gpuOf(r)) && bitsMatch(bitsOf(r))
+      gpuMatches(gpuFromDataset(r)) && bitsMatch(bitsFromDataset(r))
       && textMatches(r.model, r.folder, r.meta && r.meta.run_name));
   }
   // Runs outside the highlight selection are greyed out, not hidden.
   const runDim = (r) =>
-    dimmed(gpuOf(r), bitsOf(r), r.model, r.folder, r.meta && r.meta.run_name);
+    dimmed(gpuFromDataset(r), bitsFromDataset(r), r.model, r.folder, r.meta && r.meta.run_name);
   // Dimmed for a reason other than the graphics card (frontier barriers).
   const runDimNonGpu = (r) =>
-    dimmedNonGpu(bitsOf(r), r.model, r.folder, r.meta && r.meta.run_name);
+    dimmedNonGpu(bitsFromDataset(r), r.model, r.folder, r.meta && r.meta.run_name);
 
   // ---- formatting helpers ----
   function fmtNum(v, digits = 2) {
@@ -54,13 +45,8 @@ window.ToolEvalBench = (function () {
     if (typeof v !== "number") return String(v);
     return v.toFixed(digits);
   }
-  function esc(s) {
-    return String(s == null ? "" : s)
-      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
   function gpuPill(r) {
-    const g = gpuOf(r);
+    const g = gpuFromDataset(r);
     return g !== "other" ? `<span class="pill host-${g}">${g}</span>` : "";
   }
   // The run's alias: the friendly run_name the runner assigned (recorded in
@@ -186,7 +172,7 @@ window.ToolEvalBench = (function () {
     switch (key) {
       case "ts":              return r.ts || "";
       case "model":          return shortModel(r);
-      case "gpu":            return gpuOf(r);
+      case "gpu":            return gpuFromDataset(r);
       case "rating":         return r.report.final_score ?? -1; // sort by score
       case "points":         return r.report.total_points ?? -1;
       default:               return r.report[key] ?? r[key] ?? "";
@@ -395,7 +381,7 @@ window.ToolEvalBench = (function () {
       repVal(r, xKey) != null && repVal(r, yKey) != null);
     const byGpu = new Map();
     for (const r of rows) {
-      const g = gpuOf(r) || "(none)";
+      const g = gpuFromDataset(r) || "(none)";
       if (!byGpu.has(g)) byGpu.set(g, []);
       byGpu.get(g).push({ x: repVal(r, xKey), y: repVal(r, yKey), r });
     }
@@ -493,5 +479,5 @@ window.ToolEvalBench = (function () {
     if (currentTab === "teb-scatter") renderScatter();
   }
 
-  return { onTabActivated, load, refresh, getRuns: () => RUNS, gpus: () => RUNS.map(gpuOf) };
+  return { onTabActivated, load, refresh, getRuns: () => RUNS, gpus: () => RUNS.map(gpuFromDataset) };
 })();

@@ -13,14 +13,14 @@ window.LlmProbe = (function () {
   let sort = { key: "ts", dir: "desc" };
   let scatter = null;
   const el = id => document.getElementById(id);
-  const esc = value => String(value ?? "").replace(/[&<>"']/g, c =>
-    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const finite = value => typeof value === "number" && Number.isFinite(value);
   const fmt = (value, digits = 1) => finite(value) ? value.toLocaleString(undefined,
     { maximumFractionDigits: digits }) : "—";
   const pct = value => finite(value) ? `${fmt(value)}%` : "unmeasured";
   const alias = r => r.meta?.run_name || r.folder || r.model;
   const names = r => [r.model, r.folder, alias(r), r.host];
+  // Deliberately wider than core's gpuFromDataset: llmprobe records also record
+  // the target host, which can be the only GPU marker for a generic model id.
   const gpuOf = r => [gpuFromModel(r.model), gpuFromModel(r.folder),
     gpuFromModel(alias(r)), gpuFromHost(r.host)].find(g => g !== "other") || "other";
   const bitsOf = r => bitsFromName(r.model) ?? bitsFromName(alias(r)) ?? bitsFromName(r.folder);
