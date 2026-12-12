@@ -236,32 +236,45 @@ const gpuMatches = (gpu) => gpuMatchesRaw(gpu);
 let GPU_HI = null;
 
 const hiGpuMatch = (gpu) => GPU_HI == null || GPU_HI.has(gpu);
-// Any highlight control narrowed away from its default?
-const hiActive = () =>
+// Highlight controls that do not depend on the run date.
+const hiNonDateActive = () =>
   GPU_HI !== null || hiBitActive() || hiTextActive();
+// Any highlight control narrowed away from its default?
+const hiActive = () => hiNonDateActive() || hiDateActive();
 
 // True when a displayed (filter-passing) entry falls outside the highlight
-// selection — the renderers grey those out / fade them.
-function dimmed(gpu, bits, ...names) {
-  return hiActive()
-    && !(hiGpuMatch(gpu) && hiBitsMatch(bits) && hiTextMatch(...names));
+// selection — the renderers grey those out / fade them. `when` is the run's
+// recorded date; pass undefined when the caller has no run to judge (the
+// date control then does not apply), and "" for a run whose date is unknown
+// (which cannot be shown to be inside the selection, so it fades — the same
+// rule the date filter uses when it hides such rows).
+function dimmed(gpu, bits, when, ...names) {
+  if (hiNonDateActive()
+      && !(hiGpuMatch(gpu) && hiBitsMatch(bits) && hiTextMatch(...names))) return true;
+  return when !== undefined && hiDateActive() && !hiDateMatch(when);
 }
 const dimmedDataset = (d) =>
-  dimmed(gpuFromDataset(d), bitsFromDataset(d), d.model, d.baseName, d.folder);
+  dimmed(gpuFromDataset(d), bitsFromDataset(d), whenOfDataset(d),
+    d.model, d.baseName, d.folder);
+// No run behind a bare model name, so the date control does not apply.
 const dimmedModel = (model) =>
-  dimmed(gpuFromModel(model), bitsFromName(model), model);
+  dimmed(gpuFromModel(model), bitsFromName(model), undefined, model);
+// llama-benchy rows carry their own run date.
+const dimmedLlamaRow = (r) =>
+  dimmed(gpuFromModel(r.model), bitsFromName(r.model), whenOfLlamaRow(r), r.model);
 // Group-level (per graphics card) fading, e.g. for frontier barriers.
 const dimmedGpu = (gpu) => GPU_HI !== null && !GPU_HI.has(gpu);
 // Faded for a reason OTHER than the graphics card. Per-GPU frontier
 // barriers use this so a barrier is always computed over the same points
 // as without a highlight — the whole barrier is then faded when its GPU is
 // not highlighted, instead of changing shape.
-const dimmedNonGpu = (bits, ...names) =>
-  (hiBitActive() || hiTextActive())
-    && !(hiBitsMatch(bits) && hiTextMatch(...names));
+const dimmedNonGpu = (bits, when, ...names) =>
+  ((hiBitActive() || hiTextActive()) && !(hiBitsMatch(bits) && hiTextMatch(...names)))
+  || (when !== undefined && hiDateActive() && !hiDateMatch(when));
 const dimmedNonGpuDataset = (d) =>
-  dimmedNonGpu(bitsFromDataset(d), d.model, d.baseName, d.folder);
-const dimmedNonGpuModel = (model) => dimmedNonGpu(bitsFromName(model), model);
+  dimmedNonGpu(bitsFromDataset(d), whenOfDataset(d), d.model, d.baseName, d.folder);
+const dimmedNonGpuModel = (model) =>
+  dimmedNonGpu(bitsFromName(model), undefined, model);
 
 // Grey used for everything faded by the highlight.
 const DIM_COLOR = "rgba(140,148,160,0.35)";
@@ -387,6 +400,18 @@ function dateMatchesRaw(...candidates) {
   return stamps.some(t => t >= bound);
 }
 const dateMatches = (...candidates) => dateMatchesRaw(...candidates);
+
+// The highlight half: entries inside this bound stay sharp, older ones fade
+// instead of disappearing. Same day semantics as the filter.
+let HI_SINCE = null;
+const hiDateActive = () => HI_SINCE !== null;
+
+function hiDateMatch(...candidates) {
+  if (HI_SINCE === null) return true;
+  const bound = dayStart(HI_SINCE);
+  if (bound === null) return true;
+  return candidates.map(parseWhen).filter(t => t !== null).some(t => t >= bound);
+}
 
 // The run timestamp of each source, as the filter candidates.
 const whenOfDataset = (d) => d.when || (d.rows && (d.rows.at(-1)?.dirname || d.rows.at(-1)?.date));
@@ -592,12 +617,27 @@ function applyDateFilter() {
   renderAll();
 }
 
+// The highlight half of the same control: sets the fade bound only.
+function applyHiDateFilter() {
+  const input = document.getElementById("hdateFilter");
+  HI_SINCE = input.value && dayStart(input.value) !== null ? input.value : null;
+  input.classList.toggle("set", HI_SINCE !== null);
+  document.getElementById("hdateFilterClear").disabled = HI_SINCE === null;
+  renderAll();
+}
+
 (function () {
   const input = document.getElementById("dateFilter");
   const clear = document.getElementById("dateFilterClear");
   input.addEventListener("change", applyDateFilter);
   clear.addEventListener("click", () => { input.value = ""; applyDateFilter(); });
   clear.disabled = true;
+
+  const hiInput = document.getElementById("hdateFilter");
+  const hiClear = document.getElementById("hdateFilterClear");
+  hiInput.addEventListener("change", applyHiDateFilter);
+  hiClear.addEventListener("click", () => { hiInput.value = ""; applyHiDateFilter(); });
+  hiClear.disabled = true;
 })();
 
 function applyGpuFilter() {
@@ -1068,6 +1108,7 @@ function renderLlama() {
     model: r.model,
     value: r[metric],
     err: typeof r[errKey] === "number" ? r[errKey] : 0,
+    dim: dimmedLlamaRow(r),
   }));
 
   if (sort === "value-desc") items.sort((a, b) => b.value - a.value);
@@ -1075,12 +1116,12 @@ function renderLlama() {
   else items.sort((a, b) => a.model.localeCompare(b.model));
 
   statusEl2.textContent = `${items.length} models`
-    + hlSuffix(items.filter(i => !dimmedModel(i.model)).length);
+    + hlSuffix(items.filter(i => !i.dim).length);
 
   const labels = items.map(i => i.model);
   const data = items.map(i => i.value);
   const errors = items.map(i => i.err);
-  const colors = labels.map(m => dimC(colorFor(m), dimmedModel(m)));
+  const colors = items.map(i => dimC(colorFor(i.model), i.dim));
 
   if (chartLlama) chartLlama.destroy();
   chartLlama = new Chart(document.getElementById("chartLlama"), {
@@ -1144,15 +1185,19 @@ function renderLlamaGraph() {
 
   // group rows by model, then place each on the depth axis
   const byModel = new Map();
+  const dimmedRows = new Map(); // model -> every row outside the highlight
   for (const r of rows) {
     if (!byModel.has(r.model)) byModel.set(r.model, {});
     byModel.get(r.model)[r.depth] = r[metric];
+    dimmedRows.set(r.model, (dimmedRows.get(r.model) !== false) && dimmedLlamaRow(r));
   }
 
   const models = [...byModel.keys()].sort();
+  // A series is faded when none of its depths is inside the highlight.
+  const dimOf = (model) => dimmedRows.get(model) !== false;
   const datasets = models.map(model => {
     const vals = byModel.get(model);
-    const color = dimC(colorFor(model), dimmedModel(model));
+    const color = dimC(colorFor(model), dimOf(model));
     return {
       label: model,
       data: DEPTHS.map(d => ({ x: DEPTH_X[d], y: d in vals ? vals[d] : null })),
@@ -1167,7 +1212,7 @@ function renderLlamaGraph() {
   });
 
   statusEl4.textContent = `${models.length} models`
-    + hlSuffix(models.filter(m => !dimmedModel(m)).length);
+    + hlSuffix(models.filter(m => !dimOf(m)).length);
 
   if (chartLlamaGraph) chartLlamaGraph.destroy();
   chartLlamaGraph = new Chart(document.getElementById("chartLlamaGraph"), {
@@ -1233,7 +1278,7 @@ function buildLlamaVsFrontierDatasets(d0Points, metric) {
   return [...byGpu.entries()]
     .sort((a, b) => a[0].localeCompare(b[0]))
     .map(([gpu, all]) => {
-      const pts = all.filter(p => !dimmedNonGpuModel(p.model));
+      const pts = all.filter(p => !dimmedNonGpu(bitsFromName(p.model), p.when, p.model));
       const frontier = pts.filter(p => !pts.some(q =>
         ge(q.x, p.x) && ge(q.y, p.y) && (gt(q.x, p.x) || gt(q.y, p.y))));
       frontier.sort((a, b) => a.x - b.x || a.y - b.y);
@@ -1269,6 +1314,8 @@ function renderLlamaVs() {
 
   // group by model, then depth: { [depth]: { pp2048: value, tg128: value } }
   const byModel = new Map();
+  const dimmedRows = new Map(); // model -> every row outside the highlight
+  const whenByModel = new Map(); // model -> newest run date
   for (const r of rows) {
     if (r.test !== "pp2048" && r.test !== "tg128") continue;
     if (!DEPTHS.includes(r.depth)) continue;
@@ -1276,7 +1323,14 @@ function renderLlamaVs() {
     const perDepth = byModel.get(r.model);
     if (!perDepth[r.depth]) perDepth[r.depth] = {};
     perDepth[r.depth][r.test] = r[metric];
+    dimmedRows.set(r.model, (dimmedRows.get(r.model) !== false) && dimmedLlamaRow(r));
+    const when = whenOfLlamaRow(r);
+    if (!whenByModel.has(r.model)
+        || (parseWhen(when) ?? -Infinity) > (parseWhen(whenByModel.get(r.model)) ?? -Infinity)) {
+      whenByModel.set(r.model, when);
+    }
   }
+  const dimOf = (model) => dimmedRows.get(model) !== false;
 
   const models = [...byModel.keys()].sort();
   const shownDepths = depthSel === "lines" ? DEPTHS : [depthSel];
@@ -1288,7 +1342,8 @@ function renderLlamaVs() {
   models.forEach(model => {
     const v = byModel.get(model).d0 || {};
     if (typeof v.pp2048 === "number" && typeof v.tg128 === "number") {
-      d0Points.push({ x: v.pp2048, y: v.tg128, gpu: gpuFromModel(model), model });
+      d0Points.push({ x: v.pp2048, y: v.tg128, gpu: gpuFromModel(model), model,
+        when: whenByModel.get(model) });
     }
   });
   models.forEach(model => {
@@ -1300,7 +1355,7 @@ function renderLlamaVs() {
       .map(({ d, v }) => ({ x: v.pp2048, y: v.tg128, depth: d }));
     if (!data.length) return;
     points += data.length;
-    const color = dimC(colorFor(model), dimmedModel(model));
+    const color = dimC(colorFor(model), dimOf(model));
     datasets.push({
       label: model,
       data,
@@ -1321,7 +1376,7 @@ function renderLlamaVs() {
   statusEl5.textContent = `${datasets.length} models, ${points} points`
     + (depthSel === "lines" ? "" : `  (${depthSel} only)`)
     + (missing ? `  (${missing} missing pp2048 or tg128)` : "")
-    + hlSuffix(datasets.filter(ds => !dimmedModel(ds.label)).length);
+    + hlSuffix(datasets.filter(ds => !dimOf(ds.label)).length);
 
   if (chartLlamaVs) chartLlamaVs.destroy();
   chartLlamaVs = new Chart(document.getElementById("chartLlamaVs"), {
@@ -1525,11 +1580,24 @@ function renderLlamaFactor() {
     }));
   }
 
+  // Newest run date per model key, for the date highlight (the date *filter*
+  // is already applied by lfIndex).
+  const whenByKey = new Map();
+  for (const r of LLAMA_ROWS) {
+    if (!dateMatches(whenOfLlamaRow(r))) continue;
+    const key = lfModelKey(r.model, gpuA) ?? lfModelKey(r.model, gpuB);
+    if (key == null) continue;
+    const when = whenOfLlamaRow(r);
+    if (!whenByKey.has(key)
+        || (parseWhen(when) ?? -Infinity) > (parseWhen(whenByKey.get(key)) ?? -Infinity)) {
+      whenByKey.set(key, when);
+    }
+  }
   let rows = keys.map(k => ({
     key: k,
     // the GPU filter never applies here (both GPUs are picked explicitly),
-    // so a row is dimmed only by the quant / text filters
-    dim: dimmedNonGpu(bitsFromName(k), k),
+    // so a row is dimmed only by the quant / text / date highlights
+    dim: dimmedNonGpu(bitsFromName(k), whenByKey.get(k) ?? "", k),
     vals: cols.map(c => c.get(aIdx.get(k), bIdx.get(k))),
   }));
   if (lfSort.col && cols.some(c => c.key === lfSort.col)) {

@@ -27,7 +27,7 @@ window.AgentBench = (function () {
   // Runs that fall outside the highlight selection (among the filtered
   // ones) are faded instead of hidden.
   const runDim = (r) =>
-    dimmed(gpuFromHost(r.host), bitsFromName(r.model), r.model, r.host);
+    dimmed(gpuFromHost(r.host), bitsFromName(r.model), r.ts || r.run, r.model, r.host);
 
   // ---- formatting helpers (separate from outer colorFor to avoid shadowing) ----
   function fmtNum(v, digits = 2) {

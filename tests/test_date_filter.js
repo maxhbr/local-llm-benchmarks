@@ -17,7 +17,9 @@ function load() {
   assert.ok(start > 0 && end > start);
   const slice = source.slice(start, end) + `
     module.exports = { parseWhen, dayStart, dateMatches, dateFilterActive,
-      setSince: v => { SINCE = v; }, whenOfDataset, whenOfLlamaRow };
+      setSince: v => { SINCE = v; },
+      hiDateMatch, hiDateActive, setHiSince: v => { HI_SINCE = v; },
+      whenOfDataset, whenOfLlamaRow };
   `;
   const context = { module: { exports: null } };
   vm.runInNewContext(slice, context);
@@ -93,4 +95,72 @@ test("each source exposes the right date candidates", () => {
   assert.equal(api.whenOfDataset({ rows: [{ date: "2026-07-11" }] }), "2026-07-11");
   assert.equal(api.whenOfLlamaRow({ date: "2026-06-26", run: "20260626-171532" }), "2026-06-26");
   assert.equal(api.whenOfLlamaRow({ run: "20260626-171532" }), "20260626-171532");
+});
+
+// --- the highlight half -------------------------------------------------
+// The Highlight group fades instead of hiding, so it has its own bound: the
+// two must stay independent (a filter bound must not fade, a highlight bound
+// must not hide).
+
+test("the highlight bound is independent of the filter bound", () => {
+  reset();
+  api.setHiSince(null);
+  assert.equal(api.hiDateActive(), false);
+  assert.equal(api.dateFilterActive(), false);
+
+  api.setHiSince("2026-10-01");
+  assert.equal(api.hiDateActive(), true);
+  assert.equal(api.dateFilterActive(), false, "a highlight bound must not filter");
+
+  api.setSince("2026-12-01");
+  api.setHiSince(null);
+  assert.equal(api.hiDateActive(), false);
+  assert.equal(api.dateFilterActive(), true, "a filter bound must not highlight");
+  reset();
+});
+
+test("the highlight keeps runs on or after its bound and fades older ones", () => {
+  reset();
+  api.setHiSince("2026-10-01");
+  assert.equal(api.hiDateMatch("2026-09-30"), false);
+  assert.equal(api.hiDateMatch("2026-10-01"), true);
+  assert.equal(api.hiDateMatch("2026-12-11T15:33:29"), true);
+  assert.equal(api.hiDateMatch("20260930-235959"), false);
+  assert.equal(api.hiDateMatch("2026-10-01-00-00-00--new"), true);
+  // Same unknown-date rule as the filter: cannot be shown to be inside.
+  assert.equal(api.hiDateMatch(""), false);
+  api.setHiSince(null);
+  assert.equal(api.hiDateMatch(""), true);
+  reset();
+});
+
+// --- dimmed(): the only place a bound becomes "fade", never "hide" -----
+test("dimmed() fades runs outside the highlight date and nothing else", () => {
+  // core.js is one scope, so slice from the highlight state through the end of
+  // the date block; everything in between only defines unrelated helpers.
+  const from = source.indexOf("let GPU_HI = null;");
+  const to = source.indexOf("const whenOfLlamaRow");
+  const end = source.indexOf("\n", source.indexOf(";", to)) + 1;
+  assert.ok(from > 0 && end > from);
+  const body = source.slice(from, end).replace(/^(const|let) /gm, "var ");
+  // The bit/text highlight predicates live above this slice; at their default
+  // (unnarrowed) they match everything, which is all this test needs.
+  const context = { module: { exports: null } };
+  vm.runInNewContext(`
+    var hiBitActive = () => false, hiBitsMatch = () => true;
+    var hiTextActive = () => false, hiTextMatch = () => true;
+  ` + body + `
+    module.exports = { dimmed, setHiSince: v => { HI_SINCE = v; } };
+  `, context);
+  const { dimmed, setHiSince } = context.module.exports;
+
+  setHiSince(null);
+  assert.equal(dimmed("other", 4, "2020-01-01", "m"), false, "inert at defaults");
+
+  setHiSince("2026-10-01");
+  assert.equal(dimmed("other", 4, "2026-11-01", "m"), false);
+  assert.equal(dimmed("other", 4, "2026-09-01", "m"), true, "older run fades");
+  assert.equal(dimmed("other", 4, "", "m"), true, "unknown date fades");
+  // A caller with no run to judge (bare model name) is unaffected.
+  assert.equal(dimmed("other", 4, undefined, "m"), false);
 });

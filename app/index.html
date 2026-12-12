@@ -48,6 +48,11 @@
       <input id="textHi" type="search" placeholder="Qwen*Q5" autocomplete="off" spellcheck="false"
              style="width: 120px;"
              title="Wildcard highlight on the model / folder name — same syntax as the filter box. Non-matching entries are faded, not hidden.">
+      <label class="date-filter" title="Fade runs older than this day (among the filtered ones). Runs with no recorded date are faded while a date is set. Clear the field to fade nothing.">
+        After
+        <input id="hdateFilter" type="date">
+        <button id="hdateFilterClear" type="button" title="Clear the date highlight">×</button>
+      </label>
     </span>
     <span class="status" id="status">loading…</span>
   </header>

@@ -68,6 +68,13 @@ Four filters live in the header and apply to every panel through `core.js`:
 | Text | wildcard patterns over the model / folder names | hidden while a pattern is set |
 | After date | each run's own recorded date | hidden while a date is set |
 
+Each of those has a counterpart in the **Highlight** group, which fades the
+entries outside its selection instead of hiding them; entries outside the
+highlight date fade, they are not removed. The two bound controls are
+independent — a filter bound never fades anything, a highlight bound never
+hides anything — so you can, say, hide everything older than January and
+still fade last month's runs inside that set.
+
 The date filter reads whatever each source records, so new benchmark types
 work as soon as they carry a date somewhere a panel can pass to
 `dateMatches()`:

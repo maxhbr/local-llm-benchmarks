@@ -10,7 +10,7 @@ window.ModelOverview = BenchmarkOverview.create({
   bitsFromName,
   matches: r => gpuMatches(r.gpu) && bitsMatch(r.bits) && textMatches(r.name, ...r.names)
     && dateMatches(r.when),
-  dimmed: r => dimmed(r.gpu, r.bits, r.name, ...r.names),
+  dimmed: r => dimmed(r.gpu, r.bits, r.when, r.name, ...r.names),
   onSourcesChanged: () => { populateGpuFilter(); populateGpuHighlight(); },
 });
 window.ModelOverview.load();

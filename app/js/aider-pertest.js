@@ -33,7 +33,8 @@ window.AiderPerTest = (function () {
       && dateMatches(c.run_dir, c.date));
   }
   // Columns outside the highlight selection are greyed out, not hidden.
-  const colDim = (c) => dimmed(gpuFromDataset(c), bitsFromDataset(c), c.model, c.folder, c.bench);
+  const colDim = (c) => dimmed(gpuFromDataset(c), bitsFromDataset(c), c.run_dir || c.date,
+    c.model, c.folder, c.bench);
 
   // Pretty short model label: strip openai/<host>: prefix (same as loadAll).
   function shortModel(c) {

@@ -24,7 +24,7 @@ window.LlmProbe = (function () {
   const gpuOf = r => [gpuFromModel(r.model), gpuFromModel(r.folder),
     gpuFromModel(alias(r)), gpuFromHost(r.host)].find(g => g !== "other") || "other";
   const bitsOf = r => bitsFromName(r.model) ?? bitsFromName(alias(r)) ?? bitsFromName(r.folder);
-  const runDim = r => dimmed(gpuOf(r), bitsOf(r), ...names(r));
+  const runDim = r => dimmed(gpuOf(r), bitsOf(r), r.ts || r.run, ...names(r));
   const phase = (r, name) => r.report.run?.phases?.[name] || {};
   const card = (r, name) => r.report[name === "performance" ? "bench" : name];
   const denominators = {

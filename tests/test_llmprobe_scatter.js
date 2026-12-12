@@ -83,7 +83,7 @@ function dashboard(records = [run()], options = {}) {
     gpuMatches: gpu => state.gpu == null || gpu === state.gpu,
     bitsMatch: bits => state.bits == null || bits === state.bits,
     textMatches: (...names) => state.text == null || names.some(name => String(name).includes(state.text)),
-    dimmed: (_gpu, _bits, ...names) => state.dim != null && names.some(name => String(name).includes(state.dim)),
+    dimmed: (_gpu, _bits, _when, ...names) => state.dim != null && names.some(name => String(name).includes(state.dim)),
     // The "after date" filter lives in core.js too; the sandbox supplies a
     // predicate driven by `state.since` so the module's use of it is covered.
     dateMatches: (...candidates) => state.since == null

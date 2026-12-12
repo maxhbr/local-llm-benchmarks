@@ -35,10 +35,12 @@ window.ToolEvalBench = (function () {
   }
   // Runs outside the highlight selection are greyed out, not hidden.
   const runDim = (r) =>
-    dimmed(gpuFromDataset(r), bitsFromDataset(r), r.model, r.folder, r.meta && r.meta.run_name);
+    dimmed(gpuFromDataset(r), bitsFromDataset(r), r.ts || r.run,
+      r.model, r.folder, r.meta && r.meta.run_name);
   // Dimmed for a reason other than the graphics card (frontier barriers).
   const runDimNonGpu = (r) =>
-    dimmedNonGpu(bitsFromDataset(r), r.model, r.folder, r.meta && r.meta.run_name);
+    dimmedNonGpu(bitsFromDataset(r), r.ts || r.run,
+      r.model, r.folder, r.meta && r.meta.run_name);
 
   // ---- formatting helpers ----
   function fmtNum(v, digits = 2) {
