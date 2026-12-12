@@ -260,10 +260,14 @@ async def start_server(app: web.Application, host: str, port: int) -> None:
     print(f"serving http://{shown}:{port}/  (Ctrl-C to stop)", flush=True)
 
 
+def resolve_bench_dir(argument: str | None, root: Path) -> Path:
+    """The data directory: the positional argument, else <root>/benchmarks."""
+    return Path(argument).resolve() if argument else root / "benchmarks"
+
+
 async def amain(args: argparse.Namespace) -> None:
     root = find_repo_root()
-    bench = (Path(args.benchmarks_dir or args.bench_dir or "").resolve()
-             if (args.benchmarks_dir or args.bench_dir) else root / "benchmarks")
+    bench = resolve_bench_dir(args.benchmarks_dir, root)
     if not bench.is_dir():
         sys.exit(f"error: benchmarks directory not found: {bench}")
     app_dir = resolve_app_dir(args.app_dir, root)
@@ -294,7 +298,7 @@ async def amain(args: argparse.Namespace) -> None:
         await webapp.shutdown()
 
 
-def main() -> None:
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("benchmarks_dir", nargs="?",
                         help="data directory (default: <root>/benchmarks); "
@@ -304,9 +308,12 @@ def main() -> None:
                         help="bind address (default: 127.0.0.1)")
     parser.add_argument("--port", type=int, default=int(os.environ.get("HTTP_PORT", "8000")),
                         help="port (default: $HTTP_PORT or 8000)")
-    parser.add_argument("--benchmarks-dir", help="same as the positional benchmarks_dir")
     parser.add_argument("--app-dir", help="frontend directory (default: <root>/app)")
-    args = parser.parse_args()
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> None:
+    args = parse_args(argv)
     try:
         asyncio.run(amain(args))
     except KeyboardInterrupt:
