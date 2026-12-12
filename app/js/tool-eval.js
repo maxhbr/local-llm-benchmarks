@@ -30,7 +30,8 @@ window.ToolEvalBench = (function () {
   function viewRuns() {
     return RUNS.filter(r =>
       gpuMatches(gpuFromDataset(r)) && bitsMatch(bitsFromDataset(r))
-      && textMatches(r.model, r.folder, r.meta && r.meta.run_name));
+      && textMatches(r.model, r.folder, r.meta && r.meta.run_name)
+      && dateMatches(r.ts || r.run));
   }
   // Runs outside the highlight selection are greyed out, not hidden.
   const runDim = (r) =>

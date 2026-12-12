@@ -82,6 +82,7 @@
       // or maximize duplicates; its last matching record wins deterministically.
       row.tools.llama = row.tools.llama || { samples: {}, href: safePath(row.key, "llama-benchy.md") };
       row.tools.llama.samples[r.test] = r;
+      row.tools.llama.when = row.tools.llama.when || r.date || r.run;
     }
     for (const r of records(sources.agent)) {
       // The runner emits empty scoreboard entries when it skips an existing
@@ -160,6 +161,9 @@
         }
       }
       row.toolCount = Object.keys(tools).length;
+      // Newest run among this row's tools, used by the "after date" filter.
+      row.when = Object.values(tools).map(t => t && t.when).filter(Boolean)
+        .sort((a, b) => timestamp(b) - timestamp(a))[0] || "";
     }
     return [...rows.values()].sort((a, b) => a.name.localeCompare(b.name));
   }

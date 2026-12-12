@@ -38,7 +38,7 @@ index.html          markup only: header, tab bar, panels, script tags
 styles.css          all styling
 overview.js         cross-tool overview logic (UMD: also required by tests/)
 server.py           the dev server described above
-js/core.js          tabs, data loading, global GPU/quant/text filters,
+js/core.js          tabs, data loading, global GPU/quant/text/date filters,
                     llama-benchy tables, cross-GPU factor matrix
 js/agent-bench.js   agent-bench scoreboards
 js/aider-pertest.js per-test matrix and error analysis
@@ -57,6 +57,32 @@ must come last: it boots the overview against that data. Every other ordering
 is free — the panels touch core's helpers only inside functions that run after
 load.
 
+## Filters
+
+Four filters live in the header and apply to every panel through `core.js`:
+
+| filter | matches on | unknown values |
+| --- | --- | --- |
+| GPU | the `<gpu>:`/`<gpu>-` prefix of the model, else the run's host | grouped as `other` |
+| Quantization | bits-per-weight deduced from the name (`Q4_K_M`, `IQ2_XS`, `BF16`, …) | hidden while the range is narrowed |
+| Text | wildcard patterns over the model / folder names | hidden while a pattern is set |
+| After date | each run's own recorded date | hidden while a date is set |
+
+The date filter reads whatever each source records, so new benchmark types
+work as soon as they carry a date somewhere a panel can pass to
+`dateMatches()`:
+
+- aider — `date` / `dirname` in `<run>/aider.computed.yaml`
+- llama-benchy — the `date` and `run` columns of `llama-benchy.csv`, taken
+  from the run directory the `llama-benchy.md` links to
+- agent-bench, tool-eval-bench, llmprobe — `ts` in their `manifest.json`
+
+`parseWhen()` accepts all of those shapes (`YYYY-MM-DD`, dated directory
+names, `YYYYmmdd-HHMMSS`, ISO timestamps) and compares against local
+midnight of the selected day, so a same-day run always passes. Rows with no
+date are hidden while the filter is active — that is the same rule the
+quantization filter uses for an unknown bit size.
+
 ## Adding a panel
 
 1. add the tab button and panel markup to `index.html` (a `.tab-section` group
@@ -66,7 +92,7 @@ load.
 3. add its `<script>` tag to `index.html` between `core.js` and
    `overview-model.js`, and wire the tab id in `core.js`'s `selectTab()`.
 
-Manifest loading, the GPU/quant/text filters and the highlight/dim behaviour
+Manifest loading, the GPU/quant/text/date filters and the highlight/dim behaviour
 all come from `core.js` — panels only render.
 
 ## Tests

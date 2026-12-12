@@ -29,7 +29,8 @@ window.AiderPerTest = (function () {
   function viewColumns() {
     return COLS.filter(c =>
       gpuMatches(gpuFromDataset(c)) && bitsMatch(bitsFromDataset(c))
-      && textMatches(c.model, c.folder, c.bench));
+      && textMatches(c.model, c.folder, c.bench)
+      && dateMatches(c.run_dir, c.date));
   }
   // Columns outside the highlight selection are greyed out, not hidden.
   const colDim = (c) => dimmed(gpuFromDataset(c), bitsFromDataset(c), c.model, c.folder, c.bench);

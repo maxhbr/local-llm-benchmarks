@@ -151,8 +151,13 @@ async function loadAll() {
       const baseName = path.split("/").pop().replace(".computed.yaml", "");
       // Pretty short model label: strip openai/<host>: prefix
       const shortModel = String(model).replace(/^openai\//, "").replace(/^[^:]+:/, "");
+      // Run timestamp: the last (final) snapshot carries the run's own date
+      // and its dated directory name.
+      const last = rows[rows.length - 1] || {};
+      const when = last.dirname || last.date || "";
       results.push({
-        path, folder, baseName, model, shortModel, editFormat, rows,
+        path, folder, baseName, model, shortModel, editFormat, rows, when,
+        date: String(when).slice(0, 10),
       });
     } catch (e) {
       errs.push(`${path}: ${e.message}`);
@@ -331,6 +336,63 @@ function hiTextMatch(...names) {
 const textMatches = (...names) => textMatchesRaw(...names);
 
 // ====================================================================
+// GLOBAL "AFTER DATE" FILTER
+// Every benchmark source records when its run happened, but in its own
+// shape: aider's computed.yaml carries `date` (YYYY-MM-DD) and `dirname`
+// (YYYY-MM-DD-HH-MM-SS--alias), llama-benchy.csv carries `date` and `run`
+// (YYYYmmdd-HHMMSS), and the agent-bench / tool-eval / llmprobe manifests
+// carry ISO `ts` next to a run directory name. One parser covers all of
+// them so a single control can filter every panel that has a date.
+// ====================================================================
+let SINCE = null; // null = no lower bound; otherwise a yyyy-mm-dd string
+
+// Parse the timestamp shapes above into epoch ms. Returns null when the
+// value carries no recognizable date (e.g. a hand-written CSV row), which is
+// different from "very old" — callers decide how to treat it.
+// Timestamps are built as *local* times, the same basis as dayStart(), so a
+// late-evening run cannot land after the following day's midnight.
+function parseWhen(value) {
+  if (!value) return null;
+  const text = String(value).trim();
+  // yyyy-mm-dd, optionally with a -HH-MM-SS, --suffix or T time attached.
+  const ymd = text.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T-](\d{2})[-:](\d{2})[-:](\d{2}))?/);
+  if (ymd) {
+    const [, y, mo, d, h = "00", mi = "00", s = "00"] = ymd;
+    return new Date(+y, +mo - 1, +d, +h, +mi, +s).getTime();
+  }
+  // yyyymmdd-HHMMSS (run directory names).
+  const compact = text.match(/^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})(\d{2})/);
+  if (compact) {
+    const [, y, mo, d, h, mi, s] = compact;
+    return new Date(+y, +mo - 1, +d, +h, +mi, +s).getTime();
+  }
+  return null;
+}
+// yyyy-mm-dd (local midnight, the granularity the control offers).
+function dayStart(day) {
+  const m = String(day || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return null;
+  return new Date(+m[1], +m[2] - 1, +m[3]).getTime();
+}
+const dateFilterActive = () => SINCE !== null;
+
+// True when any candidate shows a date at or after the selected day. An
+// entry with no date cannot be shown to satisfy the bound, so it is hidden
+// while the filter is active — same rule as an unknown quantization.
+function dateMatchesRaw(...candidates) {
+  if (SINCE === null) return true;
+  const bound = dayStart(SINCE);
+  if (bound === null) return true;
+  const stamps = candidates.map(parseWhen).filter(t => t !== null);
+  return stamps.some(t => t >= bound);
+}
+const dateMatches = (...candidates) => dateMatchesRaw(...candidates);
+
+// The run timestamp of each source, as the filter candidates.
+const whenOfDataset = (d) => d.when || (d.rows && (d.rows.at(-1)?.dirname || d.rows.at(-1)?.date));
+const whenOfLlamaRow = (r) => r.date || r.run;
+
+// ====================================================================
 // GLOBAL QUANTIZATION (BITS-PER-WEIGHT) FILTER
 // The bit size is deduced heuristically from the model name, e.g.
 //   Q4_K_M / UD-Q5_K_XL / q4_0 / Q8_0  -> 4 / 5 / 4 / 8
@@ -392,12 +454,14 @@ function hiBitsMatch(bits) {
 // Filtered views of each data source, honoring the global GPU + quant filters.
 function filteredDatasets() {
   return DATASETS.filter(d => gpuMatches(gpuFromDataset(d)) && bitsMatch(bitsFromDataset(d))
-    && textMatches(d.model, d.baseName, d.folder));
+    && textMatches(d.model, d.baseName, d.folder)
+    && dateMatches(whenOfDataset(d)));
 }
 function filteredLlamaRows() {
   return LLAMA_ROWS.filter(r =>
     gpuMatches(gpuFromModel(r.model)) && bitsMatch(bitsFromName(r.model))
-    && textMatches(r.model));
+    && textMatches(r.model)
+    && dateMatches(whenOfLlamaRow(r)));
 }
 
 // Keep the two range thumbs ordered, update the label + selected track, re-render.
@@ -405,6 +469,7 @@ function applyBitFilter() {
   const { lo, hi } = orderedRange("bitMin", "bitMax");
   BIT_MIN = lo; BIT_MAX = hi;
   paintRange("bitVals", "bitSel", lo, hi);
+  updateStatus();
   renderAll();
 }
 function applyHiBitFilter() {
@@ -504,9 +569,41 @@ function renderAll() {
   if (window.LlmProbe) window.LlmProbe.refresh();
 }
 
+// Header status line: the source counts, what is currently filtered away,
+// and whether anything failed to load.
+function updateStatus() {
+  const active = [];
+  if (dateFilterActive()) active.push(`since ${SINCE}`);
+  statusEl.textContent = `${filteredDatasets().length}/${DATASETS.length} Aider datasets, `
+    + `${filteredLlamaRows().length}/${LLAMA_ROWS.length} llama-benchy rows`
+    + (active.length ? ` · filtered: ${active.join(", ")}` : "")
+    + (BASE_ERRORS.length ? " · some data unavailable" : "");
+}
+
+// "After date" filter: the control holds a yyyy-mm-dd day; clearing it
+// restores the unbounded view. The button is disabled at the default so it
+// reads as "nothing to clear".
+function applyDateFilter() {
+  const input = document.getElementById("dateFilter");
+  SINCE = input.value && dayStart(input.value) !== null ? input.value : null;
+  input.classList.toggle("set", SINCE !== null);
+  document.getElementById("dateFilterClear").disabled = SINCE === null;
+  updateStatus();
+  renderAll();
+}
+
+(function () {
+  const input = document.getElementById("dateFilter");
+  const clear = document.getElementById("dateFilterClear");
+  input.addEventListener("change", applyDateFilter);
+  clear.addEventListener("click", () => { input.value = ""; applyDateFilter(); });
+  clear.disabled = true;
+})();
+
 function applyGpuFilter() {
   const boxes = document.querySelectorAll("#gpuFilter input[type=checkbox]");
   GPU_FILTER = new Set([...boxes].filter(cb => cb.checked).map(cb => cb.value));
+  updateStatus();
   renderAll();
 }
 
@@ -549,7 +646,8 @@ function renderGrid() {
   const z = CONCURRENCIES.map(c => DEPTHS.map(d => {
     const row = LLAMA_ROWS.find(r =>
       r.model === model && r.test === test
-      && r.depth === d && r.concurrency === c);
+      && r.depth === d && r.concurrency === c
+      && dateMatches(whenOfLlamaRow(r)));
     return row && typeof row["t/s"] === "number" ? row["t/s"] : null;
   }));
 
@@ -1292,9 +1390,13 @@ function lfModelKey(model, gpu) {
   return String(model || "").startsWith(p) ? model.slice(p.length) : null;
 }
 // key -> { test: { depth: { conc: row } } } for one GPU.
+// Reads LLAMA_ROWS directly (the global GPU filter must not hide either
+// side of the comparison), but honours the date filter: without it a
+// factor would silently mix a run from one month with one from another.
 function lfIndex(gpu) {
   const map = new Map();
   for (const r of LLAMA_ROWS) {
+    if (!dateMatches(whenOfLlamaRow(r))) continue;
     const key = lfModelKey(r.model, gpu);
     if (key == null) continue;
     let t = map.get(key);
@@ -1898,7 +2000,7 @@ function renderTokens() {
   let t = null;
   el.addEventListener("input", () => {
     clearTimeout(t);
-    t = setTimeout(() => { setTextFilter(el.value); renderAll(); }, 150);
+    t = setTimeout(() => { setTextFilter(el.value); updateStatus(); renderAll(); }, 150);
   });
   const hel = document.getElementById("textHi");
   let ht = null;
@@ -1949,8 +2051,7 @@ const BASE_READY = (async () => {
     })(),
     loadLlama(),
   ]);
-  statusEl.textContent = `${DATASETS.length} Aider datasets, ${LLAMA_ROWS.length} llama-benchy rows`
-    + (BASE_ERRORS.length ? " · some data unavailable" : "");
+  updateStatus();
   populateGpuFilter();
   populateGpuHighlight();
   populateLfGpus();

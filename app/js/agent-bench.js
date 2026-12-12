@@ -21,7 +21,8 @@ window.AgentBench = (function () {
   function viewRuns() {
     return RUNS.filter(r =>
       gpuMatches(gpuFromHost(r.host)) && bitsMatch(bitsFromName(r.model))
-      && textMatches(r.model, r.host));
+      && textMatches(r.model, r.host)
+      && dateMatches(r.ts || r.run));
   }
   // Runs that fall outside the highlight selection (among the filtered
   // ones) are faded instead of hidden.

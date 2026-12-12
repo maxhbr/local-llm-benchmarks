@@ -84,6 +84,10 @@ function dashboard(records = [run()], options = {}) {
     bitsMatch: bits => state.bits == null || bits === state.bits,
     textMatches: (...names) => state.text == null || names.some(name => String(name).includes(state.text)),
     dimmed: (_gpu, _bits, ...names) => state.dim != null && names.some(name => String(name).includes(state.dim)),
+    // The "after date" filter lives in core.js too; the sandbox supplies a
+    // predicate driven by `state.since` so the module's use of it is covered.
+    dateMatches: (...candidates) => state.since == null
+      || candidates.some(c => c && String(c).slice(0, 10) >= state.since),
     // esc() moved into core.js, so the sandbox must provide it like the other
     // helpers the module borrows from core.
     esc: value => String(value ?? "").replace(/[&<>"']/g, c =>

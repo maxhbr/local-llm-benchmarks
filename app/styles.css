@@ -171,6 +171,22 @@ details.errcell ul { margin: 4px 0 0; padding-left: 16px; font-size: 12px;
 .bit-filter { display: inline-flex; align-items: center; gap: 8px;
   color: var(--muted); font-size: 13px; }
 .bit-filter .bitvals { font-variant-numeric: tabular-nums; }
+/* --- "after date" filter (native date input + clear button) --- */
+.date-filter { display: inline-flex; align-items: center; gap: 6px;
+  color: var(--muted); font-size: 13px; }
+.date-filter input[type=date] {
+  background: var(--panel-2); color: var(--fg); border: 1px solid var(--border);
+  border-radius: 4px; padding: 3px 6px; font-size: 13px; font-family: inherit;
+  color-scheme: dark;
+}
+.date-filter input[type=date].set { border-color: var(--accent); color: var(--fg); }
+.date-filter button {
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  color: var(--muted); cursor: pointer; font-size: 13px; line-height: 1;
+  padding: 3px 6px;
+}
+.date-filter button:hover:not(:disabled) { color: var(--fg); border-color: var(--accent); }
+.date-filter button:disabled { opacity: 0.35; cursor: default; }
 .dualrange { position: relative; width: 110px; height: 20px; }
 .dualrange input[type=range] {
   position: absolute; left: 0; top: 0; width: 100%; margin: 0;

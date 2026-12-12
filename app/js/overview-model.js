@@ -8,7 +8,8 @@ window.ModelOverview = BenchmarkOverview.create({
   baseReady: BASE_READY,
   loadJson: loadDashboardJson,
   bitsFromName,
-  matches: r => gpuMatches(r.gpu) && bitsMatch(r.bits) && textMatches(r.name, ...r.names),
+  matches: r => gpuMatches(r.gpu) && bitsMatch(r.bits) && textMatches(r.name, ...r.names)
+    && dateMatches(r.when),
   dimmed: r => dimmed(r.gpu, r.bits, r.name, ...r.names),
   onSourcesChanged: () => { populateGpuFilter(); populateGpuHighlight(); },
 });

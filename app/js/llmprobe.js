@@ -120,6 +120,7 @@ window.LlmProbe = (function () {
   el("llmpSpY").value = "capability";
   const viewRuns = () => runs.filter(r =>
     gpuMatches(gpuOf(r)) && bitsMatch(bitsOf(r)) && textMatches(...names(r))
+    && dateMatches(r.ts || r.run)
     && (!el("llmpRankable").checked || r.rankable));
   function clearScatter() {
     if (scatter) scatter.destroy();

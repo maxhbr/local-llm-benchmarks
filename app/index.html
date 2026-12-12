@@ -26,6 +26,11 @@
       <input id="textFilter" type="search" placeholder="Qwen*Q5" autocomplete="off" spellcheck="false"
              style="width: 120px;"
              title="Wildcard filter on the model / folder name. Use * and ? as wildcards, e.g. &quot;Qwen*Q5&quot;. Several patterns can be separated by spaces or commas (match any); prefix a pattern with - or ! to exclude it. Non-matching entries are hidden.">
+      <label class="date-filter" title="Show only runs from this day onwards. Each source uses its own recorded run date (aider's run directory, the llama-benchy run directory, and the agent-bench / tool-eval / llmprobe run timestamps); entries with no recorded date are hidden while a date is set. Clear the field to show everything.">
+        After
+        <input id="dateFilter" type="date">
+        <button id="dateFilterClear" type="button" title="Clear the date filter">×</button>
+      </label>
     </span>
     <span class="fgroup"
           title="HIGHLIGHT — entries that pass the filters stay visible, but those outside the highlight selection are faded (greyed out). At the defaults — all cards checked, full bit range, empty pattern — nothing is faded. Example: filter to two GPUs, then uncheck one of them here to highlight the other.">
