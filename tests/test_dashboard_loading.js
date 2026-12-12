@@ -6,7 +6,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 
 // Exercise the actual shared loader used by Overview and the detailed tabs.
-const html = fs.readFileSync(path.join(__dirname, "../benchmarks/index.html"), "utf8");
+const html = fs.readFileSync(path.join(__dirname, "../app/index.html"), "utf8");
 const start = html.indexOf("    const DASHBOARD_JSON = new Map();");
 const end = html.indexOf("    async function loadManifest()", start);
 assert.ok(start > 0 && end > start);

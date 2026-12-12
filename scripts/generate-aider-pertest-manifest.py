@@ -32,7 +32,7 @@ so the selection is auditable.
 
 Output (two files):
 
-  * ``<root>/aider-pertest.json`` — consumed by ``index.html``:
+  * ``<root>/aider-pertest.json`` — consumed by ``app/index.html``:
         {
           "generated_at": "...", "column_count": N, "row_count": M,
           "columns": [ {column_id, folder, bench, edit_format, model,

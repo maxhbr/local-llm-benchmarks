@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Dashboard dev server: regenerate derived files on change, serve with live reload.
 
-Replacement for `just serve` (scripts/benchmarks.update.sh) and
-scripts/benchmarks.watch.sh.  It
+Replacement for `just serve` (scripts/benchmarks.update.sh) and for the
+retired scripts/benchmarks.watch.sh.  It
 
   * runs scripts/benchmarks.update.sh --no-serve once at startup and again
     whenever a non-generated file under benchmarks/ changes,
@@ -32,8 +32,7 @@ from watchfiles import awatch, Change
 
 # Files that benchmarks.update.sh writes.  They are excluded from the watch
 # stream so a regeneration cannot re-trigger itself in a loop.  This covers
-# everything update.sh produces (steps 1-7); scripts/benchmarks.watch.sh's
-# exclusion list is a looser approximation that this replaces.
+# everything update.sh produces (steps 1-7).
 GENERATED_NAMES = frozenset({
     "datasets.json",
     "llama-benchy.csv",

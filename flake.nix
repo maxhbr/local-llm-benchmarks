@@ -115,14 +115,24 @@
       };
       # Dashboard dev server: regenerates derived files under benchmarks/
       # whenever inputs change and serves the app/ frontend (falling back to
-      # benchmarks/ for data files) with SSE live reload.  Serves the working
-      # tree when run from a checkout, so edited data and assets show up
-      # without rebuilding the flake.
+      # benchmarks/ for data files) with SSE live reload.  Prefers the working
+      # tree's app/ when run from a checkout, so edited assets show up without
+      # rebuilding the flake.
+      # Dashboard frontend (app/: index.html, styles.css, overview.js, later
+      # js/ modules).  Copied into the store so `nix run .#serve` works without
+      # a checkout; tests/ and scripts/ keep using the working tree.
+      appSrc = pkgs.runCommand "local-llm-benchmarks-app" { } ''
+        mkdir -p $out
+        cp -r ${./app}/. $out/
+        chmod -R u+w $out
+        chmod +x $out/server.py
+      '';
+
       serve = pkgs.writeShellApplication {
         name = "serve";
         runtimeInputs = [ servePython pkgs.bash ];
         text = ''
-          exec ${servePython}/bin/python ${./app/server.py} "$@"
+          exec ${servePython}/bin/python ${appSrc}/server.py "$@"
         '';
       };
     in

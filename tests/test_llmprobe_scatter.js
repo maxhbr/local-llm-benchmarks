@@ -6,7 +6,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 
 // Exercise the real llmprobe module, not a separate copy of its metric mapping.
-const html = fs.readFileSync(path.join(__dirname, "../benchmarks/index.html"), "utf8");
+const html = fs.readFileSync(path.join(__dirname, "../app/index.html"), "utf8");
 const start = html.indexOf("    window.LlmProbe = (function () {");
 const end = html.indexOf("\n    window.ModelOverview =", start);
 assert.ok(start > 0 && end > start);
