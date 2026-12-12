@@ -7,13 +7,20 @@ Each row of the markdown table looks like:
 
 Which is converted into a CSV row with the columns:
 
-    model, test, depth, concurrency, t/s, t/s_err,
+    model, date, run, test, depth, concurrency, t/s, t/s_err,
     t/s (req), t/s (req)_err,
     peak t/s, peak t/s_err,
     peak t/s (req), peak t/s (req)_err,
     ttfr (ms), ttfr (ms)_err,
     est_ppt (ms), est_ppt (ms)_err,
     e2e_ttft (ms), e2e_ttft (ms)_err
+
+The `date` and `run` columns identify when the measurement was taken. Both
+come from the run directory a llama-benchy.md links to,
+``<model-dir>/llama-benchy/<YYYYmmdd-HHMMSS>/result.md``: `run` is that
+directory name verbatim and `date` is its `YYYY-MM-DD` prefix, which is what
+the dashboard's "after date" filter compares. Both stay empty when the file
+is not inside a run directory (e.g. a hand-written file).
 
 The `model` column uses the name of the directory the llama-benchy.md file
 lives in (i.e. the run's alias, or a slug of the model id when no alias was
@@ -56,7 +63,7 @@ VALUE_COLUMNS: list[str] = [
 # CSV header: parsed `test` is split into test/depth/concurrency, and "t/s
 # (total)" is renamed to plain "t/s" because the user asked for that exact
 # name. Every other value column gets a paired `_err` column.
-CSV_HEADER: list[str] = ["model", "test", "depth", "concurrency"]
+CSV_HEADER: list[str] = ["model", "date", "run", "test", "depth", "concurrency"]
 for col in VALUE_COLUMNS:
     name = "t/s" if col == "t/s (total)" else col
     CSV_HEADER.append(name)
@@ -142,7 +149,29 @@ def model_key_for(path: Path, fallback: str = "") -> str:
     return name
 
 
-def iter_rows(path: Path, model_key: str | None = None) -> Iterator[list[str]]:
+RUN_DIR_RE = re.compile(r"^(?P<date>\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})(\d{2})$")
+
+
+def run_stamp(path: Path) -> tuple[str, str]:
+    """Return ``(date, run)`` for the run directory holding ``path``.
+
+    A llama-benchy.md is normally a symlink to
+    ``<model-dir>/llama-benchy/<YYYYmmdd-HHMMSS>/result.md``, so the run
+    directory is the *resolved* parent.  Files that are not inside such a
+    directory yield ``("", "")``: the date is unknown, not today's.
+    """
+    resolved = path.resolve()
+    for candidate in (resolved.parent, resolved.parent.parent):
+        match = RUN_DIR_RE.match(candidate.name)
+        if match:
+            run = candidate.name
+            date = f"{run[0:4]}-{run[4:6]}-{run[6:8]}"
+            return date, run
+    return "", ""
+
+
+def iter_rows(path: Path, model_key: str | None = None,
+              stamp: tuple[str, str] | None = None) -> Iterator[list[str]]:
     """Yield CSV rows (as lists of strings) from a single llama-benchy.md file.
 
     ``model_key`` overrides the raw model cell in the first column; it is
@@ -186,7 +215,8 @@ def iter_rows(path: Path, model_key: str | None = None) -> Iterator[list[str]]:
             continue
         kind, depth, conc = parsed
 
-        out: list[str] = [model_key or model_cell, kind, depth, conc]
+        date, run = stamp if stamp is not None else run_stamp(path)
+        out: list[str] = [model_key or model_cell, date, run, kind, depth, conc]
         for cell in value_cells[: len(VALUE_COLUMNS)]:
             value, err = parse_value(cell)
             out.append(value)
@@ -244,7 +274,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"warning: skipping missing file {path}", file=sys.stderr)
                 continue
             model_key = model_key_for(path)
-            yield from iter_rows(path, model_key)
+            yield from iter_rows(path, model_key, run_stamp(path))
 
     if args.output:
         with open(args.output, "w", encoding="utf-8", newline="") as f:
