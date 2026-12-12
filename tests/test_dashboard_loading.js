@@ -6,11 +6,11 @@ const path = require("node:path");
 const vm = require("node:vm");
 
 // Exercise the actual shared loader used by Overview and the detailed tabs.
-const html = fs.readFileSync(path.join(__dirname, "../app/index.html"), "utf8");
-const start = html.indexOf("    const DASHBOARD_JSON = new Map();");
-const end = html.indexOf("    async function loadManifest()", start);
+const source0 = fs.readFileSync(path.join(__dirname, "../app/js/core.js"), "utf8");
+const start = source0.indexOf("const DASHBOARD_JSON = new Map();");
+const end = source0.indexOf("async function loadManifest()", start);
 assert.ok(start > 0 && end > start);
-const source = html.slice(start, end) + "\nmodule.exports = loadDashboardJson;";
+const source = source0.slice(start, end) + "\nmodule.exports = loadDashboardJson;";
 function deferred() {
   let resolve, reject;
   const promise = new Promise((yes, no) => { resolve = yes; reject = no; });

@@ -7,10 +7,14 @@ const vm = require("node:vm");
 
 // Exercise the real llmprobe module, not a separate copy of its metric mapping.
 const html = fs.readFileSync(path.join(__dirname, "../app/index.html"), "utf8");
-const start = html.indexOf("    window.LlmProbe = (function () {");
-const end = html.indexOf("\n    window.ModelOverview =", start);
-assert.ok(start > 0 && end > start);
-const source = html.slice(start, end);
+const llmSource = fs.readFileSync(path.join(__dirname, "../app/js/llmprobe.js"), "utf8");
+const coreSource = fs.readFileSync(path.join(__dirname, "../app/js/core.js"), "utf8");
+const start = llmSource.indexOf("window.LlmProbe = (function () {");
+const end = llmSource.lastIndexOf("})();");
+assert.ok(start >= 0 && end > start);
+// Bound the slice to the module: a trailer appended after it must not be run.
+const source = llmSource.slice(start, end + "})();".length);
+assert.ok(!source.includes("window.ModelOverview"));
 
 function run(id = "A", overrides = {}) {
   return {
@@ -97,7 +101,7 @@ function dashboard(records = [run()], options = {}) {
 
 test("the new tab is connected to llmprobe activation and exposes all numeric axes", async () => {
   assert.match(html, /data-tab="llmp-scatter">X–Y plot/);
-  assert.match(html, /id\.startsWith\("llmp-"\).*LlmProbe\.onTabActivated/);
+  assert.match(coreSource, /id\.startsWith\("llmp-"\).*LlmProbe\.onTabActivated/);
   const d = dashboard();
   await d.activate();
   assert.equal(d.chart().config.type, "scatter");
