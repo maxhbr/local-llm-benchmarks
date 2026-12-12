@@ -11,6 +11,9 @@
 
       pyEnv = pkgs.python3.withPackages (ps: with ps; [ openai pydantic ]);
 
+      # Interpreter for the dashboard dev server (nix run .#serve).
+      servePython = pkgs.python3.withPackages (ps: with ps; [ aiohttp watchfiles ]);
+
       # Sources used by the bash drivers.  We assemble a tiny derivation
       # that contains the shell scripts plus lib/ and the python script,
       # so the wrappers below can reference stable paths in the store.
@@ -110,10 +113,22 @@
           exec ${pkgs.python3}/bin/python3 ${src}/scripts/run_benchmarks.py "$@"
         '';
       };
+      # Dashboard dev server: regenerates derived files under benchmarks/
+      # whenever inputs change and serves the app/ frontend (falling back to
+      # benchmarks/ for data files) with SSE live reload.  Serves the working
+      # tree when run from a checkout, so edited data and assets show up
+      # without rebuilding the flake.
+      serve = pkgs.writeShellApplication {
+        name = "serve";
+        runtimeInputs = [ servePython pkgs.bash ];
+        text = ''
+          exec ${servePython}/bin/python ${./app/server.py} "$@"
+        '';
+      };
     in
     {
       packages.${system} = {
-        inherit aider-bench llama-benchy-bench terminal-bench tool-eval-bench-bench agent-bench llmprobe-bench run-benchmarks;
+        inherit aider-bench llama-benchy-bench terminal-bench tool-eval-bench-bench agent-bench llmprobe-bench run-benchmarks serve;
         default = run-benchmarks;
       };
 
@@ -125,6 +140,7 @@
         agent-bench        = { type = "app"; program = "${agent-bench}/bin/agent-bench"; };
         llmprobe-bench     = { type = "app"; program = "${llmprobe-bench}/bin/llmprobe-bench"; };
         run-benchmarks     = { type = "app"; program = "${run-benchmarks}/bin/run-benchmarks"; };
+        serve              = { type = "app"; program = "${serve}/bin/serve"; };
         default            = { type = "app"; program = "${run-benchmarks}/bin/run-benchmarks"; };
       };
 

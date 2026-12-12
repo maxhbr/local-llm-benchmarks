@@ -10,9 +10,9 @@ tomls *args:
 run toml *args:
     nix run .# -- --conf {{ toml }} {{ args }}
 
-# Regenerate derived files under benchmarks/ and serve them over HTTP.
+# Regenerate derived files under benchmarks/ on change and serve the dashboard with live reload.
 serve *args:
-    ./scripts/benchmarks.update.sh {{ args }}
+    nix run .#serve -- {{ args }}
 
 # Commit benchmarks/, sync with origin/main, and push.
 push *message="Update benchmarks":
