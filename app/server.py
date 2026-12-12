@@ -120,6 +120,9 @@ class Regenerator:
     async def run_pending(self) -> None:
         self.running = True
         try:
+            # Prepare at least once: the startup call has nothing queued yet, and
+            # a pass that arrives during a run re-arms the loop below.
+            self.dirty = True
             while self.dirty:
                 self.dirty = False
                 await self.prepare()
