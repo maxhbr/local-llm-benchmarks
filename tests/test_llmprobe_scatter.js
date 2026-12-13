@@ -6,11 +6,15 @@ const path = require("node:path");
 const vm = require("node:vm");
 
 // Exercise the real llmprobe module, not a separate copy of its metric mapping.
-const html = fs.readFileSync(path.join(__dirname, "../benchmarks/index.html"), "utf8");
-const start = html.indexOf("    window.LlmProbe = (function () {");
-const end = html.indexOf("\n    window.ModelOverview =", start);
-assert.ok(start > 0 && end > start);
-const source = html.slice(start, end);
+const html = fs.readFileSync(path.join(__dirname, "../app/index.html"), "utf8");
+const llmSource = fs.readFileSync(path.join(__dirname, "../app/js/llmprobe.js"), "utf8");
+const coreSource = fs.readFileSync(path.join(__dirname, "../app/js/core.js"), "utf8");
+const start = llmSource.indexOf("window.LlmProbe = (function () {");
+const end = llmSource.lastIndexOf("})();");
+assert.ok(start >= 0 && end > start);
+// Bound the slice to the module: a trailer appended after it must not be run.
+const source = llmSource.slice(start, end + "})();".length);
+assert.ok(!source.includes("window.ModelOverview"));
 
 function run(id = "A", overrides = {}) {
   return {
@@ -79,7 +83,15 @@ function dashboard(records = [run()], options = {}) {
     gpuMatches: gpu => state.gpu == null || gpu === state.gpu,
     bitsMatch: bits => state.bits == null || bits === state.bits,
     textMatches: (...names) => state.text == null || names.some(name => String(name).includes(state.text)),
-    dimmed: (_gpu, _bits, ...names) => state.dim != null && names.some(name => String(name).includes(state.dim)),
+    dimmed: (_gpu, _bits, _when, ...names) => state.dim != null && names.some(name => String(name).includes(state.dim)),
+    // The "after date" filter lives in core.js too; the sandbox supplies a
+    // predicate driven by `state.since` so the module's use of it is covered.
+    dateMatches: (...candidates) => state.since == null
+      || candidates.some(c => c && String(c).slice(0, 10) >= state.since),
+    // esc() moved into core.js, so the sandbox must provide it like the other
+    // helpers the module borrows from core.
+    esc: value => String(value ?? "").replace(/[&<>"']/g, c =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])),
     dimC: (color, dim) => dim ? "dim" : color, colorFor: gpu => `color:${gpu}`, hlSuffix: n => ` · ${n} highlighted`,
     populateGpuFilter() {}, populateGpuHighlight() {},
     selectTab: id => { selectedTabs.push(id); setTab(id); return context.window.LlmProbe.onTabActivated(); },
@@ -97,7 +109,7 @@ function dashboard(records = [run()], options = {}) {
 
 test("the new tab is connected to llmprobe activation and exposes all numeric axes", async () => {
   assert.match(html, /data-tab="llmp-scatter">X–Y plot/);
-  assert.match(html, /id\.startsWith\("llmp-"\).*LlmProbe\.onTabActivated/);
+  assert.match(coreSource, /id\.startsWith\("llmp-"\).*LlmProbe\.onTabActivated/);
   const d = dashboard();
   await d.activate();
   assert.equal(d.chart().config.type, "scatter");

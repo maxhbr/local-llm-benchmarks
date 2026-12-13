@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Compile every ``<folder>/tool-eval-bench/<timestamp>/result.json`` report into
-a single ``manifest.json`` that the dashboard (``benchmarks/index.html``) loads
+a single ``manifest.json`` that the dashboard (``app/index.html``) loads
 with one fetch.
 
 Each run directory contains:

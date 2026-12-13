@@ -69,13 +69,13 @@ The native report uses `version: 2`. It records the target, run depth, phase sta
 
 ## Update the dashboard
 
-Run the usual update command, then open the llmprobe tab in `benchmarks/index.html`. Serve the directory over HTTP rather than opening the file directly.
+Run the update command, then open the llmprobe tab in `app/index.html`. Serve the directories over HTTP rather than opening the file directly.
 
 ```bash
-scripts/benchmarks.update.sh
+scripts/benchmarks.update.sh --no-serve   # regenerate derived files
+nix run .#serve                          # serve app/ + benchmarks/ with live reload
 # Or generate only the llmprobe manifest:
 python3 scripts/generate-llmprobe-manifest.py --root benchmarks
-python3 -m http.server --directory benchmarks 8000
 ```
 
 The generator writes `_llmprobe-scoreboards/manifest.json` under the supplied root. It indexes historical `result.json` files with their metadata. It does not count the latest link twice. Corrupt and unsupported reports produce diagnostics instead of breaking other results. The tab supports the global GPU, quantization, text, and highlight controls. It shows separate scores, coverage, optional performance values, run scope, phase reasons, failures, and artifact links.

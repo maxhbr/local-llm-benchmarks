@@ -16,8 +16,9 @@
 #        -> writes benchmarks/_tool-eval-scoreboards/manifest.json (tool-eval-bench runs)
 #   7. scripts/generate-llmprobe-manifest.py --root benchmarks
 #        -> writes benchmarks/_llmprobe-scoreboards/manifest.json (native llmprobe reports)
-#   8. python3 -m http.server --directory benchmarks <port>
-#        -> serves the benchmarks folder over HTTP   (skip with --no-serve)
+#   8. nix run .#serve -- <benchdir>
+#        -> regenerates on change and serves app/ + <benchdir> with live reload
+#           (skip with --no-serve)
 #
 # Usage:
 #   scripts/benchmarks.update.sh                       # use default benchmarks/ dir
@@ -85,9 +86,19 @@ step "7/8  generate-llmprobe-manifest.py --root $BENCH_DIR"
 echo "Wrote $LLMPROBE_OUT"
 
 if [[ "$SERVE" -eq 1 ]]; then
-    step "8/8  http.server --directory $BENCH_DIR :$HTTP_PORT"
-    printf '\n\033[1;32mAll done. Serving %s at http://localhost:%s/\033[0m\n' "$BENCH_DIR" "$HTTP_PORT"
-    exec "$PY" -m http.server --directory "$BENCH_DIR" "$HTTP_PORT"
+    # The dashboard now lives in app/ and the derived files in $BENCH_DIR, so a
+    # plain `http.server --directory $BENCH_DIR` can no longer serve it.  Hand
+    # off to the dev server, which also watches for changes and live-reloads.
+    if ! command -v nix >/dev/null 2>&1; then
+        echo "error: 'nix' is required to serve the dashboard (nix run .#serve)" >&2
+        echo "       regenerate only with: $0 --no-serve" >&2
+        exit 1
+    fi
+    step "8/8  nix run .#serve -- $BENCH_DIR (HTTP_PORT=$HTTP_PORT)"
+    printf '\n\033[1;32mAll done. Serving app/ + %s at http://localhost:%s/\033[0m\n' \
+        "$BENCH_DIR" "$HTTP_PORT"
+    export HTTP_PORT
+    exec nix run .#serve -- "$BENCH_DIR"
 else
     printf '\n\033[1;32mUpdate complete (--no-serve: HTTP server not started).\033[0m\n'
 fi

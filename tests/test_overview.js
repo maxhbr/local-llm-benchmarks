@@ -2,7 +2,7 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { buildRows, create } = require("../benchmarks/overview.js");
+const { buildRows, create } = require("../app/overview.js");
 
 const FOLDER = "rtx5090-Model-Q4_K_M";
 const MODEL = "rtx5090:Model-Q4_K_M";
