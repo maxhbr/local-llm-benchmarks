@@ -1,0 +1,188 @@
+llmprobe v0.6.17 · probing http://127.0.0.1:22545
+
+  ✓ /v1/models               HTTP 200
+  ✓ chat/completions         HTTP 400
+  ✓ responses                HTTP 400
+  ✓ messages                 HTTP 400
+  ✓ messages/count_tokens    HTTP 400
+  ✗ embeddings               endpoint not found
+  ✓ completions (legacy)     HTTP 400
+  ✗ images/generations       endpoint not found
+  ✗ images/edits             endpoint not found
+  ✗ audio/speech             endpoint not found
+  ✗ audio/transcriptions     endpoint not found
+
+model: Qwen4-35B-A3B-NVFP4-Abliterated-HC8   depth: default   reasoning model — +1024 token headroom
+  thinking:    on
+  reasoning:   high
+  sampling:    greedy (temperature 0)
+  concurrency: 1
+
+  ✓ /v1/models: model list
+  ✓ chat/completions: basic completion
+  ✓ chat/completions: streaming + SSE framing
+  ✓ chat/completions: streaming matches non-streaming
+  ✓ chat/completions: usage tokens
+  ✓ chat/completions: usage reported while streaming
+  ✓ chat/completions: length finish reason
+  ✓ chat/completions: max_tokens is honored
+  ✓ chat/completions: stop sequences are honored
+  ✓ chat/completions: unicode round-trips intact
+  ✓ chat/completions: error codes and shapes
+  ✗ chat/completions: streamed tool arguments reassemble
+      → HTTP 400
+  ✓ chat/completions: tool results are accepted back
+  ✓ chat/completions: tool_choice "none" suppresses tools
+  ? chat/completions: typed tool arguments survive the wire
+      → model emitted no call even with a named tool_choice
+  ✓ chat/completions: logprobs
+  ✓ chat/completions: seed determinism
+  ✓ chat/completions: top_p is honored
+  ✓ chat/completions: reasoning is kept out of content
+  ✓ chat/completions: a cap spent on reasoning is reported as a cap
+  ✓ chat/completions: the answer is an answer, not a scratchpad
+  ✓ chat/completions: assistant-history reasoning round-trip
+  ✗ responses: basic completion
+      → presence_penalty: Required; frequency_penalty: Required; safety_identifier: Invalid input; prompt_cache_key: Invalid input
+  ✗ responses: streaming + SSE framing
+      → stream never sent the terminal `data: [DONE]` sentinel
+      → <root>: Invalid input
+      → <root>: Invalid input
+      → <root>: Invalid input
+      → <root>: Invalid input
+      → <root>: Invalid input
+      → <root>: Invalid input
+      → <root>: Invalid input
+      → <root>: Invalid input
+      → <root>: Invalid input
+  ✓ responses: streaming matches non-streaming
+  ✓ responses: usage tokens
+  ✓ responses: usage reported while streaming
+  ✓ responses: length finish reason
+  ✓ responses: max_tokens is honored
+  ✓ responses: unicode round-trips intact
+  ✓ responses: error codes and shapes
+  ✗ responses: streamed tool arguments reassemble
+      → HTTP 400
+  ✓ responses: tool results are accepted back
+  ✓ responses: tool_choice "none" suppresses tools
+  ? responses: typed tool arguments survive the wire
+      → model emitted no call even with a named tool_choice
+  ✓ responses: top_p is honored
+  ✓ responses: reasoning is kept out of content
+  ✓ responses: a cap spent on reasoning is reported as a cap
+  ✓ responses: the answer is an answer, not a scratchpad
+  ✓ messages: basic completion
+  ✗ messages: streaming + SSE framing
+      → delta: Invalid input
+  ✓ messages: streaming matches non-streaming
+  ✗ messages: usage tokens
+      → cached_tokens 21 > prompt_tokens 4
+  ✓ messages: usage reported while streaming
+  ✓ messages: length finish reason
+  ✓ messages: max_tokens is honored
+  ✓ messages: stop sequences are honored
+  ✓ messages: unicode round-trips intact
+  ✓ messages: error codes and shapes
+  ✓ messages: tool call serialization
+  ✓ messages: streamed tool arguments reassemble
+  ✓ messages: tool results are accepted back
+  ✓ messages: parallel tool calls
+  ✓ messages: tool_choice "none" suppresses tools
+  ✓ messages: parallel_tool_calls: false is honored
+  ✓ messages: typed tool arguments survive the wire
+  ✓ messages: an object argument declared as a oneOf union arrives as an object
+  ✓ messages: top_p is honored
+  ✓ messages: reasoning is kept out of content
+  ✓ messages: a cap spent on reasoning is reported as a cap
+  ✓ messages: the answer is an answer, not a scratchpad
+  ✓ messages: assistant-history reasoning round-trip
+  ✓ chat/completions: legacy max_tokens alias
+  ✓ chat/completions: trailing assistant message
+  ✓ chat/completions: stop as a bare string
+  ✓ chat/completions: chat_template_kwargs dialect
+  ✓ chat/completions: sampling extensions
+  ✓ responses: reasoning.effort none turns thinking off
+  ✓ responses: streaming event order
+  ✓ responses: previous_response_id chaining
+  ✓ messages: streaming event order
+  ✓ messages: max_tokens is required
+  ✓ messages: stop_sequence is reported and echoed
+  ✗ messages: a trailing assistant message is a prefill
+      → HTTP 400 — the spec makes a trailing assistant turn a prefill, not an error
+  ✓ messages: thinking blocks and budget
+  ✓ messages: system as an array of text blocks
+  ✓ messages: user content as an array of text blocks
+  ✓ messages: top_k is honored
+  ✓ messages: cache_control breakpoints
+  ✓ messages: error envelope taxonomy
+  ✓ messages/count_tokens: token counting
+  ✓ completions (legacy): basic
+
+  ✓ recalls a fact from an earlier turn 1/1
+  ✓ keeps honoring the system prompt after several turns 1/1
+  ✓ reproduces an exact requested string 1/1
+  ✓ honors a negative constraint 1/1
+  ✓ obeys a one-word length constraint 1/1
+  ✓ emits raw JSON without markdown fences when told to 3/3
+  ✓ produces a nested JSON structure on request 3/3
+  ✓ multiplies two two-digit numbers 1/1
+  ✓ follows a transitive chain 1/1
+  ✓ counts letters in a word 1/1
+  ✓ knows a non-obvious capital city 1/1
+  ✓ knows a chemical symbol 1/1
+  ✓ attributes a well-known novel 1/1
+
+agentic skipped — tool calling not available on this engine
+
+fidelity (cloze battery + greedy self-consistency)...
+json report → /home/mhuber/MINE/REPOS/local-llm-benchmarks/benchmarks/rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8-effort-high/llmprobe/20261213-134133-837566/result.json
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ llmprobe · http://127.0.0.1:22545/v1 · Qwen4-35B-A3B-NVFP4-Abliterated-HC8
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SURFACE COVERAGE
+  CORE      7/9     77.8%  ████████░░
+            ✗ tool calling   ✗ JSON mode
+  EXTENDED  11/15   73.3%  ███████░░░
+            ✗ embeddings   ✗ structured outputs   ✗ parallel tool calls   ✗ vision
+  FRONTIER  1/9     11.1%  █░░░░░░░░░
+            ✗ images/generations   ✗ images/edits   ✗ audio/speech   ✗ audio/transcriptions   ✗ MCP tools   ✗ n>1 choices   ✗ rate limiting   ✗ background responses
+            ? prompt caching — not probed in this run
+  credit    chat prefill: none — a trailing assistant message starts a new turn — detected, not scored
+  credit    chat_template_kwargs: enable_thinking: false is honored — detected, not scored
+  credit    sampling extensions: rejected (top_k, min_p, repetition_penalty) — detected, not scored
+
+ENGINE CONFORMANCE                                                     91%
+  MUST assertions, implemented surfaces only
+  models        4/4         100%
+  chat          51/52      98.1%
+  responses     37/49      75.5%
+  messages      63/66      95.5%
+  count-tokens  3/3         100%
+  completions   3/3         100%
+  ⚠ 2 inconclusive — engine never exercised
+      chat/completions: typed tool arguments survive the wire — model emitted no call even with a named tool_choice
+      responses: typed tool arguments survive the wire — model emitted no call even with a named tool_choice
+  ⚠ 2 SHOULD warnings
+      a request without max_tokens is rejected — accepted a request with no max_tokens (HTTP 200) — the spec requires it
+      the first call reports cache_creation_input_tokens > 0 — cache_creation_input_tokens was null on a cold >1024-token breakpoint
+
+MODEL CAPABILITY                                      100%   below floor ✗
+  Multi-turn state       2/2      100%  ██████████
+  Instruction following  3/3      100%  ██████████
+  JSON discipline        6/6      100%  ██████████
+  Basic reasoning        3/3      100%  ██████████
+  Basic knowledge        3/3      100%  ██████████
+  ⚠ never measured: Tool selection, Tool restraint, Tool arg fidelity — the engine refused these requests for this model
+
+ENGINE FIDELITY                                                       100%
+  same-model comparisons only — holds the model constant, so the number is the engine
+  Correctness             100%  ██████████  36/36 items answered correctly
+  Confidence              100%  ██████████  mean top-1 prob 0.985 · margin 0.971 · 12 harder items
+  Determinism             100%  ██████████  3/3 greedy prompts reproduced byte-for-byte
+  Logprob consistency     100%  ██████████  36/36 items: emitted token = argmax, valid distribution
+  (reasoning model — Confidence reads the post-thinking distribution, so the score is a floor)
+
+  20,127 tokens (8,942 in · 11,185 out) · 24s
