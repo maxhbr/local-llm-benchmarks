@@ -1,0 +1,12 @@
+==========================================================================================
+RUN SUMMARY  (20261214-130551)
+==========================================================================================
+Endpoint             | Model                               | Benchmark      | rc  | dur(s)   | status
+------------------------------------------------------------------------------------------
+rtx5090-ninfer-docke | rtx5090-ninfer-dockerized-Inkling-2 | smoke          | 1   | 0.0      | FAIL (HTTP 404: Not Found — {"error":{"code":"model_not_found","message":"model 'Inkling-2-Mini' not found","param":"model","type":"invalid_request_error"}})
+rtx5090-ninfer-docke | rtx5090-ninfer-dockerized-Inkling-2 | llama-benchy   | -   | -        | SKIP (skipped: smoke failed)
+rtx5090-ninfer-docke | rtx5090-ninfer-dockerized-Inkling-2 | tool-eval-bench | -   | -        | SKIP (skipped: smoke failed)
+rtx5090-ninfer-docke | rtx5090-ninfer-dockerized-Inkling-2 | llmprobe       | -   | -        | SKIP (skipped: smoke failed)
+rtx5090-ninfer-docke | rtx5090-ninfer-dockerized-Inkling-2 | aider          | -   | -        | SKIP (skipped: smoke failed)
+------------------------------------------------------------------------------------------
+Total: 5   OK: 0   FAIL: 1   SKIP: 4
