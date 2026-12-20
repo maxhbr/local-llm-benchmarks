@@ -27,13 +27,6 @@ function aider(overrides = {}) {
 function llama(overrides = {}) {
   return { model: MODEL, test: "pp2048", depth: "d0", concurrency: 1, "t/s": 100, "t/s_err": 2, ...overrides };
 }
-function agent(overrides = {}) {
-  return {
-    run: RUN, ts: TS, host: "rtx5090", model: "Model-Q4_K_M", raw_key: MODEL,
-    final_success_rate: 0.5, json_valid_rate: 1, runs_n: 5, error_count: 0,
-    ...overrides,
-  };
-}
 function toolEval(overrides = {}) {
   return {
     folder: FOLDER, model: MODEL, run: RUN, ts: TS,
@@ -79,20 +72,19 @@ function permutations(items) {
 test("buildRows accepts empty/missing source arrays", () => {
   assert.deepEqual(buildRows(), []);
   assert.deepEqual(buildRows({}), []);
-  assert.deepEqual(buildRows({ aider: null, llama: {}, agent: undefined, toolEval: false, llmprobe: "" }), []);
+  assert.deepEqual(buildRows({ aider: null, llama: {}, toolEval: false, llmprobe: "" }), []);
 });
 
 test("source identities are a union, including TOOL-EVAL-only and llmprobe-only models", () => {
   const sources = {
     aider: [aider({ folder: "aider-only" })],
     llama: [llama({ model: "llama-only" })],
-    agent: [agent({ raw_key: "agent-only" })],
     toolEval: [toolEval({ folder: "tool-only" })],
     llmprobe: [probe({ folder: "probe-only" })],
   };
   const rows = buildRows(sources);
-  assert.deepEqual(rows.map(r => r.key), ["agent-only", "aider-only", "llama-only", "probe-only", "tool-only"]);
-  for (const [source, key] of Object.entries({ aider: "aider-only", llama: "llama-only", agent: "agent-only", toolEval: "tool-only", llmprobe: "probe-only" })) {
+  assert.deepEqual(rows.map(r => r.key), ["aider-only", "llama-only", "probe-only", "tool-only"]);
+  for (const [source, key] of Object.entries({ aider: "aider-only", llama: "llama-only", toolEval: "tool-only", llmprobe: "probe-only" })) {
     const row = rows.find(r => r.key === key);
     assert.equal(row.toolCount, 1, source);
     assert.deepEqual(Object.keys(row.tools), [source]);
@@ -102,20 +94,19 @@ test("source identities are a union, including TOOL-EVAL-only and llmprobe-only 
   assert.equal(toolOnly.cells.aider, undefined, "absent tools must not manufacture zero scores");
 });
 
-test("filesystem slug / API alias merges the same setup across all five sources", () => {
+test("filesystem slug / API alias merges the same setup across all four sources", () => {
   const row = onlyRow({
     aider: [aider()], llama: [llama(), llama({ test: "tg128", "t/s": 20 })],
-    agent: [agent()], toolEval: [toolEval()], llmprobe: [probe()],
+    toolEval: [toolEval()], llmprobe: [probe()],
   });
   assert.equal(row.key, FOLDER);
   assert.equal(row.gpu, "rtx5090");
-  assert.equal(row.toolCount, 5);
-  assert.deepEqual(Object.keys(row.tools).sort(), ["agent", "aider", "llama", "llmprobe", "toolEval"]);
-  for (const name of [FOLDER, MODEL, `openai/${MODEL}`, "Model-Q4_K_M"]) assert.ok(row.names.includes(name), name);
+  assert.equal(row.toolCount, 4);
+  assert.deepEqual(Object.keys(row.tools).sort(), ["aider", "llama", "llmprobe", "toolEval"]);
+  for (const name of [FOLDER, MODEL, `openai/${MODEL}`]) assert.ok(row.names.includes(name), name);
   assert.equal(new Set(row.names).size, row.names.length);
   assert.equal(row.cells.aider.href, `${FOLDER}/aider.computed.yaml`);
   assert.equal(row.cells.pp2048.href, `${FOLDER}/llama-benchy.md`);
-  assert.equal(row.cells.agent.href, `_agent-bench-scoreboards/${RUN}/scoreboard.json`);
   assert.equal(row.cells.comp.href, `${FOLDER}/tool-eval-bench/${RUN}/result.json`);
   assert.equal(row.cells.probeConformance.href, `${FOLDER}/llmprobe/${RUN}/result.json`);
 });
@@ -146,13 +137,10 @@ test("known GPU prefixes include API names and backend-qualified hosts, but not 
     [{ aider: [aider({ folder: "alias", model: "openai/gfx1151:Model" })] }, "gfx1151"],
     [{ aider: [aider({ folder: "gfx1151-vulkan-Model", model: "openai/Model" })] }, "gfx1151"],
     [{ llama: [llama({ model: "rtx5090-vllm-dockerized:Model" })] }, "rtx5090"],
-    [{ agent: [agent({ raw_key: "gfx1151-vulkan:Model", host: "gfx1151-vulkan", model: "Model" })] }, "gfx1151"],
-    [{ agent: [agent({ raw_key: undefined, host: "gfx1151", model: "Model" })] }, "gfx1151"],
     [{ toolEval: [toolEval({ folder: "rtx5090-rocm-Model", model: "Model" })] }, "rtx5090"],
     [{ llmprobe: [probe({ folder: "remote-Model", model: "openai/gfx1151:Model" })] }, "gfx1151"],
     [{ llama: [llama({ model: "remote-gfx1151-Model" })] }, "other"],
     [{ llama: [llama({ model: "gfx11510-Model" })] }, "other"],
-    [{ agent: [agent({ raw_key: "localhost:Model", host: "localhost", model: "Model" })] }, "other"],
   ];
   for (const [sources, expected] of cases) assert.equal(onlyRow(sources).gpu, expected, JSON.stringify(sources));
 });
@@ -165,7 +153,6 @@ for (const [latest, older] of [
   test(`all scored tools choose latest, not best or input order (${latest})`, () => {
     const definitions = [
       ["aider", "aider", (when, score) => aider({ rows: [{ test_cases: 10, pass_rate_2: score, dirname: when }] })],
-      ["agent", "agent", (when, score) => agent({ ts: when, final_success_rate: score / 100 })],
       ["toolEval", "comp", (when, score) => toolEval({ ts: when, report: { comparable_score: score } })],
       ["llmprobe", "probeConformance", (when, score) => {
         const r = probe({ ts: when });
@@ -185,7 +172,6 @@ for (const [latest, older] of [
 
 test("manifest tools fall back to directory run timestamps when ts is absent", () => {
   for (const [source, key, make] of [
-    ["agent", "agent", (run, score) => agent({ ts: undefined, run, final_success_rate: score / 100 })],
     ["toolEval", "comp", (run, score) => toolEval({ ts: undefined, run, report: { comparable_score: score } })],
     ["llmprobe", "probeConformance", (run, score) => {
       const r = probe({ ts: undefined, run });
@@ -223,7 +209,7 @@ test("Aider any/whole/diff selects the latest matching format without mutating f
   const sources = {
     aider: [dataset("diff", "2026-10-03T12:00:00Z", 15), dataset("whole", "20261002-120000", 25),
       dataset("diff", "2026-10-01T12:00:00", 99, "-old")],
-    llama: [llama()], agent: [agent()], toolEval: [toolEval()], llmprobe: [probe()],
+    llama: [llama()], toolEval: [toolEval()], llmprobe: [probe()],
   };
   const before = structuredClone(sources);
   deepFreeze(sources);
@@ -232,7 +218,7 @@ test("Aider any/whole/diff selects the latest matching format without mutating f
     const row = onlyRow(sources, settings);
     assert.equal(row.cells.aider.value, expected);
     assert.equal(row.cells.aiderFormat.value, format);
-    assert.equal(row.toolCount, 5);
+    assert.equal(row.toolCount, 4);
   }
   assert.deepEqual(sources, before);
   const row = onlyRow({ aider: [aider()] }, { aiderFormat: "diff" });
@@ -273,26 +259,16 @@ for (const value of [0, undefined, null, "", "0", "12.5", NaN, Infinity, -Infini
     const row = onlyRow({
       aider: [aider({ rows: [{ test_cases: value, pass_rate_1: value, pass_rate_2: value, seconds_per_case: value }] })],
       llama: [llama({ "t/s": value }), llama({ test: "tg128", "t/s": value })],
-      agent: [agent({ final_success_rate: value, json_valid_rate: value })],
       toolEval: [toolEval({ report: { comparable_score: value, completion_rate: value, median_turn_ms: value } })],
       llmprobe: [p],
     });
     const expected = value === 0 ? 0 : null;
-    for (const key of ["aider", "aiderFirst", "aiderCases", "aiderSeconds", "pp2048", "tg128", "agent", "agentJson",
+    for (const key of ["aider", "aiderFirst", "aiderCases", "aiderSeconds", "pp2048", "tg128",
       "comp", "completion", "toolLatency", ...Object.values(PROBE_CELLS)]) {
       assert.equal(row.cells[key].value, expected, key);
     }
   });
 }
-
-test("agent normalized 0..1 rates are displayed as percentages", () => {
-  for (const rate of [0, 0.375, 1]) {
-    const row = onlyRow({ agent: [agent({ final_success_rate: rate, json_valid_rate: rate })] });
-    assert.equal(row.cells.agent.value, rate * 100);
-    assert.equal(row.cells.agentJson.value, rate * 100);
-    assert.match(row.cells.agent.tip, /5 trials.*0 errors/);
-  }
-});
 
 test("TOOL-EVAL uses comparable_score, not final/raw score or a recalculated subset score", () => {
   const row = onlyRow({ toolEval: [toolEval()] });
@@ -440,7 +416,6 @@ function deferred() {
 }
 const tick = () => new Promise(resolve => setImmediate(resolve));
 const URLS = {
-  agent: "_agent-bench-scoreboards/manifest.json",
   toolEval: "_tool-eval-scoreboards/manifest.json",
   llmprobe: "_llmprobe-scoreboards/manifest.json",
 };
@@ -460,41 +435,39 @@ test("create mounts usable base rows when every optional manifest fails, with di
   await loading;
   assert.deepEqual(renderedNames(view), [FOLDER]);
   assert.deepEqual(requested.sort(), Object.values(URLS).sort());
-  assert.equal(changed, 3);
+  assert.equal(changed, 2);
   assert.equal(view.elements.overviewStatus.textContent, "1 / 1 models");
   assert.equal(view.elements.overviewEmpty.textContent, "");
   assert.equal(view.elements.overviewWarnings.hidden, false);
   for (const url of Object.values(URLS)) assert.ok(view.pre.textContent.includes(`${url}: HTTP 404`));
   await view.api.load();
   view.api.refresh();
-  assert.equal(requested.length, 3, "load is idempotent and refresh does not refetch");
+  assert.equal(requested.length, 2, "load is idempotent and refresh does not refetch");
 });
 
-test("create tolerates rejected baseReady and malformed/failed optional manifests without hiding successful sources", async () => {
+test("create tolerates rejected baseReady and a malformed optional manifest without hiding successful sources", async () => {
   const ready = deferred();
   const view = mount({
     baseReady: ready.promise,
     loadJson: async url => {
-      if (url === URLS.agent) return { runs: [agent()] };
-      if (url === URLS.toolEval) return { count: 0 };
-      throw new Error("network unavailable");
+      if (url === URLS.llmprobe) return { runs: [probe()] };
+      return { count: 0 };
     },
   });
   const loading = view.api.load();
   ready.reject(new Error("base data unavailable"));
   await loading;
-  assert.deepEqual(renderedNames(view), [MODEL]);
+  assert.deepEqual(renderedNames(view), [FOLDER]);
   assert.deepEqual(view.api.gpus(), ["rtx5090"]);
   assert.match(view.pre.textContent, /base data unavailable/);
   assert.ok(view.pre.textContent.includes(`${URLS.toolEval}: missing runs array`));
-  assert.ok(view.pre.textContent.includes(`${URLS.llmprobe}: network unavailable`));
   assert.doesNotMatch(view.elements.overviewStatus.textContent, /loading/);
 });
 
 test("create accumulates independently arriving sources and base data in either order", async () => {
   const snapshots = [];
-  for (const order of [["agent", "toolEval", "llmprobe", "base"], ["base", "llmprobe", "toolEval", "agent"]]) {
-    const jobs = Object.fromEntries(["base", "agent", "toolEval", "llmprobe"].map(key => [key, deferred()]));
+  for (const order of [["toolEval", "llmprobe", "base"], ["base", "llmprobe", "toolEval"]]) {
+    const jobs = Object.fromEntries(["base", "toolEval", "llmprobe"].map(key => [key, deferred()]));
     const requested = [];
     let base = {}, changed = 0;
     const view = mount({
@@ -507,7 +480,7 @@ test("create accumulates independently arriving sources and base data in either 
     });
     const loading = view.api.load();
     await view.api.load(); // A second call while loading must not start more requests.
-    assert.equal(requested.length, 3);
+    assert.equal(requested.length, 2);
     assert.equal(view.elements.overviewEmpty.textContent, "Loading benchmark results…");
     for (const key of order) {
       if (key === "base") {
@@ -515,7 +488,7 @@ test("create accumulates independently arriving sources and base data in either 
         jobs.base.resolve();
       } else {
         const runs = {
-          agent: [agent()], toolEval: [toolEval(), toolEval({ folder: "gfx1151-Tool-only", model: "gfx1151:Tool-only" })],
+          toolEval: [toolEval(), toolEval({ folder: "gfx1151-Tool-only", model: "gfx1151:Tool-only" })],
           llmprobe: [probe()],
         };
         jobs[key].resolve({ runs: runs[key] });
@@ -524,7 +497,7 @@ test("create accumulates independently arriving sources and base data in either 
       assert.ok(renderedNames(view).length > 0, `${key} results render before all jobs finish`);
     }
     await loading;
-    assert.equal(changed, 3);
+    assert.equal(changed, 2);
     assert.equal(view.elements.overviewWarnings.hidden, true);
     assert.equal(view.elements.overviewStatus.textContent, "2 / 2 models");
     snapshots.push({ html: view.elements.overviewTable.innerHTML, kpis: view.elements.overviewKpis.innerHTML, gpus: view.api.gpus() });
@@ -614,26 +587,15 @@ test("Aider timestamp parsing ignores uppercase T in an MTP alias", () => {
   }
 });
 
-test("Agent histories use explicit folders instead of collapsing a reused endpoint model id", () => {
-  const shared = "localhost:22545:localhost:22545";
-  const rows = buildRows({ agent: [
-    agent({ folder: "DeepSeek-IQ2", raw_key: shared, model: shared, source_path: `DeepSeek-IQ2/agent-bench/${RUN}/metrics.json` }),
-    agent({ folder: "gfx1151-Hy3-Q2", raw_key: shared, model: shared, source_path: `gfx1151-Hy3-Q2/agent-bench/${RUN}/metrics.json` }),
-  ] });
-  assert.equal(rows.length, 2);
-  assert.deepEqual(new Set(rows.map(r => r.key)), new Set(["DeepSeek-IQ2", "gfx1151-Hy3-Q2"]));
-  assert.equal(rows[1].cells.agent.href, `gfx1151-Hy3-Q2/agent-bench/${RUN}/metrics.json`);
-});
-
 test("Malformed optional entries cannot poison healthy sources or later refreshes", async () => {
   const view = mount({ getBase: () => ({ aider: [aider()] }), loadJson: async url => ({
-    runs: url === URLS.toolEval ? [null] : url === URLS.agent ? [agent()] : [],
+    runs: url === URLS.llmprobe ? [null] : [],
   }) });
   await view.api.load();
   view.api.refresh();
   assert.deepEqual(renderedNames(view), [FOLDER]);
   assert.match(view.pre.textContent, /invalid run entry/);
-  assert.match(view.elements.overviewTable.innerHTML, /Agent-bench/);
+  assert.match(view.elements.overviewTable.innerHTML, /TOOL-EVAL/);
 });
 
 test("Successful detailed-tab reload or retry updates overview and clears old diagnostics", async () => {
@@ -648,13 +610,6 @@ test("Successful detailed-tab reload or retry updates overview and clears old di
   assert.deepEqual(renderedNames(view), ["new-result"], "invalid replacement retains the last healthy data");
 });
 
-test("A skipped Agent-bench invocation does not replace the latest actual measurement", () => {
-  const row = onlyRow({ agent: [agent({ ts: "2026-10-01T12:00:00Z" }),
-    agent({ ts: "2026-10-02T12:00:00Z", schema: "empty", final_success_rate: null, json_valid_rate: null })] });
-  assert.equal(row.cells.agent.value, 50);
-  assert.equal(row.cells.agentJson.value, 100);
-});
-
 test("Overview reload explicitly refetches tool manifests", async () => {
   const calls = [];
   let score = 10;
@@ -665,8 +620,8 @@ test("Overview reload explicitly refetches tool manifests", async () => {
   await view.api.load();
   score = 20;
   await view.api.load(true);
-  assert.equal(calls.length, 6);
-  assert.ok(calls.slice(3).every(c => c.force));
+  assert.equal(calls.length, 4);
+  assert.ok(calls.slice(2).every(c => c.force));
   assert.match(view.elements.overviewTable.innerHTML, />20%<\/a>/);
   assert.equal(view.elements.overviewReload.disabled, false);
 });

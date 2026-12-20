@@ -39,7 +39,7 @@ test("timestamps parse from every shape the sources record", () => {
   assert.equal(api.parseWhen("2026-07-11-10-51-33--GLM-5.2"), local(2026, 6, 11, 10, 51, 33));
   // llama-benchy.csv: run directory name
   assert.equal(api.parseWhen("20260711-125128"), local(2026, 6, 11, 12, 51, 28));
-  // agent-bench / tool-eval / llmprobe manifests: ISO timestamps
+  // tool-eval / llmprobe manifests: ISO timestamps
   assert.equal(api.parseWhen("2026-12-11T15:33:29"), local(2026, 11, 11, 15, 33, 29));
   assert.equal(api.parseWhen("2026-12-11T14:45:03.363233Z"), local(2026, 11, 11, 14, 45, 3));
 });

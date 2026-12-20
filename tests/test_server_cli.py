@@ -97,7 +97,6 @@ class GeneratedFileTests(unittest.TestCase):
             "find-fastest.md",
             "aider-pertest.json",
             "aider-pertest.csv",
-            "_agent-bench-scoreboards/manifest.json",
             "_tool-eval-scoreboards/manifest.json",
             "_llmprobe-scoreboards/manifest.json",
             "GLM-5.2/aider.computed.yaml",
@@ -109,7 +108,7 @@ class GeneratedFileTests(unittest.TestCase):
 
     def test_source_files_are_watched(self):
         for path in ["GLM-5.2/llama-benchy.md", "GLM-5.2/smoke.ok",
-                     "_agent-bench-scoreboards/20260602-114443/meta.json"]:
+                     "_tool-eval-scoreboards/20260602-114443/meta.json"]:
             with self.subTest(path=path):
                 self.assertFalse(server.is_generated(Path(path)))
 
