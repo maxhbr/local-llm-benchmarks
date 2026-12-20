@@ -22,7 +22,8 @@ What it does, in order:
    generators) before the first request, and again on every change;
 2. serves `app/` first and `benchmarks/` second, so `index.html`, the JS and
    the CSS come from here while `datasets.json`, `llama-benchy.csv` and the
-   `_*-scoreboards/manifest.json` files come from the data directory;
+   `_*-scoreboards/manifest.json` files (llmprobe's as `manifest.json.gz`)
+   come from the data directory;
 3. pushes a Server-Sent Event to every open tab once regeneration finishes,
    which the injected snippet turns into `location.reload()`.
 
@@ -81,7 +82,7 @@ work as soon as they carry a date somewhere a panel can pass to
 - aider — `date` / `dirname` in `<run>/aider.computed.yaml`
 - llama-benchy — the `date` and `run` columns of `llama-benchy.csv`, taken
   from the run directory the `llama-benchy.md` links to
-- tool-eval-bench, llmprobe — `ts` in their `manifest.json`
+- tool-eval-bench, llmprobe — `ts` in their `manifest.json` (or `manifest.json.gz`)
 
 `parseWhen()` accepts all of those shapes (`YYYY-MM-DD`, dated directory
 names, `YYYYmmdd-HHMMSS`, ISO timestamps) and compares against local

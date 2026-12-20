@@ -2,9 +2,11 @@
 """Collect native llmprobe reports from <root>/<folder>/llmprobe/<run>/result.json.
 
 Usage: python3 scripts/generate-llmprobe-manifest.py [--root benchmarks] [-o FILE]
-The default output is <root>/_llmprobe-scoreboards/manifest.json, including when
---root is supplied. Only real historical directories are scanned; ``latest``
-and all symlink aliases are excluded. No input file is changed.
+The default output is <root>/_llmprobe-scoreboards/manifest.json.gz, including
+when --root is supplied. An output name ending in ``.gz`` is written
+gzip-compressed; any other name is plain JSON. Only real historical directories
+are scanned; ``latest`` and all symlink aliases are excluded. No input file is
+changed.
 
 Manifest v1: {schema_version, generated_at, count, skipped, warnings, runs}.
 ``skipped`` contains path-prefixed diagnostics for excluded runs/aliases;
@@ -40,6 +42,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import gzip
 import json
 import os
 from pathlib import Path
@@ -240,15 +243,22 @@ def build_manifest(root: str | Path) -> dict[str, Any]:
 
 
 def write_manifest(output: Path, manifest: dict[str, Any]) -> None:
-    """Replace in the destination directory, so readers never see partial JSON."""
+    """Replace in the destination directory, so readers never see partial JSON.
+
+    An output name ending in ``.gz`` is gzip-compressed with a zero mtime, so
+    equal manifests keep equal bytes; any other name is written as plain JSON.
+    """
+    payload = (json.dumps(manifest, indent=2, ensure_ascii=False, allow_nan=False)
+               + "\n").encode("utf-8")
+    if output.name.endswith(".gz"):
+        payload = gzip.compress(payload, compresslevel=9, mtime=0)
     output.parent.mkdir(parents=True, exist_ok=True)
     temporary = None
     try:
-        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=output.parent,
+        with tempfile.NamedTemporaryFile(mode="wb", dir=output.parent,
                                          prefix=f".{output.name}.", suffix=".tmp", delete=False) as stream:
             temporary = Path(stream.name)
-            json.dump(manifest, stream, indent=2, ensure_ascii=False, allow_nan=False)
-            stream.write("\n")
+            stream.write(payload)
             stream.flush()
             os.fsync(stream.fileno())
         temporary.chmod(0o644)
@@ -263,12 +273,13 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--root", type=Path, default=default_root, help="benchmarks directory")
     parser.add_argument("-o", "--output", type=Path,
-                        help="output path (default: <root>/_llmprobe-scoreboards/manifest.json)")
+                        help="output path (default: <root>/_llmprobe-scoreboards/manifest.json.gz; "
+                             "a .gz name is gzip-compressed)")
     args = parser.parse_args(argv)
     if not args.root.is_dir():
         print(f"error: not a directory: {args.root}", file=sys.stderr)
         return 2
-    output = args.output if args.output is not None else args.root / "_llmprobe-scoreboards" / "manifest.json"
+    output = args.output if args.output is not None else args.root / "_llmprobe-scoreboards" / "manifest.json.gz"
     try:
         manifest = build_manifest(args.root)
         write_manifest(output, manifest)

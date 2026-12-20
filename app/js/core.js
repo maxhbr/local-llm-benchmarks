@@ -100,6 +100,15 @@ function colorFor(name) {
 // loads. Evict failures so a later visit can retry a missing source.
 const DASHBOARD_JSON = new Map();
 const DASHBOARD_PENDING = new Set();
+// Manifests that are too large for a plain repo blob (llmprobe) are stored
+// gzip-compressed; DecompressionStream is the browser-side decoder.
+function parseDashboardResponse(url, response) {
+  if (!url.endsWith(".gz")) return response.json();
+  if (typeof DecompressionStream !== "function" || !response.body) {
+    return Promise.reject(new Error(`${url}: this browser cannot decompress gzip manifests`));
+  }
+  return new Response(response.body.pipeThrough(new DecompressionStream("gzip"))).json();
+}
 function loadDashboardJson(url, reload = false) {
   // Even forced reloads share an in-flight request. Otherwise the overview
   // and a detailed tab could apply old/new responses in the wrong order.
@@ -107,7 +116,7 @@ function loadDashboardJson(url, reload = false) {
   DASHBOARD_PENDING.add(url);
   const pending = fetch(url, { cache: "no-cache" }).then(response => {
     if (!response.ok) throw new Error(`${url}: ${response.status} ${response.statusText}`);
-    return response.json();
+    return parseDashboardResponse(url, response);
   }).then(data => {
     if (window.ModelOverview) window.ModelOverview.updateManifest(url, data);
     return data;

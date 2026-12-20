@@ -1,13 +1,13 @@
 // llmprobe native reports: phases, scatter, per-run detail.
 //
-// Lazily loads _llmprobe-scoreboards/manifest.json on the first llmp-* tab.
+// Lazily loads _llmprobe-scoreboards/manifest.json.gz on the first llmp-* tab.
 
 // LLMPROBE — native JSON reports, loaded only on first tab visit.
 // Manifest: python3 ../scripts/generate-llmprobe-manifest.py
 // No headline blending, text scraping, or fabricated zero measurements.
 // ====================================================================
 window.LlmProbe = (function () {
-  const URL = "_llmprobe-scoreboards/manifest.json";
+  const URL = "_llmprobe-scoreboards/manifest.json.gz";
   const PHASES = ["coverage", "conformance", "capability", "agentic", "fidelity", "performance"];
   let manifest = null, runs = [], loaded = false, loading = null, selected = null;
   let sort = { key: "ts", dir: "desc" };

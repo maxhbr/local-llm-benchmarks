@@ -13,7 +13,7 @@
 #   5. scripts/generate-tool-eval-manifest.py --root benchmarks
 #        -> writes benchmarks/_tool-eval-scoreboards/manifest.json (tool-eval-bench runs)
 #   6. scripts/generate-llmprobe-manifest.py --root benchmarks
-#        -> writes benchmarks/_llmprobe-scoreboards/manifest.json (native llmprobe reports)
+#        -> writes benchmarks/_llmprobe-scoreboards/manifest.json.gz (native llmprobe reports)
 #   7. nix run .#serve -- <benchdir>
 #        -> regenerates on change and serves app/ + <benchdir> with live reload
 #           (skip with --no-serve)
@@ -74,7 +74,7 @@ step "5/7  generate-tool-eval-manifest.py --root $BENCH_DIR"
 "$PY" scripts/generate-tool-eval-manifest.py --root "$BENCH_DIR" -o "$TOOL_EVAL_OUT"
 echo "Wrote $TOOL_EVAL_OUT"
 
-LLMPROBE_OUT="$BENCH_DIR/_llmprobe-scoreboards/manifest.json"
+LLMPROBE_OUT="$BENCH_DIR/_llmprobe-scoreboards/manifest.json.gz"
 step "6/7  generate-llmprobe-manifest.py --root $BENCH_DIR"
 "$PY" scripts/generate-llmprobe-manifest.py --root "$BENCH_DIR" -o "$LLMPROBE_OUT"
 echo "Wrote $LLMPROBE_OUT"

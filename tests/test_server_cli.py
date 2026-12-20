@@ -98,7 +98,7 @@ class GeneratedFileTests(unittest.TestCase):
             "aider-pertest.json",
             "aider-pertest.csv",
             "_tool-eval-scoreboards/manifest.json",
-            "_llmprobe-scoreboards/manifest.json",
+            "_llmprobe-scoreboards/manifest.json.gz",
             "GLM-5.2/aider.computed.yaml",
             "GLM-5.2/aider-diff.computed.yaml",
         ]

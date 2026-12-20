@@ -25,6 +25,28 @@ function loader(fetch) {
   return { load: context.module.exports, updates };
 }
 const response = data => ({ ok: true, json: async () => data });
+// The loader decodes gzipped manifests in the browser; hand the test context
+// the same web globals the page provides.
+function gzipLoader(data) {
+  const { gzipSync } = require("node:zlib");
+  const body = new Response(gzipSync(Buffer.from(JSON.stringify(data)))).body;
+  const context = { fetch: async () => ({ ok: true, body }), module: { exports: null },
+    window: {}, Response, DecompressionStream };
+  vm.runInNewContext(source, context);
+  return context.module.exports;
+}
+
+test("gzip manifest URLs are decompressed before parsing", async () => {
+  const data = { runs: [{ run: "compressed" }] };
+  assert.deepEqual(await gzipLoader(data)("_llmprobe-scoreboards/manifest.json.gz"), data);
+});
+
+test("a gzip URL without DecompressionStream rejects instead of hanging", async () => {
+  const context = { fetch: async () => ({ ok: true, body: null }), module: { exports: null },
+    window: {}, Response };
+  vm.runInNewContext(source, context);
+  await assert.rejects(context.module.exports("x.json.gz"), /cannot decompress gzip/);
+});
 
 test("normal and forced requests share one in-flight fetch across tabs", async () => {
   const pending = deferred();

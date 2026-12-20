@@ -417,7 +417,7 @@ function deferred() {
 const tick = () => new Promise(resolve => setImmediate(resolve));
 const URLS = {
   toolEval: "_tool-eval-scoreboards/manifest.json",
-  llmprobe: "_llmprobe-scoreboards/manifest.json",
+  llmprobe: "_llmprobe-scoreboards/manifest.json.gz",
 };
 
 test("create mounts usable base rows when every optional manifest fails, with diagnostics and no reloads", async () => {

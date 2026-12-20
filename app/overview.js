@@ -180,7 +180,7 @@
     const sources = { toolEval: [], llmprobe: [] };
     const diagnostics = new Map();
     const jobs = [["toolEval", "_tool-eval-scoreboards/manifest.json"],
-      ["llmprobe", "_llmprobe-scoreboards/manifest.json"]];
+      ["llmprobe", "_llmprobe-scoreboards/manifest.json.gz"]];
     let rows = [], started = false, loading = false, sort = { key: "name", direction: "asc" };
     const esc = value => String(value ?? "").replace(/[&<>"']/g, c =>
       ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

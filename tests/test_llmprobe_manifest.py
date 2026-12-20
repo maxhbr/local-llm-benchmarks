@@ -1,6 +1,7 @@
 """Stdlib tests for shared native validation and history; no llmprobe install required."""
 
 import importlib.util
+import gzip
 import json
 import os
 from pathlib import Path
@@ -589,9 +590,9 @@ class ManifestTests(unittest.TestCase):
                                 cwd=self.base, capture_output=True, text=True,
                                 env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONPATH": ""})
         self.assertEqual(result.returncode, 0, result.stderr)
-        output = self.root / "_llmprobe-scoreboards" / "manifest.json"
+        output = self.root / "_llmprobe-scoreboards" / "manifest.json.gz"
         self.assertTrue(output.is_file())
-        self.assertEqual(json.loads(output.read_text(encoding="utf-8"))["count"], 1)
+        self.assertEqual(json.loads(gzip.decompress(output.read_bytes()))["count"], 1)
         self.assertIn("1 runs", result.stdout)
         self.assertEqual(before, {path: path.read_bytes() for path in run_dir.iterdir()})
         self.assertFalse(list(output.parent.glob("*.tmp")))
@@ -607,6 +608,19 @@ class ManifestTests(unittest.TestCase):
                                 capture_output=True, text=True)
         self.assertEqual(result.returncode, 2)
         self.assertIn("not a directory", result.stderr)
+
+    def test_gzip_output_is_compressed_deterministic_and_atomic(self):
+        output = self.root / "manifest.json.gz"
+        expected = self.build()
+        manifest.write_manifest(output, expected)
+        manifest.write_manifest(output, expected)
+        payload = output.read_bytes()
+        self.assertEqual(payload[:2], b"\x1f\x8b")
+        self.assertEqual(json.loads(gzip.decompress(payload)), expected)
+        self.assertEqual(list(output.parent.glob("*.tmp")), [])
+        # Identical manifests compress to identical bytes (zero mtime, no name).
+        manifest.write_manifest(self.root / "again.json.gz", expected)
+        self.assertEqual((self.root / "again.json.gz").read_bytes(), payload)
 
     def test_atomic_write_replaces_only_after_complete_json_is_written(self):
         output = self.root / "manifest.json"

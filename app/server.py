@@ -40,6 +40,7 @@ GENERATED_NAMES = frozenset({
     "aider-pertest.json",
     "aider-pertest.csv",
     "manifest.json",  # only the ones inside _*-scoreboards/, see below
+    "manifest.json.gz",  # llmprobe: written gzipped, same location rule
 })
 GENERATED_DIRS = frozenset({
     "_tool-eval-scoreboards",
