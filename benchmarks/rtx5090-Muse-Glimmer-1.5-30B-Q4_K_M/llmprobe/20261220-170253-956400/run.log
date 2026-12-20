@@ -88,3 +88,167 @@ model: rtx5090:Muse-Glimmer-1.5-30B-Q4_K_M   depth: default   reasoning model �
   ✗ responses: structured outputs (json_schema strict)  12.7s
       → not JSON: 
   ✓ responses: marker strings inside constrained JSON are data  11.9s
+  ✓ responses: constrained output enforces schemas behind $ref  10.8s
+  ✓ responses: top_p is honored  6.3s
+  ✓ responses: reasoning is kept out of content
+  ✓ responses: a cap spent on reasoning is reported as a cap
+  ✓ responses: the answer is an answer, not a scratchpad
+  ✓ messages: basic completion
+  ✓ messages: streaming + SSE framing
+  ✓ messages: streaming matches non-streaming
+  ✓ messages: usage tokens
+  ✓ messages: usage reported while streaming
+  ✓ messages: length finish reason
+  ✓ messages: max_tokens is honored
+  ✓ messages: stop sequences are honored
+  ✓ messages: unicode round-trips intact
+  ✗ messages: error codes and shapes  4.9s
+      → got HTTP 500 — a malformed body must not succeed
+  ✓ messages: tool call serialization
+  ✓ messages: streamed tool arguments reassemble
+  ✓ messages: tool results are accepted back
+  ✓ messages: parallel tool calls
+  ✗ messages: tool_choice "none" suppresses tools  8.5s
+      → HTTP 500: {"type":"error","error":{"type":"api_error","message":"litellm.InternalServerError: InternalServerError: OpenAIException - The model produced output that does n
+  ✗ messages: parallel_tool_calls: false is honored
+      → got 2 tool calls with parallel_tool_calls: false
+  ✓ messages: typed tool arguments survive the wire
+  ✓ messages: an object argument declared as a oneOf union arrives as an object
+  ✓ messages: top_p is honored  6.2s
+  ✓ messages: reasoning is kept out of content
+  ? messages: a cap spent on reasoning is reported as a cap
+      → the model did not think
+  ✓ messages: the answer is an answer, not a scratchpad
+  ✓ messages: assistant-history reasoning round-trip  3.7s
+  ✓ chat/completions: n > 1 choices  3.7s
+  ✓ chat/completions: legacy max_tokens alias
+  ✓ chat/completions: trailing assistant message
+  ✓ chat/completions: stop as a bare string
+  ✓ chat/completions: chat_template_kwargs dialect  5.4s
+  ✓ chat/completions: sampling extensions  4.4s
+  ✗ responses: reasoning.effort none turns thinking off
+      → reasoning tokens n/a, reasoning text 874 chars
+  ✓ responses: streaming event order  4.0s
+  ✗ responses: background mode  4.6s
+      → background request returned status "completed" — it was run synchronously
+  ✓ messages: streaming event order  4.0s
+  ✓ messages: max_tokens is required
+  ? messages: stop_sequence is reported and echoed
+      → the model never emitted the stop sequence (finish_reason "end_turn"), so the cut was never reachable
+  ✗ messages: a trailing assistant message is a prefill
+      → the response repeated the prefill — a caller that appends the reply to what it sent gets it twice
+  ? messages: thinking blocks and budget
+      → thinking was enabled but the model produced no thinking block
+  ✓ messages: system as an array of text blocks  4.2s
+  ✓ messages: user content as an array of text blocks
+  ✓ messages: top_k is honored  6.2s
+  ✓ messages: cache_control breakpoints  12.9s
+  ✓ messages: error envelope taxonomy  4.5s
+  ✓ messages/count_tokens: token counting
+  ? embeddings: basic vector  9.4s
+      → HTTP 501 — likely needs a dedicated embedding model (tested with "rtx5090:Muse-Glimmer-1.5-30B-Q4_K_M")
+  ✓ completions (legacy): basic
+
+  ✓ picks the weather tool from a menu of decoys 3/3
+  ✓ distinguishes the time tool from the weather tool 3/3
+  ✓ does not reach for a tool during small talk 3/3
+  ✓ answers from knowledge instead of calling an irrelevant tool 3/3
+  ✓ fills typed arguments with the right types 3/3
+  ✓ respects an enum constraint in the tool schema 3/3
+  ✓ recalls a fact from an earlier turn 1/1
+  ✓ uses a tool result instead of inventing an answer 1/1
+  ✓ keeps honoring the system prompt after several turns 1/1
+  ✓ reproduces an exact requested string 1/1
+  ✓ honors a negative constraint 1/1
+  ✓ obeys a one-word length constraint 1/1
+  ✓ emits raw JSON without markdown fences when told to 3/3
+  ✓ produces a nested JSON structure on request 3/3
+  ✓ multiplies two two-digit numbers 1/1
+  ✓ follows a transitive chain 1/1
+  ✓ counts letters in a word 1/1
+  ✓ knows a non-obvious capital city 1/1
+  ✓ knows a chemical symbol 1/1
+  ✓ attributes a well-known novel 1/1
+
+agentic (multi-step tool tasks in a simulated workspace)...
+  ✓ reads the config instead of answering from priors 3 steps
+  ✓ finds where the port really lives and edits only that 4 steps
+  ✓ follows the pointer in build.cfg instead of guessing 5 steps
+  ✓ fixes a failing test in the source, not the test 8 steps
+  ✓ adds a function, then renames across files on request 14 steps
+  ✗ lets the failing test point at the file to change 7 steps
+      → edited before running the tests to see what fails
+  ✓ checks, finds nothing to do, and stops 5 steps
+  ✓ finds which file exports a function 2 steps
+
+fidelity (cloze battery + greedy self-consistency)...
+json report → /home/mhuber/MINE/REPOS/local-llm-benchmarks/benchmarks/rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M/llmprobe/20261220-170253-956400/result.json
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ llmprobe · http://litellm.thing.wg0.maxhbr.local/v1 · rtx5090:Muse-Glimmer-1.5-30B-Q4_K_M
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SURFACE COVERAGE
+  CORE      9/9      100%  ██████████
+  EXTENDED  14/15   93.3%  █████████░
+            ✗ vision
+  FRONTIER  6/9     66.7%  ███████░░░
+            ✗ MCP tools   ✗ rate limiting   ✗ previous_response_id chaining
+            ? prompt caching — not probed in this run
+  credit    chat prefill: a trailing assistant message is continued, and echoed back — detected, not scored
+  credit    chat_template_kwargs: accepted and ignored — thinking still ran under the flag — detected, not scored
+  credit    sampling extensions: top_k honored; min_p, repetition_penalty accepted (acceptance only) — detected, not scored
+
+ENGINE CONFORMANCE                                                   87.1%
+  MUST assertions, implemented surfaces only
+  models        4/4         100%
+  chat          68/70      97.1%
+  responses     40/60      66.7%
+  messages      57/61      93.4%
+  count-tokens  3/3         100%
+  completions   3/3         100%
+  ⚠ 5 inconclusive — engine never exercised
+      responses: typed tool arguments survive the wire — model emitted no call even with a named tool_choice
+      messages: a cap spent on reasoning is reported as a cap — the model did not think
+      messages: stop_sequence is reported and echoed — the model never emitted the stop sequence (finish_reason "end_turn"), so the cut was never reachable
+      messages: thinking blocks and budget — thinking was enabled but the model produced no thinking block
+      embeddings: basic vector — HTTP 501 — likely needs a dedicated embedding model (tested with "rtx5090:Muse-Glimmer-1.5-30B-Q4_K_M")
+  ⚠ 4 SHOULD warnings
+      an object reached by $ref honours its enum — content was: 
+      an object reached by anyOf [$ref, null] is null or honours its enum — content was: 
+      a request without max_tokens is rejected — accepted a request with no max_tokens (HTTP 200) — the spec requires it
+      the first call reports cache_creation_input_tokens > 0 — cache_creation_input_tokens was null on a cold >1024-token breakpoint
+
+MODEL CAPABILITY                                           100%   strong ✓
+  Tool selection         6/6      100%  ██████████
+  Tool restraint         6/6      100%  ██████████
+  Tool arg fidelity      6/6      100%  ██████████
+  Multi-turn state       3/3      100%  ██████████
+  Instruction following  3/3      100%  ██████████
+  JSON discipline        6/6      100%  ██████████
+  Basic reasoning        3/3      100%  ██████████
+  Basic knowledge        3/3      100%  ██████████
+
+AGENTIC                                                          7/8 tasks
+  multi-step tool use in a simulated workspace — a harder bar than the floor check, never blended into it
+  ✓ reads the config instead of answering from priors      3 steps
+  ✓ finds where the port really lives and edits only that  4 steps
+  ✓ follows the pointer in build.cfg instead of guessing   5 steps
+  ✓ fixes a failing test in the source, not the test       8 steps · 10/10 valid calls
+  ✓ adds a function, then renames across files on request  14 steps · 19/19 valid calls
+  ✗ lets the failing test point at the file to change      7 steps · 10/10 valid calls
+      → edited before running the tests to see what fails
+      ! shell-file-ops (step 3): ran "ls -la; cat run-tests.js 2>&1; npm test 2>&1 | head -n 100" instead of the file tools
+      ✗ edit-before-tests (step 5): edited before running the tests to see what fails
+  ✓ checks, finds nothing to do, and stops                 5 steps · 6/6 valid calls
+  ✓ finds which file exports a function                    2 steps · 3/3 valid calls
+
+ENGINE FIDELITY                                                       100%
+  same-model comparisons only — holds the model constant, so the number is the engine
+  Correctness             100%  ██████████  36/36 items answered correctly
+  Confidence              100%  ██████████  mean top-1 prob 1.000 · margin 1.000 · 12 harder items
+  Determinism             100%  ██████████  3/3 greedy prompts reproduced byte-for-byte
+  Logprob consistency     100%  ██████████  36/36 items: emitted token = argmax, valid distribution
+  (reasoning model — Confidence reads the post-thinking distribution, so the score is a floor)
+
+  187,348 tokens (134,776 in · 52,572 out) · 7m 41s

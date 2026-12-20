@@ -1,0 +1,13 @@
+==========================================================================================
+RUN SUMMARY  (20261220-182612)
+==========================================================================================
+Endpoint             | Model                               | Benchmark      | rc  | dur(s)   | status
+------------------------------------------------------------------------------------------
+litellm.thing.wg0    | rtx5090:Muse-Glimmer-1.5-30B-INT4   | smoke          | 0   | 0.0      | OK
+litellm.thing.wg0    | rtx5090:Muse-Glimmer-1.5-30B-INT4   | aider          | 130 | 3103.5   | FAIL (rc!=0)
+litellm.thing.wg0    | rtx5090:Muse-Glimmer-1.5-30B-Q4_K_M | smoke          | 0   | 0.0      | OK
+litellm.thing.wg0    | rtx5090:Muse-Glimmer-1.5-30B-Q4_K_M | aider          | 130 | 11.1     | FAIL (interrupted)
+litellm.thing.wg0    | rtx5090:Muse-Glimmer-1.5-30B-Q6_K   | smoke          | -   | -        | SKIP (not run)
+litellm.thing.wg0    | rtx5090:Muse-Glimmer-1.5-30B-Q6_K   | aider          | -   | -        | SKIP (not run)
+------------------------------------------------------------------------------------------
+Total: 6   OK: 2   FAIL: 2   SKIP: 2
