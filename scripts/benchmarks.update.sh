@@ -89,8 +89,8 @@ if [[ "$SERVE" -eq 1 ]]; then
         exit 1
     fi
     step "7/7  nix run .#serve -- $BENCH_DIR (HTTP_PORT=$HTTP_PORT)"
-    printf '\n\033[1;32mAll done. Serving app/ + %s at http://localhost:%s/\033[0m\n' \
-        "$BENCH_DIR" "$HTTP_PORT"
+    printf '\n\033[1;32mAll done. Serving app/ + %s at http://localhost:%s/ (started at %s)\033[0m\n' \
+        "$BENCH_DIR" "$HTTP_PORT" "$(date '+%Y-%m-%d %H:%M:%S %Z')"
     export HTTP_PORT
     exec nix run .#serve -- "$BENCH_DIR"
 else
