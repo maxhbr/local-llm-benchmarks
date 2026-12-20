@@ -1,6 +1,6 @@
 ---
 name: create-bench-toml
-description: Create a new benchmark TOML config for run_benchmarks.py by interviewing the user (endpoint URL/port, endpoint name, model, alias), listing available models via the service's /v1/models endpoint, and writing a ready-to-run benchmarks.*.toml for any of the six benchmarks (smoke, llama-benchy, agent-bench, aider, terminal-bench, tool-eval-bench), or auto-generating configs for a LiteLLM/single-endpoint fleet via scripts/generate-benchmarks-toml.sh. Use when the user asks to "add a new benchmark config", "create a toml for <service>", "benchmark the service on port X", or similar.
+description: Create a new benchmark TOML config for run_benchmarks.py by interviewing the user (endpoint URL/port, endpoint name, model, alias), listing available models via the service's /v1/models endpoint, and writing a ready-to-run benchmarks.*.toml for any of the benchmark suites (smoke, llama-benchy, aider, terminal-bench, tool-eval-bench, llmprobe), or auto-generating configs for a LiteLLM/single-endpoint fleet via scripts/generate-benchmarks-toml.sh. Use when the user asks to "add a new benchmark config", "create a toml for <service>", "benchmark the service on port X", or similar.
 ---
 
 # Create a Benchmark TOML
@@ -56,7 +56,6 @@ the `BENCHMARKS` map in `run_benchmarks.py`; verify with
 |-------------------|------------------------------|--------------|
 | `smoke`             | (inline in run_benchmarks.py) | tiny liveness check ("Say 'pong'"); always auto-run first for every model (never needs to be listed) and gates the others — on failure that model's remaining benchmarks are skipped; writes `smoke.ok` / `smoke.fail`, skips if ok marker exists |
 | `llama-benchy`      | `llama-benchy-benchmarks.sh` | prompt/decode tokens-per-second sweep (pp2048, tg128, …) |
-| `agent-bench`       | `agent_bench.py` | structured tool-call + unit-conversion + summary task; scoreboard in `benchmarks/_agent-bench-scoreboards/` |
 | `aider`             | `aider-polyglot-benchmarks.sh` | Aider polyglot coding exercises in a container (needs a coder-ish model) |
 | `terminal-bench`    | `terminal-bench-benchmarks.sh` | terminal-task agent benchmark via Harbor (reasoning) |
 | `tool-eval-bench`   | `tool-eval-bench-benchmarks.sh` | 69 multi-turn tool-call quality scenarios (`--short` 15, `--hardmode` 84); endpoint must support the OpenAI `tools` API; optional `--perf` throughput sweep |
@@ -86,7 +85,7 @@ name       = "<endpoint-name>"
 url        = "http://<host>:<port>/v1"
 api_key    = "EMPTY"
 benchmarks = ["llama-benchy"]
-# remaining options: "agent-bench", "aider", "terminal-bench", "tool-eval-bench"
+# remaining options: "aider", "terminal-bench", "tool-eval-bench", "llmprobe"
 
   [[endpoints.models]]
   name = "<exact model id from /v1/models>"
@@ -130,8 +129,8 @@ benchmarks). Then give the user the commands to run for real:
 ```bash
 scripts/run_benchmarks.py --config benchmarks.<endpoint-name>.toml            # run once
 scripts/run_benchmarks.py --config benchmarks.<endpoint-name>.toml --new      # re-run, ignoring existing outputs
-scripts/run_benchmarks.py --config benchmarks.<endpoint-name>.toml --only agent-bench
-# ^ only agent-bench: no auto smoke and no file default (llama-benchy)
+scripts/run_benchmarks.py --config benchmarks.<endpoint-name>.toml --only tool-eval-bench
+# ^ only tool-eval-bench: no auto smoke and no file default (llama-benchy)
 ```
 
 Results land in `./benchmarks/<alias>/<bench>/<timestamp>/` with a
@@ -173,6 +172,6 @@ Post-result helpers in `scripts/` (mention if the user asks to analyse runs):
 - `extract-aider-stats.py <benchmark-dir>` — aider cumulative
   pass-rate per test count into YAML + `datasets.json`
 - `find-fastest.py` — rank models by throughput from llama-benchy.md tables
-- `generate-agent-bench-manifest.py` / `generate-aider-pertest-manifest.py`
-  — per-test case × model matrices for the dashboards
+- `generate-aider-pertest-manifest.py`
+  — per-test case × model matrix for the dashboard
 - `llama-benchy-md-to-csv.py` — llama-benchy.md → CSV

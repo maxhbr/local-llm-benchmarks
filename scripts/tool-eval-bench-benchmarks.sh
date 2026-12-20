@@ -12,10 +12,9 @@
 # the same mechanism terminal-bench uses for harbor.  The host environment is
 # expected to provide python3, uv, git and curl (the flake's devShell does so).
 #
-# Unlike the repo's agent_bench.py (which tests structured JSON output), this
-# benchmark exercises the real OpenAI `tools` API, so the serving endpoint must
-# support tool calls (e.g. vLLM --enable-auto-tool-choice, llama.cpp's tool
-# support, LiteLLM with a tool-call parser).
+# This benchmark exercises the real OpenAI `tools` API, so the serving
+# endpoint must support tool calls (e.g. vLLM --enable-auto-tool-choice,
+# llama.cpp's tool support, LiteLLM with a tool-call parser).
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

@@ -19,7 +19,6 @@ Available benchmarks (matches the flake apps and the *.sh / *.py drivers):
     aider          -> aider-polyglot-benchmarks.sh
     terminal-bench -> terminal-bench-benchmarks.sh
     tool-eval-bench -> tool-eval-bench-benchmarks.sh
-    agent-bench    -> agent_bench.py
     llmprobe       -> llmprobe_bench.py
     smoke          -> run inline by this script itself (no driver)
 
@@ -42,7 +41,7 @@ Config schema (TOML):
     name       = "local"
     url        = "http://localhost:8080/v1"
     api_key    = "EMPTY"           # optional
-    benchmarks = ["llama-benchy", "agent-bench"]  # default for this endpoint
+    benchmarks = ["llama-benchy", "tool-eval-bench"]  # default for this endpoint
 
       [[endpoints.models]]
       name       = "qwen2.5-coder-32b"
@@ -50,7 +49,7 @@ Config schema (TOML):
                                            # output dirs + summary display.  The
                                            # endpoint still receives `name` as
                                            # the model id.
-      benchmarks = ["llama-benchy", "aider", "agent-bench"]  # override
+      benchmarks = ["llama-benchy", "aider", "tool-eval-bench"]  # override
       # ("smoke" need not be listed: it is always inserted first for every
       # model and gates the others — on failure they are skipped for it)
 
@@ -65,7 +64,7 @@ Config schema (TOML):
     #   name       = "my-endpoint"
     #   url        = "http://localhost:22548/v1"
     #   api_key    = "EMPTY"
-    #   benchmarks = ["llama-benchy", "agent-bench"]
+    #   benchmarks = ["llama-benchy", "tool-eval-bench"]
     #   edit_format = "diff"     # optional: aider edit format (default: "whole")
     #   # no [[endpoints.models]] — fetches all models from the endpoint
     #
@@ -87,7 +86,7 @@ Config schema (TOML):
     # Each effort gets its own output dir: "<alias or name>-effort-<effort>".
     # Exception: a single string effort on a model with an explicit alias uses
     # the alias verbatim.  The effort is sent as the OpenAI `reasoning_effort`
-    # request field (smoke, agent-bench, aider, tool-eval-bench), as
+    # request field (smoke, aider, tool-eval-bench), as
     # llmprobe --reasoning, and as the harbor agent kwarg `reasoning_effort`
     # (terminal-bench).  llama-benchy cannot send it and ignores it.
     #
@@ -120,14 +119,13 @@ BENCHMARKS: dict[str, str | None] = {
     "aider":          "aider-polyglot-benchmarks.sh",
     "terminal-bench": "terminal-bench-benchmarks.sh",
     "tool-eval-bench": "tool-eval-bench-benchmarks.sh",
-    "agent-bench":    "agent_bench.py",
     "llmprobe":       "llmprobe_bench.py",
     "smoke":          None,  # inline: simple liveness check, writes smoke.ok
 }
 
 
-# Slug helper (mirrors agent_bench.slugify_model) so output dirs line up with
-# the other benchmarks' per-model directory naming.
+# Slug helper so output dirs line up across benchmarks' per-model directory
+# naming.
 _SLUG_RE = re.compile(r"[^a-zA-Z0-9._-]")
 
 
@@ -334,14 +332,13 @@ def _append_model_jobs(
 # Driver resolution + execution
 # ---------------------------------------------------------------------------
 # Logical bench id -> flake wrapper name (provides correct runtime deps:
-# `uv`/`python3` for llama-benchy, the `pyEnv` with openai+pydantic for
-# agent-bench, podman/docker for aider, etc).
+# `uv`/`python3` for llama-benchy and tool-eval-bench, podman/docker for
+# aider, etc).
 WRAPPERS: dict[str, str] = {
     "llama-benchy":   "llama-benchy-bench",
     "aider":          "aider-bench",
     "terminal-bench": "terminal-bench",
     "tool-eval-bench": "tool-eval-bench-bench",
-    "agent-bench":    "agent-bench",
     "llmprobe":       "llmprobe-bench",
     # "smoke" is intentionally absent — handled inline by run_smoke_job().
 }
@@ -476,9 +473,9 @@ def resolve_driver(bench: str, script_dir: Path) -> list[str]:
     """Return the argv prefix that invokes the driver for `bench`.
 
     Prefers the flake-installed wrapper on PATH (`aider-bench`,
-    `llama-benchy-bench`, `terminal-bench`, `agent-bench`) because those
-    wrappers carry the correct runtime dependencies (uv, python with
-    openai+pydantic, podman/docker, LD_LIBRARY_PATH).  Falls back to the raw
+    `llama-benchy-bench`, `terminal-bench`, `tool-eval-bench-bench`) because
+    those wrappers carry the correct runtime dependencies (uv, python,
+    podman/docker, LD_LIBRARY_PATH).  Falls back to the raw
     scripts in `script_dir` only when no wrapper is on PATH, e.g. when running
     directly out of a git checkout inside the devShell.
     """
@@ -645,7 +642,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument(
         "--only",
         default=None,
-        help="Comma-separated subset of benchmarks to run (e.g. 'llama-benchy,agent-bench'); "
+        help="Comma-separated subset of benchmarks to run (e.g. 'llama-benchy,tool-eval-bench'); "
              "'smoke' is in the plan only when explicitly listed here.",
     )
     p.add_argument("--endpoint", default=None, help="Run jobs only for this endpoint name")

@@ -6,7 +6,7 @@
 # Default behaviour reproduces the hand-built benchmarks.4000.toml:
 #   * cloud-proxied API models only
 #     (skainet*/, skainet-external/*, trustedtokens/*)
-#   * all five benchmarks enabled ("smoke" is implicit in the runner and is
+#   * four benchmarks enabled ("smoke" is implicit in the runner and is
 #     never listed: run_benchmarks.py auto-prepends it and gates the rest)
 #
 # The "not already covered" set is: (all /v1/models ids on the endpoint) minus
@@ -25,7 +25,7 @@
 #   ./scripts/generate-benchmarks-port-toml.sh 4000
 #   ./scripts/generate-benchmarks-port-toml.sh 4000 --scope all
 #   ./scripts/generate-benchmarks-port-toml.sh 4000 --scope local \
-#       --benchmarks llama-benchy,agent-bench
+#       --benchmarks llama-benchy,tool-eval-bench
 #   PORT=4000 ./scripts/generate-benchmarks-port-toml.sh
 #   PORT=4000 SCOPE=cloud BENCHMARKS=llama-benchy ./scripts/generate-benchmarks-port-toml.sh
 #
@@ -35,7 +35,7 @@
 #   --scope <s> / SCOPE      cloud | local | all  (default: cloud)
 #   --benchmarks <b> / BENCHMARKS
 #                            comma-separated benchmark ids
-#                            (default: all five; "smoke" is never a choice)
+#                            (default: all four; "smoke" is never a choice)
 #   --name <n> / ENDPOINT_NAME
 #                            endpoint name field (default: litellm-<port>)
 #   --api-key <k> / API_KEY  bearer token (default: EMPTY)
@@ -49,7 +49,7 @@ set -euo pipefail
 PORT="${PORT:-}"
 HOST="${HOST:-localhost}"
 SCOPE="${SCOPE:-cloud}"
-BENCHMARKS="${BENCHMARKS:-agent-bench,aider,llama-benchy,terminal-bench,tool-eval-bench}"
+BENCHMARKS="${BENCHMARKS:-aider,llama-benchy,terminal-bench,tool-eval-bench}"
 ENDPOINT_NAME="${ENDPOINT_NAME:-}"
 API_KEY="${API_KEY:-EMPTY}"
 OUTPUT_DIR_VALUE="${OUTPUT_DIR_VALUE:-./benchmarks}"
@@ -110,7 +110,7 @@ fi
 # Full set of selectable benchmark ids known to run_benchmarks.py's BENCHMARKS
 # map (verify with `run_benchmarks.py --list-benchmarks`). "smoke" is
 # deliberately absent: the runner always runs it and gates the others on it.
-ALL_BENCHMARKS=(agent-bench aider llama-benchy terminal-bench tool-eval-bench llmprobe)
+ALL_BENCHMARKS=(aider llama-benchy terminal-bench tool-eval-bench llmprobe)
 
 # Convert "a, b, c" -> TOML array literal: ["a", "b", "c"]
 benchmarks_toml_array() {
