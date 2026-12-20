@@ -5,7 +5,7 @@
 #   * drop opencode*, sidekick*, hermes* aliases (LiteLLM aliases, not real models)
 #   * drop bare unprefixed entries (also aliases that round-robin to a producer)
 #
-# Each model gets llama-benchy + agent-bench. Add `benchmarks = [...]` on a
+# Each model gets llama-benchy. Add `benchmarks = [...]` on a
 # specific [[endpoints.models]] entry to override (e.g. add "aider" for a
 # coder model, or "terminal-bench" for a reasoning model).
 
@@ -15,7 +15,7 @@ output_dir = "./benchmarks"
 name       = "ds4"
 url        = "http://localhost:22546/v1"
 api_key    = "EMPTY"
-benchmarks = ["llama-benchy", "agent-bench", "aider"] # 
+benchmarks = ["llama-benchy", "aider"] # 
 
 
   [[endpoints.models]]
