@@ -15,6 +15,11 @@ Which is converted into a CSV row with the columns:
     est_ppt (ms), est_ppt (ms)_err,
     e2e_ttft (ms), e2e_ttft (ms)_err
 
+Rows can be dropped deliberately: `iter_rows` refuses to emit rows for
+backends that report cached-prefill tokens as processed throughput (see
+`EXCLUDE_PP_MODELS`), because such pp numbers are not comparable with real
+prefill measurements.
+
 The `date` and `run` columns identify when the measurement was taken. Both
 come from the run directory a llama-benchy.md links to,
 ``<model-dir>/llama-benchy/<YYYYmmdd-HHMMSS>/result.md``: `run` is that
@@ -68,6 +73,21 @@ for col in VALUE_COLUMNS:
     name = "t/s" if col == "t/s (total)" else col
     CSV_HEADER.append(name)
     CSV_HEADER.append(f"{name}_err")
+
+
+# Run aliases (benchmark dir names) whose pp (prefill) rows are dropped:
+# these backends count cached prefill as processed tokens, so their pp2048
+# numbers are wildly inflated (millions of tok/s with a ttfr of a few ms)
+# and must not be compared with real prefill measurements.  Generation (tg)
+# rows are unaffected and stay in.
+# Substring match on the alias, case-insensitive.
+EXCLUDE_PP_MODELS: list[str] = ["ninfer"]
+
+
+def pp_excluded(model_key: str) -> bool:
+    """True when this run alias's pp rows must be dropped (cached-prefill bug)."""
+    lowered = model_key.lower()
+    return any(marker in lowered for marker in EXCLUDE_PP_MODELS)
 
 
 # Matches e.g. "pp2048 (c1)", "tg128 @ d8192 (c2)", "pp2048 @ d16384 (c4)".
@@ -214,6 +234,12 @@ def iter_rows(path: Path, model_key: str | None = None,
             )
             continue
         kind, depth, conc = parsed
+
+        # Cached-prefill backends report impossible pp throughput; drop those
+        # rows (see EXCLUDE_PP_MODELS) instead of letting them skew the tables.
+        key = model_key or model_cell
+        if kind.startswith("pp") and pp_excluded(key):
+            continue
 
         date, run = stamp if stamp is not None else run_stamp(path)
         out: list[str] = [model_key or model_cell, date, run, kind, depth, conc]

@@ -93,5 +93,50 @@ class CsvShapeTests(unittest.TestCase):
             self.assertEqual([(r["date"], r["run"]) for r in rows], [("", ""), ("", "")])
 
 
+class CachedPrefillExclusionTests(unittest.TestCase):
+    """Backends that count cached prefill as processed tokens report impossible
+    pp2048 numbers (millions of tok/s at a ttfr of a few ms). Their pp rows are
+    dropped at parse time; the valid tg rows must survive."""
+
+    NINFER_TABLE = TABLE.replace(
+        "rtx5090:Qwen3-Q4",
+        "rtx5090-ninfer-dockerized-Qwen3-Q4",
+    )
+
+    def convert(self, md: Path, model_key: str) -> list[dict]:
+        rows = list(llama_csv.iter_rows(md, model_key, llama_csv.run_stamp(md)))
+        out = io.StringIO()
+        llama_csv.write_csv(rows, out)
+        return list(csv.DictReader(io.StringIO(out.getvalue())))
+
+    def test_ninfer_pp_rows_are_dropped_tg_rows_stay(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            md = Path(tmp) / "rtx5090-ninfer-dockerized-Qwen3-Q4.md"
+            md.write_text(self.NINFER_TABLE)
+            rows = self.convert(md, "rtx5090-ninfer-dockerized-Qwen3-Q4")
+            self.assertEqual([r["test"] for r in rows], ["tg128"])
+            self.assertEqual(rows[0]["t/s"], "50.00")
+
+    def test_matching_alias_drops_pp_even_with_unrelated_raw_cell(self):
+        # The exclusion keys on the run alias (benchmark dir name), not on the
+        # raw model cell, which can be an opaque endpoint id.
+        with tempfile.TemporaryDirectory() as tmp:
+            md = Path(tmp) / "rtx5090-ninfer-dockerized-X.md"
+            md.write_text(self.NINFER_TABLE)
+            rows = self.convert(md, "rtx5090-ninfer-dockerized-X")
+            self.assertEqual([r["test"] for r in rows], ["tg128"])
+
+    def test_normal_model_keeps_both_rows(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            md = Path(tmp) / "plain.md"
+            md.write_text(TABLE)
+            rows = self.convert(md, "plain")
+            self.assertEqual([r["test"] for r in rows], ["pp2048", "tg128"])
+
+    def test_marker_list_is_documented_and_lowercased(self):
+        self.assertTrue(all(m == m.lower() for m in llama_csv.EXCLUDE_PP_MODELS))
+        self.assertIn("ninfer", llama_csv.EXCLUDE_PP_MODELS)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -19,12 +19,30 @@ from __future__ import annotations
 
 import argparse
 import glob
+import importlib.util
 import io
 import os
 import re
 import sys
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Optional, TextIO
+
+# Share the cached-prefill exclusion list with the canonical parser so the
+# two scripts never disagree on which pp rows are invalid.
+_HERE = Path(__file__).resolve().parent
+_spec = importlib.util.spec_from_file_location(
+    "_md2csv", _HERE / "llama-benchy-md-to-csv.py"
+)
+_md2csv = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_md2csv)
+EXCLUDE_PP_MODELS = _md2csv.EXCLUDE_PP_MODELS
+
+
+def _pp_excluded(model_name: str) -> bool:
+    """True when this run alias's pp rows must be dropped (cached-prefill bug)."""
+    lowered = model_name.lower()
+    return any(marker in lowered for marker in EXCLUDE_PP_MODELS)
 
 
 @dataclass
@@ -97,6 +115,8 @@ def parse_markdown_table(filepath: str, model_display: str | None = None) -> lis
             if model_display:
                 model_name = model_display
 
+            if "pp" in test.split()[0].lower() and _pp_excluded(model_display or model_full):
+                continue
             results.append(BenchmarkResult(
                 model_name=model_name,
                 gpu=gpu,
