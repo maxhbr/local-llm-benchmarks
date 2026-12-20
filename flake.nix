@@ -1,5 +1,5 @@
 {
-  description = "Local LLM Benchmarks - unified runners for aider, llama-benchy, terminal-bench, tool-eval-bench, agent_bench and llmprobe";
+  description = "Local LLM Benchmarks - unified runners for aider, llama-benchy, terminal-bench, tool-eval-bench and llmprobe";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/e9a7635a57597d9754eccebdfc7045e6c8600e6b";
 
@@ -8,8 +8,6 @@
       system = "x86_64-linux";
       pkgs = import nixpkgs { inherit system; };
       lib = pkgs.lib;
-
-      pyEnv = pkgs.python3.withPackages (ps: with ps; [ openai pydantic ]);
 
       # Interpreter for the dashboard dev server (nix run .#serve).
       servePython = pkgs.python3.withPackages (ps: with ps; [ aiohttp watchfiles ]);
@@ -25,7 +23,6 @@
         cp ${./scripts/llama-benchy-benchmarks.sh}       $out/scripts/llama-benchy-benchmarks.sh
         cp ${./scripts/terminal-bench-benchmarks.sh}     $out/scripts/terminal-bench-benchmarks.sh
         cp ${./scripts/tool-eval-bench-benchmarks.sh}    $out/scripts/tool-eval-bench-benchmarks.sh
-        cp ${./scripts/agent_bench.py}                   $out/scripts/agent_bench.py
         cp ${./scripts/llmprobe_bench.py}                $out/scripts/llmprobe_bench.py
         cp ${./scripts/run_benchmarks.py}                $out/scripts/run_benchmarks.py
         chmod +x $out/scripts/*.sh $out/scripts/*.py
@@ -79,14 +76,6 @@
         runtimeInputs = with pkgs; [ uv python3 ];
       };
 
-      agent-bench = pkgs.writeShellApplication {
-        name = "agent-bench";
-        runtimeInputs = commonRuntime;
-        text = ''
-          exec ${pyEnv}/bin/python ${src}/scripts/agent_bench.py "$@"
-        '';
-      };
-
       # The driver installs the pinned npm release into work/ on first use.
       llmprobe-bench = pkgs.writeShellApplication {
         name = "llmprobe-bench";
@@ -106,7 +95,6 @@
           llama-benchy-bench
           terminal-bench
           tool-eval-bench-bench
-          agent-bench
           llmprobe-bench
         ];
         text = ''
@@ -138,7 +126,7 @@
     in
     {
       packages.${system} = {
-        inherit aider-bench llama-benchy-bench terminal-bench tool-eval-bench-bench agent-bench llmprobe-bench run-benchmarks serve;
+        inherit aider-bench llama-benchy-bench terminal-bench tool-eval-bench-bench llmprobe-bench run-benchmarks serve;
         default = run-benchmarks;
       };
 
@@ -147,7 +135,6 @@
         llama-benchy-bench = { type = "app"; program = "${llama-benchy-bench}/bin/llama-benchy-bench"; };
         terminal-bench     = { type = "app"; program = "${terminal-bench}/bin/terminal-bench"; };
         tool-eval-bench-bench = { type = "app"; program = "${tool-eval-bench-bench}/bin/tool-eval-bench-bench"; };
-        agent-bench        = { type = "app"; program = "${agent-bench}/bin/agent-bench"; };
         llmprobe-bench     = { type = "app"; program = "${llmprobe-bench}/bin/llmprobe-bench"; };
         run-benchmarks     = { type = "app"; program = "${run-benchmarks}/bin/run-benchmarks"; };
         serve              = { type = "app"; program = "${serve}/bin/serve"; };
@@ -158,7 +145,6 @@
         packages = commonRuntime ++ (with pkgs; [
           uv
           python3
-          pyEnv
           podman
           docker
           entr
