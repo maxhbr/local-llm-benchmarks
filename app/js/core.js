@@ -28,9 +28,6 @@ function selectTab(id) {
     const el = document.getElementById("chartGrid");
     if (el && el.data) Plotly.Plots.resize(el);
   }
-  if (id.startsWith("ab-") && window.AgentBench) {
-    window.AgentBench.onTabActivated(id);
-  }
   if ((id === "aidermatrix" || id === "aidererr") && window.AiderPerTest) {
     window.AiderPerTest.onTabActivated(id);
   }
@@ -189,7 +186,7 @@ const DEPTH_STYLE = { d0: "circle", d8192: "triangle", d16384: "rect" };
 //   - llama-benchy model:   "rtx5090:Model"      (":"-prefix)
 //   - aider model:          "openai/rtx5090:Model" (optional "openai/" then ":"-prefix)
 //   - aider folder:         "rtx5090-Model"      ("-"-prefix, fallback)
-//   - agent-bench run:      r.host === "rtx5090" (host field is the GPU)
+//   - llmprobe / manifest runs: r.host === "rtx5090" (host field is the GPU)
 // Anything without a recognizable known-GPU marker is grouped as "other".
 // ====================================================================
 const KNOWN_GPUS = ["rtx5090", "gfx1151"];
@@ -215,7 +212,7 @@ function gpuFromDataset(d) {
   const folderSeg = String(d.folder || "").split("-")[0];
   return KNOWN_GPUS.includes(folderSeg) ? folderSeg : "other";
 }
-// Detect GPU for an agent-bench run: host is the GPU when it's a known one.
+// Detect GPU for a manifest run: host is the GPU when it's a known one.
 function gpuFromHost(host) {
   return KNOWN_GPUS.includes(host) ? host : "other";
 }
@@ -353,7 +350,7 @@ const textMatches = (...names) => textMatchesRaw(...names);
 // Every benchmark source records when its run happened, but in its own
 // shape: aider's computed.yaml carries `date` (YYYY-MM-DD) and `dirname`
 // (YYYY-MM-DD-HH-MM-SS--alias), llama-benchy.csv carries `date` and `run`
-// (YYYYmmdd-HHMMSS), and the agent-bench / tool-eval / llmprobe manifests
+// (YYYYmmdd-HHMMSS), and the tool-eval / llmprobe manifests
 // carry ISO `ts` next to a run directory name. One parser covers all of
 // them so a single control can filter every panel that has a date.
 // ====================================================================
@@ -537,9 +534,6 @@ function gpuList() {
   set.add("other");
   DATASETS.forEach(d => set.add(gpuFromDataset(d)));
   LLAMA_ROWS.forEach(r => set.add(gpuFromModel(r.model)));
-  if (window.AgentBench && window.AgentBench.getRuns) {
-    window.AgentBench.getRuns().forEach(r => set.add(gpuFromHost(r.host)));
-  }
   if (window.ToolEvalBench && window.ToolEvalBench.gpus) {
     window.ToolEvalBench.gpus().forEach(g => set.add(g));
   }
@@ -588,7 +582,6 @@ function renderBaseTab(id) {
 function renderAll() {
   renderBaseTab(document.querySelector(".tab.active")?.dataset.tab);
   if (window.ModelOverview) window.ModelOverview.refresh();
-  if (window.AgentBench && window.AgentBench.refresh) window.AgentBench.refresh();
   if (window.AiderPerTest && window.AiderPerTest.refresh) window.AiderPerTest.refresh();
   if (window.ToolEvalBench && window.ToolEvalBench.refresh) window.ToolEvalBench.refresh();
   if (window.LlmProbe) window.LlmProbe.refresh();

@@ -26,7 +26,7 @@
       <input id="textFilter" type="search" placeholder="Qwen*Q5" autocomplete="off" spellcheck="false"
              style="width: 120px;"
              title="Wildcard filter on the model / folder name. Use * and ? as wildcards, e.g. &quot;Qwen*Q5&quot;. Several patterns can be separated by spaces or commas (match any); prefix a pattern with - or ! to exclude it. Non-matching entries are hidden.">
-      <label class="date-filter" title="Show only runs from this day onwards. Each source uses its own recorded run date (aider's run directory, the llama-benchy run directory, and the agent-bench / tool-eval / llmprobe run timestamps); entries with no recorded date are hidden while a date is set. Clear the field to show everything.">
+      <label class="date-filter" title="Show only runs from this day onwards. Each source uses its own recorded run date (aider's run directory, the llama-benchy run directory, and the tool-eval / llmprobe run timestamps); entries with no recorded date are hidden while a date is set. Clear the field to show everything.">
         After
         <input id="dateFilter" type="date">
         <button id="dateFilterClear" type="button" title="Clear the date filter">×</button>
@@ -79,15 +79,6 @@
         <button class="tab" data-tab="llamagrid">llama-benchy grid</button>
         <button class="tab" data-tab="llamavs">llama-benchy vs</button>
         <button class="tab" data-tab="llamafactor">llama-benchy factor</button>
-      </div>
-      <div class="tab-section" data-group="agent-bench">
-        <span class="tab-group">agent bench</span>
-        <button class="tab" data-tab="ab-leaderboard">Leaderboard</button>
-        <button class="tab" data-tab="ab-bestmodel">Best per model</button>
-        <button class="tab" data-tab="ab-bars">Metric bars</button>
-        <button class="tab" data-tab="ab-timeline">Timeline</button>
-        <button class="tab" data-tab="ab-scatter">Speed vs success</button>
-        <button class="tab" data-tab="ab-runs">All runs (raw)</button>
       </div>
       <div class="tab-section" data-group="tool-eval">
         <span class="tab-group">tool-eval</span>
@@ -561,155 +552,6 @@
       <div class="scrollwrap" style="max-height: 74vh;"><table class="grid" id="lfTbl"></table></div>
     </section>
 
-    <!-- ============================================================
-         AGENT BENCH SCOREBOARDS — data from
-         _agent-bench-scoreboards/manifest.json
-         (generate with: python3 ../scripts/generate-agent-bench-manifest.py)
-         ============================================================ -->
-
-    <section class="panel" id="panel-ab-leaderboard">
-      <div class="kpis" id="abKpis"></div>
-      <div class="controls">
-        <label>Host
-          <select id="abLbHost"><option value="">all</option></select>
-        </label>
-        <label>Model filter
-          <input id="abLbFilter" type="text" placeholder="substring…" style="width: 14em;">
-        </label>
-        <label>Min runs
-          <input id="abLbMinRuns" type="number" min="0" step="1" value="0" style="width: 5em;">
-        </label>
-        <label><input id="abLbHideErrored" type="checkbox"> hide all-error runs</label>
-        <label><input id="abLbHideEmpty" type="checkbox" checked> hide empty schemas</label>
-        <span id="abLbStatus" style="color: var(--muted);"></span>
-      </div>
-      <div class="scrollwrap"><table class="grid" id="abTblLb"></table></div>
-    </section>
-
-    <section class="panel" id="panel-ab-bestmodel">
-      <div class="controls">
-        <label>Rank by
-          <select id="abBmMetric">
-            <option value="final_success_rate" selected>final_success_rate</option>
-            <option value="json_valid_rate">json_valid_rate</option>
-            <option value="tool_name_ok_rate">tool_name_ok_rate</option>
-            <option value="math_conversion_rate">math_conversion_rate</option>
-            <option value="turn_1_tps">turn_1_tps</option>
-            <option value="turn_2_tps">turn_2_tps</option>
-          </select>
-        </label>
-        <span>One row per host+model (best run on selected metric, ties broken by recency).</span>
-        <span id="abBmStatus" style="color: var(--muted);"></span>
-      </div>
-      <div class="scrollwrap"><table class="grid" id="abTblBm"></table></div>
-    </section>
-
-    <section class="panel" id="panel-ab-bars">
-      <div class="controls">
-        <label>Metric
-          <select id="abBarMetric">
-            <option value="final_success_rate" selected>final_success_rate</option>
-            <option value="json_valid_rate">json_valid_rate</option>
-            <option value="tool_name_ok_rate">tool_name_ok_rate</option>
-            <option value="math_conversion_rate">math_conversion_rate</option>
-            <option value="turn_1_tps">turn_1_tps</option>
-            <option value="turn_2_tps">turn_2_tps</option>
-          </select>
-        </label>
-        <label>Aggregation per model
-          <select id="abBarAgg">
-            <option value="best" selected>best run</option>
-            <option value="latest">latest run</option>
-            <option value="mean">mean across runs</option>
-          </select>
-        </label>
-        <label>Sort
-          <select id="abBarSort">
-            <option value="value-desc" selected>value (desc)</option>
-            <option value="value-asc">value (asc)</option>
-            <option value="model">model name</option>
-          </select>
-        </label>
-        <label>Host
-          <select id="abBarHost"><option value="">all</option></select>
-        </label>
-        <span id="abBarStatus" style="color: var(--muted);"></span>
-      </div>
-      <div class="chart-wrap" style="height: 80vh;"><canvas id="abChartBars"></canvas></div>
-    </section>
-
-    <section class="panel" id="panel-ab-timeline">
-      <div class="controls">
-        <label>Metric
-          <select id="abTlMetric">
-            <option value="final_success_rate" selected>final_success_rate</option>
-            <option value="json_valid_rate">json_valid_rate</option>
-            <option value="tool_name_ok_rate">tool_name_ok_rate</option>
-            <option value="math_conversion_rate">math_conversion_rate</option>
-            <option value="turn_1_tps">turn_1_tps</option>
-            <option value="turn_2_tps">turn_2_tps</option>
-          </select>
-        </label>
-        <label>Group by
-          <select id="abTlGroup">
-            <option value="model" selected>model</option>
-            <option value="host">host</option>
-            <option value="host_model">host:model</option>
-          </select>
-        </label>
-        <label>Host
-          <select id="abTlHost"><option value="">all</option></select>
-        </label>
-        <span>X axis: run timestamp. Click a legend entry to hide/show.</span>
-        <span id="abTlStatus" style="color: var(--muted);"></span>
-      </div>
-      <div class="chart-wrap"><canvas id="abChartTimeline"></canvas></div>
-    </section>
-
-    <section class="panel" id="panel-ab-scatter">
-      <div class="controls">
-        <label>X
-          <select id="abScX">
-            <option value="turn_2_tps" selected>turn_2_tps</option>
-            <option value="turn_1_tps">turn_1_tps</option>
-            <option value="json_valid_rate">json_valid_rate</option>
-            <option value="tool_name_ok_rate">tool_name_ok_rate</option>
-            <option value="math_conversion_rate">math_conversion_rate</option>
-          </select>
-        </label>
-        <label>Y
-          <select id="abScY">
-            <option value="final_success_rate" selected>final_success_rate</option>
-            <option value="json_valid_rate">json_valid_rate</option>
-            <option value="tool_name_ok_rate">tool_name_ok_rate</option>
-            <option value="math_conversion_rate">math_conversion_rate</option>
-            <option value="turn_1_tps">turn_1_tps</option>
-            <option value="turn_2_tps">turn_2_tps</option>
-          </select>
-        </label>
-        <label>Aggregation
-          <select id="abScAgg">
-            <option value="best" selected>best per model</option>
-            <option value="latest">latest per model</option>
-            <option value="all">all runs</option>
-          </select>
-        </label>
-        <span id="abScStatus" style="color: var(--muted);"></span>
-      </div>
-      <div class="chart-wrap"><canvas id="abChartScatter"></canvas></div>
-    </section>
-
-    <section class="panel" id="panel-ab-runs">
-      <div class="controls">
-        <label>Filter
-          <input id="abRawFilter" type="text" placeholder="run / host / model substring…"
-                 style="width: 20em;">
-        </label>
-        <span id="abRawStatus" style="color: var(--muted);"></span>
-      </div>
-      <div class="scrollwrap"><table class="grid" id="abTblRaw"></table></div>
-    </section>
-
     <section class="panel" id="panel-teb-leader">
       <div class="kpis" id="tebKpis"></div>
       <div class="controls">
@@ -823,7 +665,6 @@
        must load first; overview-model.js boots the overview against that data,
        so it must load last.  Everything in between is order-independent. -->
   <script src="js/core.js"></script>
-  <script src="js/agent-bench.js"></script>
   <script src="js/aider-pertest.js"></script>
   <script src="js/tool-eval.js"></script>
   <script src="js/llmprobe.js"></script>

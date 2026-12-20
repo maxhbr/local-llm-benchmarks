@@ -32,7 +32,7 @@ from watchfiles import awatch, Change
 
 # Files that benchmarks.update.sh writes.  They are excluded from the watch
 # stream so a regeneration cannot re-trigger itself in a loop.  This covers
-# everything update.sh produces (steps 1-7).
+# everything update.sh produces (steps 1-6).
 GENERATED_NAMES = frozenset({
     "datasets.json",
     "llama-benchy.csv",
@@ -42,7 +42,6 @@ GENERATED_NAMES = frozenset({
     "manifest.json",  # only the ones inside _*-scoreboards/, see below
 })
 GENERATED_DIRS = frozenset({
-    "_agent-bench-scoreboards",
     "_tool-eval-scoreboards",
     "_llmprobe-scoreboards",
 })

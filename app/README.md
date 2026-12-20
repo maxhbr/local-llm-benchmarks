@@ -40,7 +40,6 @@ overview.js         cross-tool overview logic (UMD: also required by tests/)
 server.py           the dev server described above
 js/core.js          tabs, data loading, global GPU/quant/text/date filters,
                     llama-benchy tables, cross-GPU factor matrix
-js/agent-bench.js   agent-bench scoreboards
 js/aider-pertest.js per-test matrix and error analysis
 js/tool-eval.js     tool-eval-bench leaderboard and matrices
 js/llmprobe.js      llmprobe reports and scatter
@@ -82,7 +81,7 @@ work as soon as they carry a date somewhere a panel can pass to
 - aider — `date` / `dirname` in `<run>/aider.computed.yaml`
 - llama-benchy — the `date` and `run` columns of `llama-benchy.csv`, taken
   from the run directory the `llama-benchy.md` links to
-- agent-bench, tool-eval-bench, llmprobe — `ts` in their `manifest.json`
+- tool-eval-bench, llmprobe — `ts` in their `manifest.json`
 
 `parseWhen()` accepts all of those shapes (`YYYY-MM-DD`, dated directory
 names, `YYYYmmdd-HHMMSS`, ISO timestamps) and compares against local

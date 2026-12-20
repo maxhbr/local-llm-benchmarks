@@ -84,17 +84,6 @@
       row.tools.llama.samples[r.test] = r;
       row.tools.llama.when = row.tools.llama.when || r.date || r.run;
     }
-    for (const r of records(sources.agent)) {
-      // The runner emits empty scoreboard entries when it skips an existing
-      // result. That is not a new measurement and must not erase its scores.
-      if (r.schema === "empty") continue;
-      const identity = r.folder || r.raw_key || (r.host ? `${r.host}:${r.model}` : r.model);
-      if (!r.model && !r.raw_key && !r.folder) continue;
-      const row = ensure(identity, r.model, r.run_name, r.host ? `${r.host}:${r.model}` : "");
-      choose(row, "agent", { run: r, when: r.ts || r.run, tie: String(r.run || ""),
-        href: typeof r.source_path === "string" ? safePath(...r.source_path.split("/"))
-          : safePath("_agent-bench-scoreboards", r.run, "scoreboard.json") });
-    }
     for (const r of records(sources.toolEval)) {
       const folder = r.folder || r.meta?.run_name || r.model;
       const row = ensure(folder, r.model, r.meta?.run_name);
@@ -130,12 +119,6 @@
           c[test] = cell(r["t/s"], `llama-benchy ${test} · ${depth} · concurrency ${concurrency}${error} tok/s`,
             { href: tools.llama.href });
         }
-      }
-      if (tools.agent) {
-        const { run: r, when, href } = tools.agent;
-        const tip = `Agent-bench · ${when || "date unknown"} · ${r.runs_n ?? "unknown"} trials · ${r.error_count ?? 0} errors`;
-        c.agent = cell(finite(r.final_success_rate) ? r.final_success_rate * 100 : null, tip, { href });
-        c.agentJson = cell(finite(r.json_valid_rate) ? r.json_valid_rate * 100 : null, tip, { href });
       }
       if (tools.toolEval) {
         const { run: r, when, href } = tools.toolEval, p = r.report || {};
@@ -181,8 +164,6 @@
     { key: "aiderFormat", label: "Edit format", group: "Aider", text: true },
     { key: "aiderFirst", label: "First try", group: "Aider", percent: true, extra: true },
     { key: "aiderSeconds", label: "Seconds / case", group: "Aider", extra: true },
-    { key: "agent", label: "Success", group: "Agent-bench", percent: true },
-    { key: "agentJson", label: "Valid JSON", group: "Agent-bench", percent: true, extra: true },
     { key: "probeConformance", label: "Conformance", group: "llmprobe", percent: true },
     { key: "probeCapability", label: "Capability", group: "llmprobe", percent: true },
     { key: "probeAgentic", label: "Agentic", group: "llmprobe", percent: true, extra: true },
@@ -196,10 +177,10 @@
   function create({ document, getBase, baseReady, loadJson, matches, dimmed, bitsFromName,
     onSourcesChanged = () => {} }) {
     const el = id => document.getElementById(id);
-    const sources = { agent: [], toolEval: [], llmprobe: [] };
+    const sources = { toolEval: [], llmprobe: [] };
     const diagnostics = new Map();
-    const jobs = [["agent", "_agent-bench-scoreboards/manifest.json"],
-      ["toolEval", "_tool-eval-scoreboards/manifest.json"], ["llmprobe", "_llmprobe-scoreboards/manifest.json"]];
+    const jobs = [["toolEval", "_tool-eval-scoreboards/manifest.json"],
+      ["llmprobe", "_llmprobe-scoreboards/manifest.json"]];
     let rows = [], started = false, loading = false, sort = { key: "name", direction: "asc" };
     const esc = value => String(value ?? "").replace(/[&<>"']/g, c =>
       ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -245,7 +226,7 @@
         + "</tr>").join("") + "</tbody>";
       const matching = visible.filter(r => !dimmed(r));
       const kpis = [["Models", matching.length], ...[["toolEval", "TOOL-EVAL"], ["llama", "llama-benchy"],
-        ["aider", "Aider"], ["agent", "Agent-bench"], ["llmprobe", "llmprobe"]]
+        ["aider", "Aider"], ["llmprobe", "llmprobe"]]
         .map(([key, label]) => [label, matching.filter(r => r.tools[key]).length])];
       el("overviewKpis").innerHTML = kpis.map(([label, value]) => `<div class="kpi"><div class="label">${label}</div><div class="value">${value}</div></div>`).join("");
       el("overviewStatus").textContent = `${visible.length} / ${rows.length} models${loading ? " · loading sources…" : ""}`;
