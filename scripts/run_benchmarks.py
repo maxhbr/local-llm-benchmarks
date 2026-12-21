@@ -90,7 +90,50 @@ Config schema (TOML):
     # llmprobe --reasoning, and as the harbor agent kwarg `reasoning_effort`
     # (terminal-bench).  llama-benchy cannot send it and ignores it.
     #
-"""
+    # Service bring-up (container launchers)
+    # ---------------------------------------
+    # Endpoints that are NOT already running (the hand-launched podman
+    # launchers on host.thing, e.g. vllm-dockerized-Muse-Glimmer-1.5-30B-NVFP4)
+    # declare a `start_command` per model.  Before the model's first job the
+    # runner then:
+    #   1. probes /v1/models — if the requested model is already served, the
+    #      running container is reused,
+    #   2. otherwise stops whatever publishes the port (podman/docker
+    #      `ps -q --filter publish=<port>` + rm -f, or the model's
+    #      stop_command),
+    #   3. runs start_command in the background (log:
+    #      <output_dir>/<alias>/service.log),
+    #   4. polls /v1/models until the model answers or startup_timeout
+    #      expires (the launcher may download weights first, so keep the
+    #      timeout generous).
+    # On failure the model's jobs are skipped with "service bring-up failed".
+    # After the model's jobs the service is stopped again (stop_after =
+    # "auto": only services this run started) so the next model on the same
+    # port can claim it; models sharing a port therefore run sequentially.
+    #
+    #   [[endpoints]]
+    #   name       = "rtx5090-launchers"
+    #   url        = "http://localhost:22545/v1"
+    #   benchmarks = ["llama-benchy"]
+    #
+    #     [[endpoints.models]]
+    #     name          = "Muse-Glimmer-1.5-30B-NVFP4"   # served model id
+    #     alias         = "rtx5090-vllm-Muse-Glimmer-1.5-30B"
+    #     start_command = "vllm-dockerized-Muse-Glimmer-1.5-30B-NVFP4"
+    #     startup_timeout = 1800      # seconds (default; covers hf downloads)
+    #     # port = 22545               # optional; default: derived from url
+    #     # ready_ids = ["localhost:22545"]  # optional: service is only
+    #     #         # considered correct when its /v1/models list equals this
+    #     #         # set exactly (disambiguates launchers that serve the
+    #     #         # generic localhost:<port> id, e.g. ninfer)
+    #     # stop_command = "podman rm -f <name>"  # optional custom stop
+    #     # stop_after = "auto"     # "auto" (stop only what this run started),
+    #     #                     # true (always stop), false (leave running)
+    #     # [endpoints.models.env] # extra env vars for start_command
+    #     # KV_CACHE_DTYPE = "nvfp4_swa_fp8"
+    #     # [endpoints.models.metadata]  # free-form; recorded in service.json
+    #     # backend = "vllm"
+    """
 
 from __future__ import annotations
 
@@ -101,8 +144,10 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 import tomllib
 import urllib.error
+import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field, asdict
 from datetime import datetime
@@ -134,6 +179,25 @@ def slugify_model(model: str) -> str:
 
 
 @dataclass
+class ServiceSpec:
+    """How to bring up (and tear down) the service serving a model.
+
+    Attached to every Job of a [[endpoints.models]] entry that declares a
+    `start_command`; None means the endpoint is expected to be up already.
+    """
+
+    start_command: str | list[str]  # launcher binary (string via bash -c, or argv)
+    port: int  # host port the service publishes (derived from the endpoint url)
+    startup_timeout: float = 1800.0  # seconds to wait for /v1/models to answer
+    poll_interval: float = 5.0  # seconds between probes while waiting
+    stop_command: str | list[str] | None = None  # None: podman/docker rm by published port
+    stop_after: Any = "auto"  # "auto" | True | False — which services to stop afterwards
+    ready_ids: list[str] | None = None  # exact served-id set that identifies this service
+    env: dict[str, str] = field(default_factory=dict)  # extra env for start_command
+    metadata: dict[str, Any] = field(default_factory=dict)  # free-form, -> service.json
+
+
+@dataclass
 class Job:
     endpoint_name: str
     endpoint_url: str
@@ -143,6 +207,7 @@ class Job:
     alias: str | None = None  # friendly name used for output dirs + display
     edit_format: str = "whole"  # aider edit format (whole, diff, etc.)
     reasoning_effort: str | None = None  # OpenAI reasoning_effort sent per request
+    service: ServiceSpec | None = None  # bring-up spec when the endpoint is not always-on
     # Result fields populated after run():
     returncode: int | None = None
     duration_s: float | None = None
@@ -288,6 +353,72 @@ def _effort_variants(
     return [(e, f"{base}-effort-{e}") for e in efforts]
 
 
+def _parse_service_spec(mdl: dict[str, Any], url: str, where: str) -> ServiceSpec | None:
+    """Build a ServiceSpec from a model entry when it has start_command."""
+    if "start_command" not in mdl:
+        return None
+    sc = mdl["start_command"]
+    if not isinstance(sc, (str, list)) or (isinstance(sc, str) and not sc.strip()) or (
+        isinstance(sc, list) and (not sc or not all(isinstance(a, str) and a for a in sc))
+    ):
+        raise SystemExit(
+            f"Config error: start_command for {where} must be a non-empty string or a list of strings"
+        )
+    if "port" in mdl and not isinstance(mdl["port"], int):
+        raise SystemExit(f"Config error: port for {where} must be an integer")
+    port = mdl.get("port")
+    if port is None:
+        try:
+            port = urllib.parse.urlsplit(url).port
+        except ValueError:
+            port = None
+        if port is None:
+            raise SystemExit(
+                f"Config error: start_command for {where} needs an explicit port "
+                f"(could not derive one from url {url!r})"
+            )
+    timeout = mdl.get("startup_timeout", 1800)
+    if not isinstance(timeout, (int, float)) or timeout <= 0:
+        raise SystemExit(
+            f"Config error: startup_timeout for {where} must be a positive number of seconds"
+        )
+    poll = mdl.get("poll_interval", 5.0)
+    if not isinstance(poll, (int, float)) or poll <= 0:
+        raise SystemExit(
+            f"Config error: poll_interval for {where} must be a positive number of seconds"
+        )
+    stop_cmd = mdl.get("stop_command")
+    if stop_cmd is not None and not isinstance(stop_cmd, (str, list)):
+        raise SystemExit(
+            f"Config error: stop_command for {where} must be a string or list of strings"
+        )
+    stop_after = mdl.get("stop_after", "auto")
+    if stop_after not in ("auto", True, False):
+        raise SystemExit(
+            f"Config error: stop_after for {where} must be \"auto\", true or false"
+        )
+    ready_ids = mdl.get("ready_ids")
+    if ready_ids is not None and not isinstance(ready_ids, list):
+        raise SystemExit(f"Config error: ready_ids for {where} must be a list of strings")
+    env = mdl.get("env", {})
+    if not isinstance(env, dict) or not all(isinstance(k, str) and isinstance(v, str) for k, v in env.items()):
+        raise SystemExit(f"Config error: env for {where} must be a table of strings")
+    metadata = mdl.get("metadata", {})
+    if not isinstance(metadata, dict):
+        raise SystemExit(f"Config error: metadata for {where} must be a table")
+    return ServiceSpec(
+        start_command=sc,
+        port=port,
+        startup_timeout=float(timeout),
+        poll_interval=float(poll),
+        stop_command=stop_cmd,
+        stop_after=stop_after,
+        ready_ids=ready_ids,
+        env=dict(env),
+        metadata=dict(metadata),
+    )
+
+
 def _append_model_jobs(
     plan: Plan,
     mdl: dict[str, Any],
@@ -306,6 +437,7 @@ def _append_model_jobs(
     # are skipped by the execution loop below (otherwise they
     # waste warmup calls on a backend that can't respond).
     benches = ["smoke"] + [b for b in mdl.get("benchmarks", default_benches) if b != "smoke"]
+    service_spec = _parse_service_spec(mdl, url, f"{ep_name}/{mname}")
     for b in benches:
         if b not in BENCHMARKS:
             raise SystemExit(
@@ -324,6 +456,7 @@ def _append_model_jobs(
                 bench=b,
                 edit_format=model_edit_format,
                 reasoning_effort=effort,
+                service=service_spec,
             )
         )
 
@@ -345,6 +478,210 @@ WRAPPERS: dict[str, str] = {
 
 # Drivers that have no way to send reasoning_effort.
 EFFORT_UNSUPPORTED = {"llama-benchy"}
+
+
+# ---------------------------------------------------------------------------
+# Service bring-up (container launchers with start_command)
+# ---------------------------------------------------------------------------
+@dataclass
+class ServiceState:
+    ok: bool
+    started: bool  # True when this run launched the service (reused otherwise)
+    done: bool  # teardown already ran (last job of the model done)
+
+
+def ensure_service_up(job: Job, plan: Plan, states: dict[str, ServiceState]) -> bool:
+    """Bring the service up once per (endpoint, model); teardown afterwards.
+
+    The first job of a model triggers bring_up_service(); every later job
+    reuses that result. After the model's last job, stop_after decides:
+    "auto" stops only services this run started (freeing the shared port for
+    the next launcher), true always stops, false leaves it running.
+    """
+    spec = job.service
+    assert spec is not None
+    # Keyed by display name too: two entries may benchmark the same served
+    # model id with different launch configs (e.g. Muse-Glimmer with KV cache
+    # auto vs nvfp4_swa_fp8) — those must not share service state.
+    key = f"{job.endpoint_url}::{job.display_name}"
+    state = states.get(key)
+    if state is None:
+        ok, started = bring_up_service(job, plan.output_dir)
+        state = ServiceState(ok=ok, started=started, done=False)
+        states[key] = state
+    if state.ok and not state.done and _is_last_job_of_service(job, plan):
+        state.done = True
+        if spec.stop_after is True or (spec.stop_after == "auto" and state.started):
+            reason = "benchmarks done" if state.started else "stop_after=true"
+            stop_service(spec, reason)
+    return state.ok
+
+
+def _is_last_job_of_service(job: Job, plan: Plan) -> bool:
+    """True when no later job in execution order still needs this service."""
+    key = f"{job.endpoint_url}::{job.display_name}"
+    for later in plan.jobs[plan.jobs.index(job) + 1 :]:
+        if f"{later.endpoint_url}::{later.display_name}" == key:
+            return False
+    return True
+
+
+def probe_models(endpoint_url: str, api_key: str, timeout: float = 10.0) -> list[str] | None:
+    """Quietly return served model ids, or None when the endpoint does not answer."""
+    url = endpoint_url.rstrip("/").removesuffix("/v1") + "/v1/models"
+    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {api_key}"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            data = json.load(r)
+        return [m["id"] for m in data.get("data", [])]
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def service_ready(ids: list[str], job_model: str, spec: ServiceSpec) -> bool:
+    """Whether /v1/models proves the *right* service is up.
+
+    With ready_ids, the served set must equal it exactly — a different
+    launcher publishing the same port (e.g. ninfer's generic
+    localhost:<port> id) does not count as up for this model.
+    Otherwise it suffices that the requested model id is served.
+    """
+    if ids is None:
+        return False
+    if spec.ready_ids is not None:
+        return set(ids) == set(spec.ready_ids)
+    return job_model in ids
+
+
+def _fmt_cmd(cmd: str | list[str]) -> str:
+    return cmd if isinstance(cmd, str) else repr(cmd)
+
+
+def _exec_env(spec: ServiceSpec) -> dict[str, str]:
+    env = os.environ.copy()
+    env.update(spec.env)
+    return env
+
+
+def stop_port_publishers(port: int) -> str | None:
+    """podman rm -f whatever publishes `port`; None when the port is free.
+
+    Tries podman first, falls back to docker when podman is absent.
+    """
+    for engine in ("podman", "docker"):
+        exe = shutil.which(engine)
+        if not exe:
+            continue
+        try:
+            ps = subprocess.run(
+                [exe, "ps", "-q", "--filter", f"publish={port}"],
+                capture_output=True, text=True, timeout=30,
+            )
+        except Exception as e:  # noqa: BLE001
+            print(f"    warn: {engine} ps failed: {e}", file=sys.stderr)
+            continue
+        ids = [l for l in ps.stdout.splitlines() if l.strip()]
+        if not ids:
+            return None
+        for cid in ids:
+            subprocess.run([exe, "rm", "-f", cid], timeout=60, check=False)
+        return f"{engine} rm -f " + " ".join(ids)
+    return None
+
+
+def stop_service(spec: ServiceSpec, reason: str) -> None:
+    """Tear the service down (stop_command, else rm by published port)."""
+    if spec.stop_command is not None:
+        cmd = spec.stop_command
+        argv = ["bash", "-c", cmd] if isinstance(cmd, str) else list(cmd)
+        print(f"    stopping service ({reason}): {_fmt_cmd(cmd)}")
+        subprocess.run(argv, check=False, timeout=120, env=_exec_env(spec))
+    else:
+        print(f"    stopping service ({reason}): removing containers publishing :{spec.port}")
+        stop_port_publishers(spec.port)
+
+
+def bring_up_service(job: Job, output_dir: Path) -> tuple[bool, bool]:
+    """Ensure the service for `job` is up. Returns (ok, started_by_this_run).
+
+    Idempotent: when /v1/models already proves the right service answers,
+    the running container is reused (started=False). Writes
+    <model_dir>/service.json with the outcome and the spec's metadata.
+    """
+    spec = job.service
+    assert spec is not None
+    model_dir = output_dir / slugify_model(job.display_name)
+    model_dir.mkdir(parents=True, exist_ok=True)
+    log_path = model_dir / "service.log"
+    info_path = model_dir / "service.json"
+
+    record: dict[str, Any] = {
+        "timestamp": datetime.now().isoformat(timespec="seconds"),
+        "endpoint": job.endpoint_url,
+        "model": job.model,
+        "start_command": spec.start_command if isinstance(spec.start_command, str) else " ".join(spec.start_command),
+        "port": spec.port,
+        **{"metadata:" + k: v for k, v in spec.metadata.items()},
+    }
+
+    def _write_info(extra: dict[str, Any]) -> None:
+        record.update(extra)
+        info_path.write_text(json.dumps(record, indent=2) + "\n")
+
+    # 1. already up (right service) -> reuse.
+    ids = probe_models(job.endpoint_url, job.api_key)
+    if service_ready(ids, job.model, spec):
+        print(f"    service already up on :{spec.port} — reusing it")
+        _write_info({"outcome": "reused", "served_ids": ids})
+        return True, False
+
+    # 2. free the port (a different launcher may own it).
+    if ids:
+        stopped = stop_port_publishers(spec.port) if spec.stop_command is None else "stop_command"
+        if stopped:
+            print(f"    port {spec.port} serves other model(s) {ids}; stopping them: {stopped}")
+        elif spec.stop_command is not None:
+            stop_service(spec, "different service on port")
+    else:
+        # Nothing answers, but a dead container could still hold the port.
+        stop_port_publishers(spec.port)
+
+    # 3. launch in the background, log to service.log.
+    argv = ["bash", "-c", spec.start_command] if isinstance(spec.start_command, str) else list(spec.start_command)
+    print(f"    starting service: {_fmt_cmd(spec.start_command)}  (log: {log_path})")
+    log = log_path.open("ab")
+    try:
+        proc = subprocess.Popen(argv, stdout=log, stderr=log, start_new_session=True, env=_exec_env(spec))
+    except FileNotFoundError as e:
+        _write_info({"outcome": "failed", "error": f"start_command not found: {e}"})
+        print(f"    !!! service start failed: {e}", file=sys.stderr)
+        return False, False
+
+    # 4. poll /v1/models until the requested model answers or timeout.
+    start = time.monotonic()
+    deadline = start + spec.startup_timeout
+    _write_info({"outcome": "starting", "pid": proc.pid})
+    while time.monotonic() < deadline:
+        time.sleep(spec.poll_interval)
+        rc = proc.poll()
+        if rc is not None:
+            _write_info({"outcome": "failed", "error": f"start_command exited with rc={rc}", "returncode": rc})
+            print(f"    !!! service bring-up failed: start_command exited with rc={rc} (see {log_path})", file=sys.stderr)
+            return False, False
+        ids = probe_models(job.endpoint_url, job.api_key)
+        if service_ready(ids, job.model, spec):
+            waited = time.monotonic() - start
+            _write_info({"outcome": "started", "pid": proc.pid, "served_ids": ids, "startup_s": round(waited, 1)})
+            print(f"    service up after {waited:.0f}s — served ids: {ids}")
+            return True, True
+    _write_info({"outcome": "failed", "error": f"timeout after {spec.startup_timeout:.0f}s waiting for {job.model!r} on {job.endpoint_url}"})
+    print(
+        f"    !!! service bring-up failed: {job.model!r} not served after "
+        f"{spec.startup_timeout:.0f}s (see {log_path})",
+        file=sys.stderr,
+    )
+    return False, False
+
 
 
 # ---------------------------------------------------------------------------
@@ -720,6 +1057,7 @@ def main() -> int:
             if job.bench == "aider":
                 job.edit_format = args.edit_format
 
+    service_states: dict[str, ServiceState] = {}
     try:
         for i, job in enumerate(plan.jobs):
             # Smoke gate: skip a model's remaining benchmarks as soon as its
@@ -737,6 +1075,15 @@ def main() -> int:
                 print(f"\n>>> [{job.endpoint_name}] {label} :: {job.bench}")
                 print(f"    SKIP: not run — smoke failed for this model")
                 continue
+            if job.service is not None and not args.dry_run:
+                if not ensure_service_up(job, plan, service_states):
+                    job.returncode = None
+                    job.duration_s = None
+                    job.error = "skipped: service bring-up failed"
+                    label = f"{job.alias} ({job.model})" if job.alias else job.model
+                    print(f"\n>>> [{job.endpoint_name}] {label} :: {job.bench}")
+                    print(f"    SKIP: not run — service bring-up failed")
+                    continue
             run_job(job, plan.output_dir, script_dir, args.dry_run, force_new=args.new, skipped=gated)
     except KeyboardInterrupt:
         print("\n!!! interrupted; writing partial summary", file=sys.stderr)

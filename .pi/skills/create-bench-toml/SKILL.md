@@ -106,6 +106,20 @@ send it. Check that the model supports it: LiteLLM `/model/info` lists
 Omit the `[[endpoints.models]]` block entirely if the user wants every
 model the service reports.
 
+Not-always-on services (container launchers): when the endpoint is a
+hand-launched container (e.g. the vllm/ninfer/sglang launchers on
+host.thing, which publish localhost:22545 / 22549 and host exactly one
+container at a time), the model entry needs a `start_command` — the
+launcher binary on that host. The runner then brings the service up
+before the first job, polls `/v1/models` (timeout via
+`startup_timeout`), stops whatever else publishes the port, and tears
+the container down after the model's last benchmark. See
+`benchmarks.launchers.toml` for the curated host.thing config and the
+`Service bring-up` section of `run_benchmarks.py --help` for all
+optional keys (`port`, `ready_ids`, `stop_command`, `stop_after`,
+`env`, `metadata`). Such configs only work on the host that has the
+launcher binaries (run them on `thing` itself).
+
 Benchmark list convention: the active `benchmarks` array stays minimal — by
 default only `["llama-benchy"]`.  `smoke` is deliberately **not** listed:
 `run_benchmarks.py` auto-inserts it first for every model and skips the
