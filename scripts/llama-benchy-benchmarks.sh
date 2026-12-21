@@ -264,7 +264,7 @@ echo ""
     echo '--- Starting benchmark ---'
     # shellcheck disable=SC2086
     llama-benchy "${BENCHY_ARGS[@]}"
-} 2>&1 | tee "$LOG_FILE"
+} 2>&1 | resilient_tee "$LOG_FILE"
 
 # Reaching this point means the piped block above exited 0 (set -e + pipefail).
 echo ""

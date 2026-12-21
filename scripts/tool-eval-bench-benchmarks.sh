@@ -464,7 +464,7 @@ set +e
 (
     cd "$RUN_DIR_ABS"
     "$TEB_BIN" "${TEB_ARGS[@]}"
-) 2>&1 | tee "$LOG_FILE"
+) 2>&1 | resilient_tee "$LOG_FILE"
 TEB_RC=${PIPESTATUS[0]}
 set -e
 

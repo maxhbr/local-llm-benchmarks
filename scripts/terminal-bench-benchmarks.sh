@@ -196,7 +196,7 @@ else
     write_cmd "$HARBOR_CMD" "${HARBOR_ARGS[@]}"
 fi
 
-"$HARBOR_CMD" "${HARBOR_ARGS[@]}" 2>&1 | tee "$LOG_FILE"
+"$HARBOR_CMD" "${HARBOR_ARGS[@]}" 2>&1 | resilient_tee "$LOG_FILE"
 
 # Best-effort: copy harbor's own run output into the result dir if it
 # uses the standard XDG cache layout.

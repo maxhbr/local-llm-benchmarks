@@ -631,7 +631,7 @@ if [[ "$VERBOSE" == true ]]; then
         -e STATS_FILE=/run/stats.txt \
         aider-benchmark \
         bash -c "$INNER_CMD" \
-        2>&1 | tee "$LOG_FILE" || BENCH_RC=$?
+        2>&1 | resilient_tee "$LOG_FILE" || BENCH_RC=$?
 else
     echo ">>> Showing YAML summaries only (full output: $LOG_FILE, use --verbose to stream it)"
     $CONTAINER_RUNTIME run "${RUN_ARGS[@]}" \
@@ -639,7 +639,7 @@ else
         -e STATS_FILE=/run/stats.txt \
         aider-benchmark \
         bash -c "$INNER_CMD" \
-        2>&1 | tee "$LOG_FILE" | summary_filter || BENCH_RC=$?
+        2>&1 | resilient_tee "$LOG_FILE" | summary_filter || BENCH_RC=$?
 fi
 stop_watchdog
 
