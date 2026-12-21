@@ -97,6 +97,20 @@ init_run_dir() {
     export RUN_DIR LOG_FILE META_FILE CMD_FILE MODEL_SLUG RUN_TS
 }
 
+# Copy stdin to a log file, reopening it if it is replaced on disk mid-run.
+#
+# A plain `tee "$LOG_FILE"` holds the inode it opened at start.  Logs live
+# under benchmarks/, which is tracked by git, so a rebase/merge/checkout
+# during a long run can unlink and recreate the path: tee keeps writing to
+# the orphaned inode and the rest of the log vanishes from the visible file.
+# This helper detects the inode change before each write and reopens.
+#
+#   ... 2>&1 | resilient_tee "$LOG_FILE"
+resilient_tee() {
+    local path="$1"
+    python3 "$(dirname "${BASH_SOURCE[0]}")/log-tee.py" "$path"
+}
+
 # Write a shell-quoted, replayable command line to "$RUN_DIR/run.cmd".
 # Pass argv exactly as you would invoke the underlying tool.
 write_cmd() {
