@@ -1,0 +1,78 @@
+# Build the benchmark dashboard and publish it to GitHub Pages.
+#
+# The dashboard in app/ is buildless (plain scripts + fetched JSON/CSV), but
+# it fetches its data from the server root, because the dev server serves
+# app/ and benchmarks/ merged at one root.  So the "build" stages a site/
+# directory that mirrors that merged root:
+#
+#   site/  <- benchmarks/ derived files + per-run data, minus the bulky raw
+#            logs (run.log dominates at ~900 MB and is never fetched by the
+#            dashboard; llmprobe artifact "log" links will 404 on Pages)
+#         <- app/ (index.html, js/, styles.css, overview.js) on top, like
+#            the dev server's "app first, benchmarks second" order
+#
+# and publishes it as the Pages artifact, served from
+# https://<owner>.github.io/<repo>/.
+
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; cancel superseded runs of the same branch.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Regenerate datasets.json, aider-pertest.json, llama-benchy.csv,
+      # find-fastest.md and the tool-eval / llmprobe manifests from the raw
+      # benchmark results.  The generators are stdlib-only.
+      - name: Regenerate derived files
+        run: scripts/benchmarks.update.sh --no-serve
+
+      - name: Stage site
+        run: |
+          mkdir -p site
+
+          # Everything under benchmarks/ except raw run logs and local
+          # scratch dirs: the derived files the dashboard fetches plus
+          # per-run data (computed yamls, result/meta JSONs, scoreboards,
+          # artifact links).
+          tar -C benchmarks -cf - --exclude='*.log' --exclude='.playwright-cli' . \
+            | tar -C site -xf -
+
+          # Dashboard on top, mirroring the dev server's precedence.
+          cp -r app/index.html app/styles.css app/overview.js app/js site/
+
+          du -sh site
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
