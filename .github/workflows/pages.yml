@@ -51,11 +51,16 @@ jobs:
         run: |
           mkdir -p site
 
-          # Everything under benchmarks/ except raw run logs and local
-          # scratch dirs: the derived files the dashboard fetches plus
-          # per-run data (computed yamls, result/meta JSONs, scoreboards,
-          # artifact links).
-          tar -C benchmarks -cf - --exclude='*.log' --exclude='.playwright-cli' . \
+          # Everything under benchmarks/ except raw run logs and local scratch
+          # dirs: the derived files the dashboard fetches plus per-run data
+          # (computed yamls, result/meta JSONs, scoreboards, artifact links).
+          # The run harness leaves symlinks behind (llama-benchy.md -> the
+          # run's result.md); absolute ones dangle on the runner, which makes
+          # the artifact tar (--dereference) fail.  Drop the dangling ones
+          # first — they would 404 on Pages anyway — and dereference the rest
+          # so the staged tree is plain files.
+          find benchmarks -type l ! -xtype f ! -xtype d -delete
+          tar -C benchmarks -cf - --dereference --exclude='*.log' --exclude='.playwright-cli' . \
             | tar -C site -xf -
 
           # Dashboard on top, mirroring the dev server's precedence.
