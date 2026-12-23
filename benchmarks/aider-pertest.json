@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-21T19:56:38",
-  "column_count": 89,
+  "generated_at": "2026-12-23T10:08:53",
+  "column_count": 92,
   "row_count": 225,
   "columns": [
     {
@@ -223,6 +223,17 @@
       "model": "openai/gfx1151:ROCm0:Qwen4-35B-A3B-UD-Q5_K_XL-MTP",
       "run_dir": "20261211-111012",
       "num_tests_run": 225,
+      "harness_total": {},
+      "harness_poisoned_tests": 0
+    },
+    {
+      "column_id": "hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-plain|aider",
+      "folder": "hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-plain",
+      "bench": "aider",
+      "edit_format": "whole",
+      "model": "openai/localhost:22545:localhost:22545",
+      "run_dir": "20261223-081123",
+      "num_tests_run": 15,
       "harness_total": {},
       "harness_poisoned_tests": 0
     },
@@ -856,6 +867,17 @@
       "harness_poisoned_tests": 0
     },
     {
+      "column_id": "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider",
+      "folder": "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4",
+      "bench": "aider",
+      "edit_format": "whole",
+      "model": "openai/localhost:22545:localhost:22545",
+      "run_dir": "20261222-212601",
+      "num_tests_run": 225,
+      "harness_total": {},
+      "harness_poisoned_tests": 0
+    },
+    {
       "column_id": "rtx5090-ninfer-dockerized-Inkling-2-Mini|aider",
       "folder": "rtx5090-ninfer-dockerized-Inkling-2-Mini",
       "bench": "aider",
@@ -1022,6 +1044,19 @@
       "harness_poisoned_tests": 0
     },
     {
+      "column_id": "rtx5090-vllm-dockerized-Muse-Glimmer-1.5-30B-NVFP4-profile-dflash-15|aider",
+      "folder": "rtx5090-vllm-dockerized-Muse-Glimmer-1.5-30B-NVFP4-profile-dflash-15",
+      "bench": "aider",
+      "edit_format": "whole",
+      "model": "openai/localhost:22545:localhost:22545",
+      "run_dir": "20261222-204349",
+      "num_tests_run": 3,
+      "harness_total": {
+        "sh: 1: jest: not found": 4
+      },
+      "harness_poisoned_tests": 1
+    },
+    {
       "column_id": "rtx5090-vllm-dockerized-Qwen3.8-27B-NVFP4-CUDA|aider",
       "folder": "rtx5090-vllm-dockerized-Qwen3.8-27B-NVFP4-CUDA",
       "bench": "aider",
@@ -1109,6 +1144,18 @@
           "errs": {
             "error_output": 2,
             "malformed": 2
+          }
+        },
+        "hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-plain|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
           }
         },
         "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
@@ -1303,6 +1350,18 @@
           "p2": false,
           "n": 2,
           "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
         },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
@@ -1664,6 +1723,12 @@
             "error_output": 5
           }
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -1927,6 +1992,12 @@
           "errs": {
             "error_output": 1
           }
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
@@ -2223,6 +2294,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -2526,6 +2603,12 @@
           }
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -2855,6 +2938,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -3133,6 +3222,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -3439,6 +3534,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -3736,6 +3837,12 @@
           "errs": {
             "error_output": 1
           }
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         },
         "rtx5090-ninfer-dockerized-Inkling-2-Mini|aider": {
           "p1": false,
@@ -4050,6 +4157,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -4177,6 +4290,12 @@
           "status": "ran"
         },
         "gfx1151-ROCm0-Qwen4-35B-A3B-UD-Q5_K_XL-MTP|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-plain|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -4348,6 +4467,12 @@
           "p1": false,
           "p2": false,
           "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
@@ -4656,6 +4781,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -4922,6 +5053,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -5246,6 +5383,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": true,
           "p2": true,
@@ -5500,6 +5643,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -5777,6 +5926,18 @@
           "errs": {
             "error_output": 1,
             "ctx_exhausted": 1
+          }
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, malformed:1",
+          "errs": {
+            "error_output": 1,
+            "malformed": 1
           }
         },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
@@ -6097,6 +6258,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -6432,6 +6599,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -6739,6 +6912,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": true,
           "p2": true,
@@ -7016,6 +7195,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": true,
           "p2": true,
@@ -7278,6 +7463,12 @@
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -7564,6 +7755,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -7906,6 +8103,17 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1",
+          "errs": {
+            "error_output": 1
+          }
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -8189,6 +8397,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -8443,6 +8657,12 @@
           }
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -8748,6 +8968,18 @@
           "n": 1,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, malformed:1",
+          "errs": {
+            "error_output": 1,
+            "malformed": 1
+          }
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -9006,6 +9238,12 @@
           "n": 1,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": true,
           "p2": true,
@@ -9248,6 +9486,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -9528,6 +9772,12 @@
           "n": 1,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": true,
           "p2": true,
@@ -9758,6 +10008,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -10022,6 +10278,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -10275,6 +10537,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -10501,6 +10769,12 @@
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -10745,6 +11019,12 @@
           "n": 1,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": true,
           "p2": true,
@@ -10983,6 +11263,12 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
@@ -11232,6 +11518,12 @@
           "n": 1,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": true,
           "p2": true,
@@ -11453,6 +11745,12 @@
           "p1": false,
           "p2": true,
           "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
@@ -11712,6 +12010,12 @@
           "p1": false,
           "p2": true,
           "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
@@ -12000,6 +12304,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -12257,6 +12567,12 @@
             "error_output": 16
           }
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -12510,6 +12826,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -12746,6 +13068,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -13003,6 +13331,12 @@
           "n": 1,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": true,
           "p2": true,
@@ -13241,6 +13575,12 @@
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
           "p1": false,
           "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": false,
           "n": 2,
           "status": "ran"
         },
@@ -13515,6 +13855,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -13631,6 +13977,12 @@
         "gfx1151-ROCm0-Qwen4-35B-A3B-UD-Q5_K_XL-MTP|aider": {
           "p1": false,
           "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-plain|aider": {
+          "p1": false,
+          "p2": false,
           "n": 2,
           "status": "ran"
         },
@@ -13774,6 +14126,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -13926,6 +14284,12 @@
           "n": 2,
           "status": "ran"
         },
+        "hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-plain|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
           "p1": false,
           "p2": false,
@@ -14041,6 +14405,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -14288,6 +14658,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -14563,6 +14939,12 @@
             "error_output": 1
           }
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -14804,6 +15186,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": true,
           "p2": true,
@@ -15028,6 +15416,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -15272,6 +15666,12 @@
           "p1": false,
           "p2": true,
           "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
@@ -15536,6 +15936,17 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "timeout:1",
+          "errs": {
+            "timeout": 1
+          }
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -15766,6 +16177,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -16034,6 +16451,12 @@
           "p1": false,
           "p2": true,
           "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
@@ -16307,6 +16730,12 @@
           "n": 1,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -16549,6 +16978,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -16801,6 +17236,12 @@
           "n": 1,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": true,
           "p2": true,
@@ -17041,6 +17482,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -17265,6 +17712,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -17535,6 +17988,12 @@
           "n": 1,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -17777,6 +18236,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -18029,6 +18494,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -18265,6 +18736,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -18521,6 +18998,12 @@
           "p1": false,
           "p2": true,
           "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-ninfer-dockerized-Inkling-2-Mini|aider": {
@@ -18809,6 +19292,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -19084,6 +19573,12 @@
             "timeout": 1
           }
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -19332,6 +19827,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -19593,6 +20094,12 @@
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -19862,6 +20369,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -20137,6 +20650,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -20385,6 +20904,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -20649,6 +21174,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -20884,6 +21415,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -21113,6 +21650,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -21339,6 +21882,12 @@
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -21589,6 +22138,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -21701,6 +22256,12 @@
         "gfx1151-ROCm0-Qwen4-35B-A3B-UD-Q5_K_XL-MTP|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-plain|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -21822,6 +22383,12 @@
           "p1": false,
           "p2": true,
           "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
@@ -22095,6 +22662,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -22160,6 +22733,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-vllm-dockerized-Muse-Glimmer-1.5-30B-NVFP4-profile-dflash-15|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         }
       }
     },
@@ -22379,6 +22958,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -22673,6 +23258,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -22915,6 +23506,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -23183,6 +23780,12 @@
           "p1": false,
           "p2": false,
           "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
@@ -23460,6 +24063,12 @@
           "p1": false,
           "p2": true,
           "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
@@ -23769,6 +24378,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": true,
           "p2": true,
@@ -24046,6 +24661,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -24311,6 +24932,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -24366,6 +24993,12 @@
           }
         },
         "rtx5090-tngtech-Inkling-2-Mini-NVFP4-GGUF-fastpp|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-vllm-dockerized-Muse-Glimmer-1.5-30B-NVFP4-profile-dflash-15|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -24431,6 +25064,12 @@
             "error_output": 1,
             "ctx_exhausted": 1
           }
+        },
+        "hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-plain|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         },
         "mimo-v2.6-flash-rl-iq2s-vulkan|aider": {
           "p1": false,
@@ -24579,6 +25218,12 @@
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -24816,6 +25461,12 @@
             "error_output": 1
           }
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -24929,6 +25580,12 @@
           "p1": false,
           "p2": false,
           "n": 2,
+          "status": "ran"
+        },
+        "hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-plain|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
@@ -25064,6 +25721,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -25295,6 +25958,12 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
@@ -25567,6 +26236,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -25836,6 +26511,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -26098,6 +26779,12 @@
           }
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -26415,6 +27102,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -26681,6 +27374,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -26981,6 +27680,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -27119,6 +27824,12 @@
             "error_output": 1,
             "ctx_exhausted": 1
           }
+        },
+        "hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-plain|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         },
         "rtx5090-Inkling-2-Mini-Q8_0|aider": {
           "p1": false,
@@ -27265,6 +27976,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -27518,6 +28235,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -27778,6 +28501,12 @@
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -28070,6 +28799,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -28317,6 +29052,12 @@
           "n": 1,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -28433,6 +29174,12 @@
           "status": "ran"
         },
         "gfx1151-ROCm0-Qwen4-35B-A3B-UD-Q5_K_XL-MTP|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-plain|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -28585,6 +29332,12 @@
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -28848,6 +29601,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -29136,6 +29895,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Inkling-2-Mini|aider": {
           "p1": false,
           "p2": false,
@@ -29383,6 +30148,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -29647,6 +30418,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": true,
           "p2": true,
@@ -29906,6 +30683,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Inkling-2-Mini|aider": {
           "p1": false,
           "p2": false,
@@ -30160,6 +30943,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -30430,6 +31219,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -30683,6 +31478,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": true,
           "p2": true,
@@ -30932,6 +31733,12 @@
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -31254,6 +32061,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -31540,6 +32353,12 @@
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
           "p1": false,
           "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": false,
           "n": 2,
           "status": "ran"
         },
@@ -31862,6 +32681,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -32155,6 +32980,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -32463,6 +33294,12 @@
           "n": 1,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -32746,6 +33583,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -33005,6 +33848,12 @@
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -33283,6 +34132,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -33585,6 +34440,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -33653,6 +34514,21 @@
           "p2": false,
           "n": 2,
           "status": "ran"
+        },
+        "rtx5090-vllm-dockerized-Muse-Glimmer-1.5-30B-NVFP4-profile-dflash-15|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          },
+          "harness": {
+            "sh: 1: jest: not found": 4
+          }
         }
       }
     },
@@ -33862,6 +34738,12 @@
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -34169,6 +35051,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -34494,6 +35382,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -34804,6 +35698,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Inkling-2-Mini|aider": {
           "p1": false,
           "p2": false,
@@ -35066,6 +35966,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": true,
           "p2": true,
@@ -35326,6 +36232,12 @@
           }
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -35611,6 +36523,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -35865,6 +36783,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -36135,6 +37059,12 @@
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -36428,6 +37358,12 @@
             "timeout": 1
           }
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -36702,6 +37638,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": true,
           "p2": true,
@@ -36944,6 +37886,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -37238,6 +38186,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -37480,6 +38434,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -37765,6 +38725,18 @@
           "n": 1,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -38019,6 +38991,12 @@
           "p1": false,
           "p2": true,
           "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
@@ -38312,6 +39290,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -38569,6 +39553,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -38854,6 +39844,12 @@
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -39158,6 +40154,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -39433,6 +40435,12 @@
           "p1": false,
           "p2": false,
           "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
@@ -39739,6 +40747,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -40028,6 +41042,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -40299,6 +41319,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": true,
           "p2": true,
@@ -40553,6 +41579,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -40817,6 +41849,12 @@
           "n": 1,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -40939,6 +41977,12 @@
           "status": "ran"
         },
         "gfx1151-ROCm0-Qwen4-35B-A3B-UD-Q5_K_XL-MTP|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-plain|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -41071,6 +42115,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -41356,6 +42406,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -41612,6 +42668,12 @@
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -41907,6 +42969,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": true,
           "p2": true,
@@ -42160,6 +43228,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -42439,6 +43513,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -42710,6 +43790,12 @@
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -43017,6 +44103,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Inkling-2-Mini|aider": {
           "p1": false,
           "p2": false,
@@ -43292,6 +44384,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -43578,6 +44676,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -43872,6 +44976,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -44116,6 +45226,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -44252,6 +45368,12 @@
           "n": 1,
           "status": "ran"
         },
+        "hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-plain|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": true,
           "p2": true,
@@ -44373,6 +45495,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -44660,6 +45788,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": true,
           "p2": true,
@@ -44899,6 +46033,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -45152,6 +46292,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -45443,6 +46589,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -45720,6 +46872,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -45961,6 +47119,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -46197,6 +47361,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -46459,6 +47629,12 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
@@ -46726,6 +47902,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -46970,6 +48152,12 @@
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
           "p1": false,
           "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": false,
           "n": 2,
           "status": "ran"
         },
@@ -47262,6 +48450,12 @@
             "timeout": 1
           }
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -47515,6 +48709,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -47742,6 +48942,12 @@
           "errs": {
             "error_output": 2
           }
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
@@ -48009,6 +49215,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -48303,6 +49515,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -48568,6 +49786,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -48850,6 +50074,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -49068,6 +50298,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -49309,6 +50545,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -49577,6 +50819,12 @@
           "p1": false,
           "p2": true,
           "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
@@ -49880,6 +51128,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Inkling-2-Mini|aider": {
           "p1": false,
           "p2": false,
@@ -50157,6 +51411,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -50428,6 +51688,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -50663,6 +51929,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -50884,6 +52156,12 @@
           "p1": false,
           "p2": true,
           "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-ninfer-dockerized-Inkling-2-Mini|aider": {
@@ -51151,6 +52429,12 @@
           "n": 1,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -51270,6 +52554,12 @@
           "p1": false,
           "p2": true,
           "n": 2,
+          "status": "ran"
+        },
+        "hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-plain|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
@@ -51407,6 +52697,12 @@
           "p1": false,
           "p2": false,
           "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
@@ -51662,6 +52958,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -51775,6 +53077,12 @@
           "p1": false,
           "p2": true,
           "n": 2,
+          "status": "ran"
+        },
+        "hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-plain|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "mimo-v2.6-flash-rl-iq2s-vulkan|aider": {
@@ -51922,6 +53230,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -52175,6 +53489,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -52437,6 +53757,12 @@
           "p1": false,
           "p2": true,
           "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-ninfer-dockerized-Inkling-2-Mini|aider": {
@@ -52715,6 +54041,12 @@
           "n": 1,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -52968,6 +54300,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -53203,6 +54541,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -53458,6 +54802,12 @@
           "p1": false,
           "p2": true,
           "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
@@ -53755,6 +55105,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -53873,6 +55229,12 @@
         "gfx1151-ROCm0-Qwen4-35B-A3B-UD-Q5_K_XL-MTP|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-plain|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -54014,6 +55376,12 @@
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -54306,6 +55674,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -54660,6 +56034,12 @@
           "n": 1,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -54928,6 +56308,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -55182,6 +56568,12 @@
           "p1": false,
           "p2": false,
           "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
@@ -55450,6 +56842,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -55747,6 +57145,12 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
@@ -56073,6 +57477,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -56388,6 +57798,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -56683,6 +58099,12 @@
           "n": 1,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": true,
           "p2": true,
@@ -56819,6 +58241,12 @@
           "n": 2,
           "status": "ran"
         },
+        "hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-plain|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
           "p1": true,
           "p2": true,
@@ -56949,6 +58377,12 @@
           }
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -57202,6 +58636,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -57482,6 +58922,12 @@
           "p1": false,
           "p2": true,
           "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-ninfer-dockerized-Inkling-2-Mini|aider": {
@@ -57809,6 +59255,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -58081,6 +59533,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -58399,6 +59857,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -58671,6 +60135,12 @@
           "p1": false,
           "p2": true,
           "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
@@ -58968,6 +60438,12 @@
           "n": 1,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -59255,6 +60731,12 @@
           "p1": false,
           "p2": true,
           "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-ninfer-dockerized-Inkling-2-Mini|aider": {
@@ -59555,6 +61037,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -59835,6 +61323,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -60098,6 +61592,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -60428,6 +61928,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": false,
@@ -60702,6 +62208,12 @@
           "n": 1,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -60944,6 +62456,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -61212,6 +62730,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -61512,6 +63036,12 @@
           "n": 1,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": true,
           "p2": true,
@@ -61784,6 +63314,12 @@
           "status": "ran"
         },
         "rtx5090-gemma-4-31B-it-qat-q4_0|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -62065,6 +63601,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8|aider": {
           "p1": false,
           "p2": true,
@@ -62251,6 +63793,7 @@
     "rtx5090-gemma-4-31B-it-qat-q4_0/aider/20260606-121713: no per-test blocks",
     "rtx5090-gemma-4-31B-it-qat-q4_0/aider/20260606-121725: no per-test blocks",
     "rtx5090-sglang-Qwen3.8-27B-NVFP4/aider-diff/20260830-153143: no per-test blocks",
+    "rtx5090-vllm-dockerized-Muse-Glimmer-1.5-30B-NVFP4-profile-dflash-15/aider/20261222-204216: no per-test blocks",
     "rtx5090-vllm-dockerized-Qwen3.8-27B-NVFP4-CUDA/aider/20260824-202902: no per-test blocks",
     "rtx5090-vllm-dockerized-Qwen3.8-27B-NVFP4-CUDA/aider/20260824-205224: no per-test blocks",
     "trustedtokens_Qwen_Qwen4-35B-A3B-FP8-effort-low/aider/20261210-103044: no per-test blocks",
