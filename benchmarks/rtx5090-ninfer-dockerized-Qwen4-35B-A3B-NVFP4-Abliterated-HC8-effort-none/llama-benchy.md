@@ -1,1 +1,1 @@
-/home/mhuber/MINE/REPOS/local-llm-benchmarks/benchmarks/rtx5090-ninfer-dockerized-Qwen4-35B-A3B-NVFP4-Abliterated-HC8-effort-none/llama-benchy/20261213-112437/result.md
+llama-benchy/20261213-112437/result.md

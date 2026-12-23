@@ -1,1 +1,1 @@
-/home/mhuber/MINE/REPOS/local-llm-benchmarks/benchmarks/gemma-4-31B-it-UD-Q4_K_XL/llama-benchy/20260615-131626/result.md
+llama-benchy/20260615-131626/result.md

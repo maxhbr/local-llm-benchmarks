@@ -1,1 +1,1 @@
-/home/mhuber/MINE/REPOS/local-llm-benchmarks/benchmarks/gfx1151-Hy3-Q2_K_L-split.1-4/llama-benchy/20260717-234346/result.md
+llama-benchy/20260717-234346/result.md

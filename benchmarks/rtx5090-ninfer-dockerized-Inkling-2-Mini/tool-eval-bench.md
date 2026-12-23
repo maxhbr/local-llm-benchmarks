@@ -1,1 +1,1 @@
-/home/mhuber/MINE/REPOS/local-llm-benchmarks/benchmarks/rtx5090-ninfer-dockerized-Inkling-2-Mini/tool-eval-bench/20261214-130717/result.md
+tool-eval-bench/20261214-130717/result.md

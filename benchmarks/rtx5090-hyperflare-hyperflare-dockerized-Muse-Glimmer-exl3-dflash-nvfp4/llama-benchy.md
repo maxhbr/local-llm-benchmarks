@@ -1,1 +1,1 @@
-/home/mhuber/MINE/REPOS/local-llm-benchmarks/benchmarks/rtx5090-hyperflare-hyperflare-dockerized-Muse-Glimmer-exl3-dflash-nvfp4/llama-benchy/20261222-211616/result.md
+llama-benchy/20261222-211616/result.md

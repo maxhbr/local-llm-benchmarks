@@ -1,1 +1,1 @@
-/home/mhuber/MINE/REPOS/local-llm-benchmarks/benchmarks/rtx5090-Muse-Glimmer-1.5-30B-Q6_K/llama-benchy/20261220-173709/result.md
+llama-benchy/20261220-173709/result.md

@@ -1,1 +1,1 @@
-/home/mhuber/MINE/REPOS/local-llm-benchmarks/benchmarks/gfx1151-ROCm0-Muse-Glimmer-1.5-30B-INT4/llama-benchy/20261220-163500/result.md
+llama-benchy/20261220-163500/result.md
