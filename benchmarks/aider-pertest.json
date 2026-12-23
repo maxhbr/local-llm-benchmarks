@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-21T08:18:19",
-  "column_count": 85,
+  "generated_at": "2026-12-21T19:56:38",
+  "column_count": 89,
   "row_count": 225,
   "columns": [
     {
@@ -385,8 +385,57 @@
       "bench": "aider",
       "edit_format": "whole",
       "model": "openai/rtx5090:Muse-Glimmer-1.5-30B-INT4",
-      "run_dir": "20261220-182614",
-      "num_tests_run": 83,
+      "run_dir": "20261221-084504",
+      "num_tests_run": 225,
+      "harness_total": {},
+      "harness_poisoned_tests": 0
+    },
+    {
+      "column_id": "rtx5090-Muse-Glimmer-1.5-30B-INT4-effort-high|aider",
+      "folder": "rtx5090-Muse-Glimmer-1.5-30B-INT4-effort-high",
+      "bench": "aider",
+      "edit_format": "whole",
+      "model": "openai/rtx5090:Muse-Glimmer-1.5-30B-INT4",
+      "run_dir": "20261221-082452",
+      "num_tests_run": 1,
+      "harness_total": {},
+      "harness_poisoned_tests": 0
+    },
+    {
+      "column_id": "rtx5090-Muse-Glimmer-1.5-30B-INT4-effort-low|aider",
+      "folder": "rtx5090-Muse-Glimmer-1.5-30B-INT4-effort-low",
+      "bench": "aider",
+      "edit_format": "whole",
+      "model": "openai/rtx5090:Muse-Glimmer-1.5-30B-INT4",
+      "run_dir": "20261221-082028",
+      "num_tests_run": 4,
+      "harness_total": {
+        "error: failed to join paths from `$LD_LIBRARY_PATH`": 5,
+        "sh: 1: jest: not found": 4
+      },
+      "harness_poisoned_tests": 3
+    },
+    {
+      "column_id": "rtx5090-Muse-Glimmer-1.5-30B-INT4-effort-medium|aider",
+      "folder": "rtx5090-Muse-Glimmer-1.5-30B-INT4-effort-medium",
+      "bench": "aider",
+      "edit_format": "whole",
+      "model": "openai/rtx5090:Muse-Glimmer-1.5-30B-INT4",
+      "run_dir": "20261221-082140",
+      "num_tests_run": 5,
+      "harness_total": {
+        "error: failed to join paths from `$LD_LIBRARY_PATH`": 3
+      },
+      "harness_poisoned_tests": 1
+    },
+    {
+      "column_id": "rtx5090-Muse-Glimmer-1.5-30B-INT4-effort-xhigh|aider",
+      "folder": "rtx5090-Muse-Glimmer-1.5-30B-INT4-effort-xhigh",
+      "bench": "aider",
+      "edit_format": "whole",
+      "model": "openai/rtx5090:Muse-Glimmer-1.5-30B-INT4",
+      "run_dir": "20261221-082704",
+      "num_tests_run": 1,
       "harness_total": {},
       "harness_poisoned_tests": 0
     },
@@ -1074,6 +1123,18 @@
             "ctx_exhausted": 2
           }
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
@@ -1450,14 +1511,9 @@
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
-          "p2": false,
+          "p2": true,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -1743,14 +1799,9 @@
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
-          "p2": false,
+          "p2": true,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -2341,6 +2392,19 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, malformed:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 2,
+            "malformed": 1,
+            "ctx_exhausted": 1
+          }
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
@@ -2634,12 +2698,7 @@
           "p1": false,
           "p2": false,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -2924,15 +2983,10 @@
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
-          "p1": false,
-          "p2": false,
-          "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -3245,12 +3299,7 @@
           "p1": false,
           "p2": false,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -3547,6 +3596,12 @@
             "ctx_exhausted": 2
           }
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
@@ -3834,6 +3889,12 @@
           "status": "ran"
         },
         "gfx1151-ROCm0-Qwen4-35B-A3B-UD-Q5_K_XL-MTP|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -4145,6 +4206,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
@@ -4446,6 +4513,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
@@ -4721,6 +4794,12 @@
             "error_output": 2,
             "ctx_exhausted": 2
           }
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -5023,6 +5102,24 @@
             "ctx_exhausted": 1
           }
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, malformed:1",
+          "errs": {
+            "error_output": 1,
+            "malformed": 1
+          }
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4-effort-medium|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
           "p2": true,
@@ -5277,6 +5374,12 @@
           "status": "ran"
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -5538,6 +5641,12 @@
         "gfx1151-ROCm0-Qwen4-35B-A3B-UD-Q5_K_XL-MTP|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -5825,6 +5934,18 @@
           "p2": false,
           "n": 2,
           "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -6162,6 +6283,18 @@
             "ctx_exhausted": 2
           }
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, malformed:2",
+          "errs": {
+            "error_output": 2,
+            "malformed": 2
+          }
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
@@ -6456,9 +6589,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_output:2",
+          "errd": "error_output:2, ctx_exhausted:2",
           "errs": {
-            "error_output": 2
+            "error_output": 2,
+            "ctx_exhausted": 2
           }
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
@@ -6750,6 +6884,18 @@
           "n": 1,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
@@ -7007,12 +7153,7 @@
           "p1": false,
           "p2": false,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -7281,6 +7422,12 @@
         "mimo-v2.6-flash-rl-iq2s-vulkan-dry|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -7592,14 +7739,9 @@
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
-          "p2": false,
+          "p2": true,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -7925,12 +8067,7 @@
           "p1": false,
           "p2": false,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -8183,6 +8320,12 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
@@ -8471,7 +8614,13 @@
           "p1": false,
           "p2": true,
           "n": 2,
-          "status": "ran"
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, malformed:1",
+          "errs": {
+            "error_output": 1,
+            "malformed": 1
+          }
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -8731,6 +8880,12 @@
             "ctx_exhausted": 1
           }
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
           "p2": true,
@@ -8978,6 +9133,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
@@ -9210,6 +9371,12 @@
           "p1": false,
           "p2": true,
           "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
@@ -9482,6 +9649,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
@@ -9721,6 +9894,12 @@
           "p1": false,
           "p2": false,
           "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
@@ -9976,6 +10155,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
           "p2": true,
@@ -10212,15 +10397,10 @@
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
-          "p1": true,
+          "p1": false,
           "p2": true,
-          "n": 1,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:1",
-          "errs": {
-            "error_output": 1
-          }
+          "n": 2,
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
@@ -10455,6 +10635,12 @@
           "p1": false,
           "p2": true,
           "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
@@ -10698,15 +10884,10 @@
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
-          "p1": false,
-          "p2": false,
-          "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -11173,9 +11354,9 @@
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
-          "p1": true,
+          "p1": false,
           "p2": true,
-          "n": 1,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
@@ -11405,6 +11586,12 @@
           "p1": false,
           "p2": true,
           "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
@@ -11661,15 +11848,10 @@
           }
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
-          "p1": false,
-          "p2": false,
-          "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -11962,9 +12144,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_output:2",
+          "errd": "error_output:1, ctx_exhausted:1",
           "errs": {
-            "error_output": 2
+            "error_output": 1,
+            "ctx_exhausted": 1
           }
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
@@ -12201,9 +12384,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_output:2",
+          "errd": "error_output:1, ctx_exhausted:1",
           "errs": {
-            "error_output": 2
+            "error_output": 1,
+            "ctx_exhausted": 1
           }
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
@@ -12699,6 +12883,12 @@
           "n": 1,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
           "p2": true,
@@ -12937,6 +13127,12 @@
         "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
           "p1": false,
           "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": false,
           "n": 2,
           "status": "ran"
         },
@@ -13193,6 +13389,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
@@ -13433,15 +13635,10 @@
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
-          "p1": false,
-          "p2": false,
-          "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:7",
-          "errs": {
-            "error_output": 7
-          }
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -13735,6 +13932,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
@@ -13968,6 +14171,12 @@
           "p1": false,
           "p2": false,
           "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
@@ -14233,12 +14442,13 @@
           "p1": false,
           "p2": false,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4-effort-medium|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -14481,15 +14691,10 @@
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
-          "p1": false,
-          "p2": false,
-          "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
@@ -14740,14 +14945,9 @@
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
-          "p2": false,
+          "p2": true,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -14967,15 +15167,10 @@
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
-          "p1": false,
-          "p2": false,
-          "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
@@ -15200,9 +15395,9 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_output:2",
+          "errd": "timeout:2",
           "errs": {
-            "error_output": 2
+            "timeout": 2
           }
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
@@ -15468,6 +15663,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
           "p2": true,
@@ -15711,14 +15912,9 @@
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
-          "p2": false,
+          "p2": true,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
@@ -15976,6 +16172,12 @@
         "rtx5090-Inkling-2-Mini-Q8_0-mmproj-effort-high|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -16244,6 +16446,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
@@ -16468,15 +16676,10 @@
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
-          "p1": false,
-          "p2": false,
-          "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -16724,6 +16927,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
@@ -16947,6 +17156,18 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
+          }
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
@@ -17168,6 +17389,12 @@
           "p1": false,
           "p2": false,
           "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
@@ -17441,6 +17668,12 @@
           "n": 1,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
           "p2": true,
@@ -17682,10 +17915,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_output:2, ctx_exhausted:2",
+          "errd": "error_output:1, ctx_exhausted:1",
           "errs": {
-            "error_output": 2,
-            "ctx_exhausted": 2
+            "error_output": 1,
+            "ctx_exhausted": 1
           }
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
@@ -17916,6 +18149,18 @@
           "p2": true,
           "n": 1,
           "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
@@ -18164,6 +18409,12 @@
           "n": 1,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
           "p2": true,
@@ -18406,6 +18657,12 @@
         "gfx1151-ROCm0-Qwen4-35B-A3B-UD-Q5_K_XL-MTP|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -18685,6 +18942,18 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
@@ -18948,9 +19217,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_output:2",
+          "errd": "error_output:1, ctx_exhausted:1",
           "errs": {
-            "error_output": 2
+            "error_output": 1,
+            "ctx_exhausted": 1
           }
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
@@ -19218,6 +19488,18 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4-effort-low|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
@@ -19448,15 +19730,10 @@
           }
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
-          "p1": false,
-          "p2": false,
-          "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
@@ -19740,6 +20017,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
@@ -19976,6 +20259,12 @@
           "status": "ran"
         },
         "rtx5090-Inkling-2-Mini-Q8_0-effort-medium|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -20222,6 +20511,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
@@ -20460,6 +20755,12 @@
         "gfx1151-ROCm0-Qwen4-35B-A3B-UD-Q5_K_XL-MTP|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -20710,6 +21011,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
@@ -20936,6 +21243,12 @@
         "rtx5090-Inkling-2-Mini-Q8_0-effort-high|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -21168,6 +21481,12 @@
             "ctx_exhausted": 1
           }
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
@@ -21386,15 +21705,10 @@
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
-          "p1": false,
-          "p2": false,
-          "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -21914,6 +22228,18 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
@@ -22213,12 +22539,7 @@
           "p1": false,
           "p2": false,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -22479,6 +22800,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
@@ -22724,6 +23051,12 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
@@ -22986,6 +23319,18 @@
           }
         },
         "rtx5090-Inkling-2-Mini-Q8_0-mmproj-effort-low|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4-effort-medium|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -23280,6 +23625,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
           "p2": true,
@@ -23536,6 +23887,12 @@
         "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -23820,12 +24177,7 @@
           "p1": false,
           "p2": false,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -24106,15 +24458,9 @@
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
-          "p2": false,
+          "p2": true,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:1, ctx_exhausted:1",
-          "errs": {
-            "error_output": 1,
-            "ctx_exhausted": 1
-          }
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -24340,6 +24686,12 @@
           "status": "ran"
         },
         "gfx1151-ROCm0-Qwen4-35B-A3B-UD-Q5_K_XL-MTP|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -24586,15 +24938,10 @@
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
-          "p1": false,
-          "p2": false,
-          "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
@@ -24849,15 +25196,10 @@
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
-          "p1": false,
-          "p2": false,
-          "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -25088,6 +25430,12 @@
           "status": "ran"
         },
         "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -25364,15 +25712,10 @@
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
-          "p1": false,
-          "p2": false,
-          "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -25640,6 +25983,18 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
@@ -25904,6 +26259,12 @@
             "error_output": 1,
             "ctx_exhausted": 1
           }
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -26211,6 +26572,12 @@
           "n": 1,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
           "p2": true,
@@ -26468,6 +26835,18 @@
           "p1": true,
           "p2": true,
           "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4-effort-high|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
@@ -26756,6 +27135,12 @@
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -27271,6 +27656,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
@@ -27530,6 +27921,12 @@
           "status": "ran"
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -27806,6 +28203,12 @@
           "n": 1,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
           "p2": true,
@@ -28038,6 +28441,12 @@
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": false,
           "n": 2,
           "status": "ran"
         },
@@ -28307,6 +28716,12 @@
           "status": "ran"
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -28848,6 +29263,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
           "p2": true,
@@ -29083,6 +29504,12 @@
           "status": "ran"
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -29873,14 +30300,9 @@
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
-          "p2": false,
+          "p2": true,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -30141,6 +30563,12 @@
             "ctx_exhausted": 2
           }
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
           "p2": true,
@@ -30378,6 +30806,12 @@
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -30679,6 +31113,18 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
@@ -30940,6 +31386,18 @@
           "p2": false,
           "n": 2,
           "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -31552,6 +32010,18 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
@@ -31838,6 +32308,12 @@
           "p1": false,
           "p2": true,
           "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
@@ -32132,6 +32608,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
           "p2": true,
@@ -32393,14 +32875,9 @@
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
-          "p2": false,
+          "p2": true,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -32676,6 +33153,21 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4-effort-low|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "harness": {
+            "sh: 1: jest: not found": 4
+          }
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
@@ -32922,6 +33414,18 @@
           "p2": true,
           "n": 2,
           "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -33232,6 +33736,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
@@ -33502,9 +34012,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_output:2",
+          "errd": "error_output:1, ctx_exhausted:1",
           "errs": {
-            "error_output": 2
+            "error_output": 1,
+            "ctx_exhausted": 1
           }
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
@@ -33831,6 +34342,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
@@ -34128,6 +34645,18 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
@@ -34409,15 +34938,10 @@
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
-          "p1": false,
-          "p2": false,
-          "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
@@ -34680,14 +35204,9 @@
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
-          "p2": false,
+          "p2": true,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -34944,6 +35463,18 @@
           "p2": false,
           "n": 2,
           "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -35219,6 +35750,12 @@
           "n": 1,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
           "p2": true,
@@ -35457,6 +35994,12 @@
         "gfx1151-ROCm0-Qwen4-35B-A3B-UD-Q5_K_XL-MTP|aider": {
           "p1": false,
           "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": false,
           "n": 2,
           "status": "ran"
         },
@@ -35733,6 +36276,12 @@
             "error_output": 1,
             "ctx_exhausted": 1
           }
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
@@ -36021,6 +36570,12 @@
             "ctx_exhausted": 1
           }
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
@@ -36274,6 +36829,18 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
@@ -36522,6 +37089,18 @@
           "status": "ran",
           "harness": {
             "sh: 1: jest: not found": 4
+          }
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
           }
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
@@ -36774,6 +37353,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
@@ -37016,6 +37601,18 @@
           "status": "ran"
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -37305,15 +37902,10 @@
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
-          "p1": false,
-          "p2": false,
-          "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
@@ -37574,6 +38166,12 @@
           "status": "ran"
         },
         "rtx5090-Inkling-2-Mini-IQ4_NL|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -37843,15 +38441,9 @@
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
-          "p2": false,
+          "p2": true,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:1, ctx_exhausted:1",
-          "errs": {
-            "error_output": 1,
-            "ctx_exhausted": 1
-          }
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -38135,14 +38727,9 @@
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
-          "p2": false,
+          "p2": true,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -38428,12 +39015,7 @@
           "p1": false,
           "p2": false,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -38707,6 +39289,12 @@
           "p1": false,
           "p2": true,
           "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
@@ -39025,6 +39613,12 @@
             "sh: 1: jest: not found": 4
           }
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
@@ -39293,6 +39887,12 @@
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -39567,6 +40167,12 @@
             "ctx_exhausted": 1
           }
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
           "p2": true,
@@ -39832,6 +40438,12 @@
             "ctx_exhausted": 1
           }
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
@@ -40085,9 +40697,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_output:2",
+          "errd": "error_output:1, ctx_exhausted:1",
           "errs": {
-            "error_output": 2
+            "error_output": 1,
+            "ctx_exhausted": 1
           }
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
@@ -40339,14 +40952,9 @@
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
-          "p2": false,
+          "p2": true,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -40606,14 +41214,9 @@
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
-          "p2": false,
+          "p2": true,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -40898,6 +41501,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
@@ -41157,6 +41766,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
@@ -41408,9 +42023,9 @@
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
-          "p1": true,
+          "p1": false,
           "p2": true,
-          "n": 1,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
@@ -41677,6 +42292,12 @@
         "gfx1151-ROCm0-Qwen4-35B-A3B-UD-Q5_K_XL-MTP|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -41957,6 +42578,18 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
@@ -42228,6 +42861,12 @@
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -42519,14 +43158,9 @@
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
-          "p2": false,
+          "p2": true,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -42831,14 +43465,9 @@
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
-          "p2": false,
+          "p2": true,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
@@ -43075,9 +43704,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_output:2",
+          "errd": "error_output:1, ctx_exhausted:1",
           "errs": {
-            "error_output": 2
+            "error_output": 1,
+            "ctx_exhausted": 1
           }
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
@@ -43363,6 +43993,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
@@ -43617,15 +44253,10 @@
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
-          "p1": false,
-          "p2": false,
-          "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
@@ -43903,6 +44534,18 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
           "p2": true,
@@ -44149,14 +44792,9 @@
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
-          "p2": false,
+          "p2": true,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
@@ -44407,14 +45045,9 @@
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
-          "p2": false,
+          "p2": true,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
@@ -44664,14 +45297,9 @@
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
-          "p2": false,
+          "p2": true,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -44966,6 +45594,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
@@ -45205,6 +45839,12 @@
           "p1": false,
           "p2": false,
           "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
@@ -45460,6 +46100,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
@@ -45693,12 +46339,7 @@
           "p1": false,
           "p2": false,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -45948,6 +46589,12 @@
           "status": "ran"
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -46212,6 +46859,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
           "p2": true,
@@ -46435,6 +47088,12 @@
           "status": "ran"
         },
         "gfx1151-ROCm0-Qwen4-35B-A3B-UD-Q5_K_XL-MTP|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -46748,6 +47407,18 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4-effort-medium|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
@@ -46960,6 +47631,12 @@
           "status": "ran"
         },
         "gfx1151-ROCm0-Qwen4-35B-A3B-UD-Q5_K_XL-MTP|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
           "p2": true,
           "n": 2,
@@ -47219,14 +47896,9 @@
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
-          "p2": false,
+          "p2": true,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -47489,14 +48161,9 @@
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
-          "p2": false,
+          "p2": true,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -47788,14 +48455,9 @@
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
-          "p2": false,
+          "p2": true,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -48058,14 +48720,9 @@
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
-          "p2": false,
+          "p2": true,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -48314,6 +48971,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
@@ -48530,6 +49193,18 @@
           "p2": true,
           "n": 2,
           "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -48773,15 +49448,10 @@
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
-          "p1": false,
-          "p2": false,
-          "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
@@ -49057,6 +49727,18 @@
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4-effort-xhigh|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -49344,15 +50026,10 @@
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
-          "p1": false,
-          "p2": false,
-          "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -49633,14 +50310,9 @@
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
-          "p2": false,
+          "p2": true,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
@@ -49883,6 +50555,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
@@ -50112,6 +50790,12 @@
           "n": 1,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
           "p2": true,
@@ -50320,6 +51004,12 @@
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -50582,6 +51272,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
           "p2": true,
@@ -50840,6 +51536,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
@@ -51086,6 +51788,12 @@
             "error_output": 1,
             "ctx_exhausted": 1
           }
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
@@ -51358,6 +52066,12 @@
             "ctx_exhausted": 2
           }
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
@@ -51594,6 +52308,12 @@
           "status": "ran"
         },
         "gfx1151-ROCm0-Qwen4-35B-A3B-UD-Q5_K_XL-MTP|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -51875,6 +52595,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
@@ -52134,6 +52860,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
@@ -52358,6 +53090,12 @@
           "status": "ran"
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -52606,6 +53344,12 @@
           "p1": false,
           "p2": true,
           "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
@@ -52859,6 +53603,12 @@
           "status": "ran"
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
@@ -53147,6 +53897,12 @@
             "error: failed to join paths from `$LD_LIBRARY_PATH`": 2
           }
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
@@ -53400,9 +54156,10 @@
           "n": 2,
           "status": "ran",
           "err": true,
-          "errd": "error_output:2",
+          "errd": "error_output:2, ctx_exhausted:2",
           "errs": {
-            "error_output": 2
+            "error_output": 2,
+            "ctx_exhausted": 2
           }
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
@@ -53715,15 +54472,10 @@
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
-          "p1": false,
-          "p2": false,
-          "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
@@ -54041,6 +54793,18 @@
             "ctx_exhausted": 1
           }
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:1, ctx_exhausted:1",
+          "errs": {
+            "error_output": 1,
+            "ctx_exhausted": 1
+          }
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
           "p2": true,
@@ -54280,6 +55044,12 @@
           "status": "ran"
         },
         "gfx1151-ROCm0-Qwen4-35B-A3B-UD-Q5_K_XL-MTP|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -54559,6 +55329,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
@@ -54826,14 +55602,9 @@
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
-          "p2": false,
+          "p2": true,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -55157,7 +55928,7 @@
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
-          "p2": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -55450,6 +56221,12 @@
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
           "n": 2,
           "status": "ran"
         },
@@ -55753,6 +56530,12 @@
           "n": 1,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
           "p2": true,
@@ -56042,6 +56825,12 @@
           "n": 1,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": true,
@@ -56281,6 +57070,12 @@
           "status": "ran"
         },
         "gfx1151-ROCm0-Qwen4-35B-A3B-UD-Q5_K_XL-MTP|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -56537,6 +57332,18 @@
           "errs": {
             "error_output": 1,
             "ctx_exhausted": 1
+          }
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "err": true,
+          "errd": "error_output:2, ctx_exhausted:2",
+          "errs": {
+            "error_output": 2,
+            "ctx_exhausted": 2
           }
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
@@ -56855,6 +57662,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
           "p2": true,
@@ -57124,6 +57937,12 @@
           "p1": false,
           "p2": true,
           "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
@@ -58021,15 +58840,10 @@
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
-          "p1": false,
-          "p2": false,
-          "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -58292,6 +59106,21 @@
           "p2": false,
           "n": 2,
           "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4-effort-low|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "harness": {
+            "error: failed to join paths from `$LD_LIBRARY_PATH`": 3
+          }
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -58875,9 +59704,9 @@
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
-          "p1": true,
+          "p1": false,
           "p2": true,
-          "n": 1,
+          "n": 2,
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
@@ -59131,6 +59960,12 @@
           "p1": false,
           "p2": false,
           "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
@@ -59421,14 +60256,9 @@
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
-          "p2": false,
+          "p2": true,
           "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
@@ -59740,6 +60570,12 @@
           "n": 2,
           "status": "ran"
         },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": false,
+          "p2": true,
+          "n": 2,
+          "status": "ran"
+        },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": false,
           "p2": false,
@@ -60012,15 +60848,10 @@
           "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
-          "p1": false,
-          "p2": false,
-          "n": 2,
-          "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
-          }
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
           "p1": true,
@@ -60255,6 +61086,12 @@
           "status": "ran"
         },
         "gfx1151-ROCm0-Qwen4-35B-A3B-UD-Q5_K_XL-MTP|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -60511,14 +61348,27 @@
           }
         },
         "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4-effort-low|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
           "status": "ran",
-          "err": true,
-          "errd": "error_output:2",
-          "errs": {
-            "error_output": 2
+          "harness": {
+            "error: failed to join paths from `$LD_LIBRARY_PATH`": 2
+          }
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4-effort-medium|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran",
+          "harness": {
+            "error: failed to join paths from `$LD_LIBRARY_PATH`": 3
           }
         },
         "rtx5090-Muse-Glimmer-1.5-30B-Q4_K_M|aider": {
@@ -60790,6 +61640,12 @@
           "status": "ran"
         },
         "gfx1151-ROCm0-Qwen4-35B-A3B-UD-Q5_K_XL-MTP|aider": {
+          "p1": true,
+          "p2": true,
+          "n": 1,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": true,
           "p2": true,
           "n": 1,
@@ -61072,6 +61928,12 @@
           "status": "ran"
         },
         "rtx5090-InternScience-Agents-A1-Q4_K_M|aider": {
+          "p1": false,
+          "p2": false,
+          "n": 2,
+          "status": "ran"
+        },
+        "rtx5090-Muse-Glimmer-1.5-30B-INT4|aider": {
           "p1": false,
           "p2": false,
           "n": 2,
