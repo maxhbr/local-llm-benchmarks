@@ -1,0 +1,31 @@
+==========================================================================================
+RUN SUMMARY  (20261221-195724)
+==========================================================================================
+Endpoint             | Model                               | Benchmark      | rc  | dur(s)   | status
+------------------------------------------------------------------------------------------
+rtx5090-launchers-22 | rtx5090-llama-cpp-cuda-glimmer-INT4 | smoke          | 0   | 0.5      | OK
+rtx5090-launchers-22 | rtx5090-llama-cpp-cuda-glimmer-INT4 | llama-benchy   | 2   | 0.0      | FAIL (rc!=0)
+rtx5090-launchers-22 | rtx5090-llama-cpp-cuda-glimmer-Q4_K | smoke          | 0   | 0.6      | OK
+rtx5090-launchers-22 | rtx5090-llama-cpp-cuda-glimmer-Q4_K | llama-benchy   | 2   | 0.0      | FAIL (rc!=0)
+rtx5090-launchers-22 | rtx5090-llama-cpp-cuda-glimmer-Q6_K | smoke          | 0   | 0.4      | OK
+rtx5090-launchers-22 | rtx5090-llama-cpp-cuda-glimmer-Q6_K | llama-benchy   | 2   | 0.0      | FAIL (rc!=0)
+rtx5090-launchers-22 | rtx5090-llama-cpp-vulkan-glimmer-IN | smoke          | 0   | 1.6      | OK
+rtx5090-launchers-22 | rtx5090-llama-cpp-vulkan-glimmer-IN | llama-benchy   | 2   | 0.0      | FAIL (rc!=0)
+rtx5090-launchers-22 | rtx5090-llama-cpp-vulkan-glimmer-Q4 | smoke          | 0   | 1.9      | OK
+rtx5090-launchers-22 | rtx5090-llama-cpp-vulkan-glimmer-Q4 | llama-benchy   | 2   | 0.0      | FAIL (rc!=0)
+rtx5090-launchers-22 | rtx5090-llama-cpp-vulkan-glimmer-Q6 | smoke          | 0   | 1.8      | OK
+rtx5090-launchers-22 | rtx5090-llama-cpp-vulkan-glimmer-Q6 | llama-benchy   | 2   | 0.0      | FAIL (rc!=0)
+rtx5090-launchers-22 | rtx5090-llama-cpp-vulkan-glimmer-Q8 | smoke          | 0   | 2.7      | OK
+rtx5090-launchers-22 | rtx5090-llama-cpp-vulkan-glimmer-Q8 | llama-benchy   | 2   | 0.0      | FAIL (rc!=0)
+rtx5090-launchers-22 | rtx5090-vllm-dockerized-glimmer-NVF | smoke          | -   | -        | SKIP (skipped: service bring-up failed)
+rtx5090-launchers-22 | rtx5090-vllm-dockerized-glimmer-NVF | llama-benchy   | -   | -        | SKIP (skipped: service bring-up failed)
+rtx5090-hyperflare-2 | rtx5090-hyperflare-glimmer-exl3-pla | smoke          | -   | -        | SKIP (skipped: service bring-up failed)
+rtx5090-hyperflare-2 | rtx5090-hyperflare-glimmer-exl3-pla | llama-benchy   | -   | -        | SKIP (skipped: service bring-up failed)
+rtx5090-hyperflare-2 | rtx5090-hyperflare-glimmer-exl3-dfl | smoke          | -   | -        | SKIP (skipped: service bring-up failed)
+rtx5090-hyperflare-2 | rtx5090-hyperflare-glimmer-exl3-dfl | llama-benchy   | -   | -        | SKIP (skipped: service bring-up failed)
+rtx5090-hyperflare-2 | rtx5090-hyperflare-glimmer-nvfp4-pl | smoke          | -   | -        | SKIP (skipped: service bring-up failed)
+rtx5090-hyperflare-2 | rtx5090-hyperflare-glimmer-nvfp4-pl | llama-benchy   | -   | -        | SKIP (skipped: service bring-up failed)
+rtx5090-hyperflare-2 | rtx5090-hyperflare-glimmer-nvfp4-df | smoke          | -   | -        | SKIP (skipped: service bring-up failed)
+rtx5090-hyperflare-2 | rtx5090-hyperflare-glimmer-nvfp4-df | llama-benchy   | -   | -        | SKIP (skipped: service bring-up failed)
+------------------------------------------------------------------------------------------
+Total: 24   OK: 7   FAIL: 7   SKIP: 10

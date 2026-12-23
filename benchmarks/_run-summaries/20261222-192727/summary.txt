@@ -1,0 +1,12 @@
+==========================================================================================
+RUN SUMMARY  (20261222-192727)
+==========================================================================================
+Endpoint             | Model                               | Benchmark      | rc  | dur(s)   | status
+------------------------------------------------------------------------------------------
+litellm.thing.wg0    | vllm:Muse-Glimmer-1.5-30B-NVFP4     | smoke          | 1   | 4.6      | FAIL (HTTP 500: Internal Server Error — {"error":{"message":"litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.\n\nLiteLLM: model group 'vllm:Muse-Glimmer-1.5-30B-NVFP4' failed with the error above. No fallback was attempted.","type":"internal_server_error","param":null,"code":"500"}})
+litellm.thing.wg0    | vllm:Muse-Glimmer-1.5-30B-NVFP4     | llama-benchy   | -   | -        | SKIP (skipped: smoke failed)
+litellm.thing.wg0    | vllm:Muse-Glimmer-1.5-30B-NVFP4     | tool-eval-bench | -   | -        | SKIP (skipped: smoke failed)
+litellm.thing.wg0    | vllm:Muse-Glimmer-1.5-30B-NVFP4     | llmprobe       | -   | -        | SKIP (skipped: smoke failed)
+litellm.thing.wg0    | vllm:Muse-Glimmer-1.5-30B-NVFP4     | aider          | -   | -        | SKIP (skipped: smoke failed)
+------------------------------------------------------------------------------------------
+Total: 5   OK: 0   FAIL: 1   SKIP: 4
