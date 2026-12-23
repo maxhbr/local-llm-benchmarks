@@ -316,6 +316,12 @@ def main(argv: list[str] | None = None) -> int:
 
     all_results: list[BenchmarkResult] = []
     for filepath in sorted(files):
+        # llama-benchy.md files may be absolute symlinks into another checkout
+        # (a local machine); skip the dangling ones like llama-benchy-md-to-csv
+        # does instead of crashing on them.
+        if not os.path.isfile(filepath):
+            print(f"warning: skipping missing file {filepath}", file=sys.stderr)
+            continue
         # Display name = the benchmark dir the file lives in (the run's alias);
         # fall back to the raw model cell for files outside a model dir.
         model_display = os.path.basename(os.path.dirname(filepath))
